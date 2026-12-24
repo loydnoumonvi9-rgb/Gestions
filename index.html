@@ -2,24 +2,69 @@
 <html lang="fr"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestion..</title>
+<meta name="theme-color" content="#063d24">
+<link rel="manifest" href="manifest.json">
 <style>
-body{font-family:Arial;margin:0;background:#f4f6f8;color:#222}
-header{background:#0a7a42;color:#fff;padding:14px;font-size:20px;font-weight:bold}
-main{padding:14px;max-width:700px;margin:auto}
-input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{padding:13px 16px;background:#0a7a42;color:#fff;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin:4px 2px}
-button.gris{background:#666} button.rouge{background:#c0392b} button.bleu{background:#2471a3}
-.carte{background:#fff;border-radius:12px;padding:14px;margin:10px 0}
+*{box-sizing:border-box} body{font-family:'Segoe UI',Arial;margin:0;background:#eef3f0;color:#1c2b23}
+header{background:linear-gradient(135deg,#063d24,#0a7a42);color:#fff;padding:20px 18px 26px;
+border-radius:0 0 26px 26px;box-shadow:0 8px 20px rgba(6,61,36,.25)}
+header .logo{font-size:26px;font-weight:800;letter-spacing:.5px}
+header .logo span{color:#ffd23f}
+header small{opacity:.85}
+#qui{float:right;background:rgba(255,255,255,.18);padding:6px 12px;border-radius:20px;font-size:13px}
+main{padding:16px 14px 110px;max-width:700px;margin:auto}
+h2{margin:8px 2px 14px;font-size:22px}
+h3{margin:4px 0 10px}
+input,select{width:100%;padding:15px;margin:6px 0;border:2px solid #dce6df;border-radius:14px;
+font-size:16px;background:#fbfdfc;outline:none}
+input:focus,select:focus{border-color:#0a7a42}
+button{padding:14px 18px;background:linear-gradient(135deg,#0a7a42,#0d9953);color:#fff;border:0;
+border-radius:14px;font-size:16px;font-weight:700;margin:5px 3px;box-shadow:0 4px 12px rgba(10,122,66,.3)}
+button:active{transform:scale(.97)}
+button.gris{background:#8a9790;box-shadow:none} button.rouge{background:linear-gradient(135deg,#c0392b,#e05244)}
+button.bleu{background:linear-gradient(135deg,#1a5f8a,#2471a3)}
+.carte{background:#fff;border-radius:20px;padding:18px;margin:12px 0;
+box-shadow:0 4px 16px rgba(20,50,35,.08);line-height:1.6}
+.stats{display:flex;gap:12px}
+.stat{flex:1;background:linear-gradient(135deg,#063d24,#0a7a42);color:#fff;border-radius:20px;
+padding:18px;box-shadow:0 8px 18px rgba(6,61,36,.3)}
+.stat.jaune{background:linear-gradient(135deg,#b8860b,#f2b705);color:#3a2c00}
+.stat .chiffre{font-size:24px;font-weight:800}
+.stat .libelle{font-size:13px;opacity:.9}
 .barre{text-decoration:line-through;color:#c0392b}
-nav button{background:#fff;color:#0a7a42;border:2px solid #0a7a42}
-small{color:#666}
+small{color:#7a8a80}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;overflow-x:auto;
+padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(20,50,35,.12);z-index:10}
+nav button{flex:1;background:none;color:#5b6f63;box-shadow:none;font-size:12px;padding:8px 4px;
+border-radius:14px;white-space:nowrap}
+nav button:active{background:#e3f2e9;color:#063d24}
+#installer{display:none;background:#fff3cd;border:2px solid #ffd23f;border-radius:18px;
+padding:16px;margin:12px 0;text-align:center}
+.hero{text-align:center;padding:26px 10px 6px}
+.hero .icone{font-size:64px}
+.hero h1{margin:6px 0 2px;font-size:32px;color:#063d24}
+.hero p{color:#5b6f63;margin:0}
 </style></head><body>
-<header>Gestion.. <span id="qui" style="float:right;font-size:14px"></span></header>
-<main id="app"></main>
+<header><div class="logo">Gestion<span>..</span> <span id="qui"></span></div>
+<small>Ta boutique, sous contrôle</small></header>
+<main>
+<div id="installer">📲 <b>Installe l'appli sur ton téléphone</b><br>
+<button onclick="installerAppli()">Installer l'appli</button></div>
+<div id="app"></div></main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
+/* Installation de l'appli */
+let inviteInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();inviteInstall=e;
+  document.getElementById('installer').style.display='block';});
+async function installerAppli(){if(!inviteInstall)return alert(
+  "Ouvre le menu du navigateur (les 3 points) puis choisis : Ajouter à l'écran d'accueil");
+  inviteInstall.prompt(); await inviteInstall.userChoice;
+  document.getElementById('installer').style.display='none';}
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+
 firebase.initializeApp({
   apiKey:"AIzaSyD8tlfUccKrsu0O5a502_ZmEJMlRPcXxI0",
   authDomain:"gestion-aa07d.firebaseapp.com",
@@ -37,18 +82,19 @@ const dateTxt=t=>t?new Date(t).toLocaleString('fr-FR'):'';
 const bRef=()=>db.collection('boutiques').doc(boutiqueId);
 async function activite(texte){ if(boutiqueId) await bRef().collection('activites').add({texte,date:Date.now()}); }
 function titre(t){return `<h2>${t}</h2>`}
-function nav(items){return `<nav>${items.map(i=>`<button onclick="${i[1]}">${i[0]}</button>`).join('')}
-<button class="gris" onclick="location.reload()">Sortir</button></nav><div id="zone"></div>`}
+function nav(items){return `<div id="zone"></div><nav>${items.map(i=>
+  `<button onclick="${i[1]}">${i[0]}</button>`).join('')}
+  <button onclick="location.reload()">🚪<br>Sortir</button></nav>`}
 const zone=()=>document.getElementById('zone');
 
-/* ---------- CONNEXION nom + PIN ---------- */
 function pageConnexion(msg=''){
-  app.innerHTML=`${titre('Connexion')}
+  app.innerHTML=`<div class="hero"><div class="icone">🏪</div>
+  <h1>Bienvenue</h1><p>Entre ton nom et ton PIN pour continuer</p></div>
   <div class="carte">
-  <input id="nom" placeholder="Ton nom">
-  <input id="pin" type="password" inputmode="numeric" placeholder="Ton PIN à 4 chiffres">
-  <button style="width:100%" onclick="connexion()">Entrer</button>
-  <p style="color:#c0392b">${esc(msg)}</p></div>`;
+  <input id="nom" placeholder="👤 Ton nom">
+  <input id="pin" type="password" inputmode="numeric" placeholder="🔑 Ton PIN à 4 chiffres">
+  <button style="width:100%;padding:17px;font-size:18px" onclick="connexion()">Entrer ➜</button>
+  <p style="color:#c0392b;text-align:center">${esc(msg)}</p></div>`;
 }
 async function chercher(collection,nom,pin){
   const snap=await db.collectionGroup(collection).get();
@@ -85,20 +131,21 @@ async function nomLibre(nom){
   } return true;
 }
 
-/* ---------- INTERFACE ADMIN ---------- */
 function interfaceAdmin(){
-  document.getElementById('qui').textContent=moi.nom+' (Admin)';
-  app.innerHTML=titre('Mes boutiques')+nav([['Boutiques','adminBoutiques()'],['Créer une boutique','adminCreer()']]);
+  document.getElementById('qui').textContent=moi.nom+' · Admin';
+  app.innerHTML=titre('🏢 Mes boutiques')+nav([['🏢<br>Boutiques','adminBoutiques()'],
+    ['➕<br>Créer','adminCreer()']]);
   adminBoutiques();
 }
 async function adminBoutiques(){
   const snap=await db.collection('boutiques').get();
   zone().innerHTML=snap.docs.map(d=>{const b=d.data();return `<div class="carte">
-    <b>${esc(b.nom)}</b> - ${esc(b.ville)}<br>
-    Statut : <b>${esc(b.statut)}</b> | Abonnement : ${esc(b.abonnement||'')}<br>
+    <b style="font-size:18px">🏪 ${esc(b.nom)}</b> · ${esc(b.ville)}<br>
+    Statut : <b>${b.statut==='actif'?'🟢 actif':'🔴 coupée'}</b> · Abonnement : ${esc(b.abonnement||'')}<br>
     <button class="${b.statut==='actif'?'rouge':''}" onclick="adminStatut('${d.id}','${b.statut}')">
     ${b.statut==='actif'?'Couper':'Activer'}</button>
-    <button class="bleu" onclick="adminRenouveler('${d.id}')">Renouveler</button></div>`}).join('')||'Aucune boutique';
+    <button class="bleu" onclick="adminRenouveler('${d.id}')">Renouveler</button></div>`}).join('')
+    ||'<div class="carte">Aucune boutique</div>';
 }
 async function adminStatut(id,statut){
   await db.collection('boutiques').doc(id).update({statut:statut==='actif'?'coupe':'actif'});
@@ -109,7 +156,7 @@ async function adminRenouveler(id){
   await db.collection('boutiques').doc(id).update({abonnement:d,statut:'actif'}); adminBoutiques();
 }
 function adminCreer(){
-  zone().innerHTML=`<div class="carte">
+  zone().innerHTML=`<div class="carte"><h3>➕ Nouvelle boutique</h3>
   <input id="bNom" placeholder="Nom de la boutique">
   <input id="bVille" placeholder="Ville">
   <input id="pNom" placeholder="Nom du patron (unique)">
@@ -126,17 +173,18 @@ async function adminEnregistrer(){
     statut:'actif',abonnement:document.getElementById('bAbo').value.trim()});
   await b.collection('patrons').add({nom:pNom,pin:document.getElementById('pPin').value.trim(),role:'patron'});
   await b.collection('activites').add({texte:'Boutique créée, patron : '+pNom,date:Date.now()});
-  alert('Boutique créée'); adminBoutiques();
+  alert('✅ Boutique créée'); adminBoutiques();
 }
 
-/* ---------- INTERFACE PATRON ---------- */
 function interfacePatron(){
-  document.getElementById('qui').textContent=moi.nom+' ('+moi.boutiqueNom+')';
-  app.innerHTML=titre('Tableau de bord')+nav([
-    ['Accueil','patronAccueil()'],['Vendeurs','patronVendeurs()'],['Produits','patronProduits()'],
-    ['Ventes','listeSimple(\'ventes\',ligneVente)'],['Entrées','listeSimple(\'entrees\',ligneEntree)'],
-    ['Dettes','listeSimple(\'dettes\',ligneDette)'],['Clôtures','listeSimple(\'clotures\',ligneCloture)'],
-    ['Activités','listeSimple(\'activites\',ligneActivite)']]);
+  document.getElementById('qui').textContent=moi.nom+' · '+moi.boutiqueNom;
+  app.innerHTML=titre('📊 Tableau de bord')+nav([
+    ['🏠<br>Accueil','patronAccueil()'],['👥<br>Vendeurs','patronVendeurs()'],
+    ['📦<br>Produits','patronProduits()'],['🧾<br>Ventes','listeSimple(\'ventes\',ligneVente)'],
+    ['🚚<br>Entrées','listeSimple(\'entrees\',ligneEntree)'],
+    ['📒<br>Dettes','listeSimple(\'dettes\',ligneDette)'],
+    ['💰<br>Caisse','listeSimple(\'clotures\',ligneCloture)'],
+    ['🔔<br>Alertes','listeSimple(\'activites\',ligneActivite)']]);
   patronAccueil();
 }
 async function patronAccueil(){
@@ -144,18 +192,22 @@ async function patronAccueil(){
     bRef().collection('dettes').get(),bRef().collection('activites').orderBy('date','desc').limit(10).get()]);
   const total=v.docs.filter(x=>x.data().statut!=='supprimee').reduce((s,x)=>s+Number(x.data().total||0),0);
   const dettes=d.docs.reduce((s,x)=>s+Number(x.data().montantDu||0),0);
-  zone().innerHTML=`<div class="carte">Ventes totales : <b>${argent(total)}</b><br>
-  Dettes en cours : <b>${argent(dettes)}</b></div>
-  <h3>Dernières activités</h3>`+a.docs.map(x=>ligneActivite(x.data())).join('');
+  zone().innerHTML=`<div class="stats">
+    <div class="stat"><div class="libelle">🧾 Ventes totales</div>
+    <div class="chiffre">${argent(total)}</div></div>
+    <div class="stat jaune"><div class="libelle">📒 Dettes en cours</div>
+    <div class="chiffre">${argent(dettes)}</div></div></div>
+    <h3 style="margin-top:20px">🔔 Dernières activités</h3>`
+    +a.docs.map(x=>ligneActivite(x.data())).join('');
 }
 async function patronVendeurs(){
   const snap=await bRef().collection('vendeurs').get();
-  zone().innerHTML=`<div class="carte"><h3>Ajouter un vendeur</h3>
+  zone().innerHTML=`<div class="carte"><h3>➕ Ajouter un vendeur</h3>
   <input id="vNom" placeholder="Nom du vendeur (unique)">
   <input id="vPin" inputmode="numeric" placeholder="PIN à 4 chiffres">
-  <button onclick="patronAjouterVendeur()">Ajouter</button></div>`+
-  snap.docs.map(d=>{const v=d.data();return `<div class="carte"><b>${esc(v.nom)}</b>
-    - ${v.actif===false?'désactivé':'actif'}<br>
+  <button style="width:100%" onclick="patronAjouterVendeur()">Ajouter le vendeur</button></div>`+
+  snap.docs.map(d=>{const v=d.data();return `<div class="carte">
+  <b style="font-size:17px">👤 ${esc(v.nom)}</b> · ${v.actif===false?'🔴 désactivé':'🟢 actif'}<br>
   <button class="bleu" onclick="patronPinVendeur('${d.id}')">Changer PIN</button>
   <button class="${v.actif===false?'':'rouge'}" onclick="patronActifVendeur('${d.id}',${v.actif!==false})">
   ${v.actif===false?'Réactiver':'Désactiver'}</button></div>`}).join('');
@@ -167,19 +219,20 @@ async function patronAjouterVendeur(){
   await activite('Vendeur créé : '+nom); patronVendeurs();
 }
 async function patronPinVendeur(id){const p=prompt('Nouveau PIN');if(!p)return;
-  await bRef().collection('vendeurs').doc(id).update({pin:p});alert('PIN changé');}
+  await bRef().collection('vendeurs').doc(id).update({pin:p});alert('✅ PIN changé');}
 async function patronActifVendeur(id,actif){
   await bRef().collection('vendeurs').doc(id).update({actif:!actif});patronVendeurs();}
 async function patronProduits(){
   const snap=await bRef().collection('produits').get();
-  zone().innerHTML=`<div class="carte"><h3>Ajouter un produit</h3>
+  zone().innerHTML=`<div class="carte"><h3>➕ Ajouter un produit</h3>
   <input id="prNom" placeholder="Nom du produit">
   <input id="prQte" type="number" placeholder="Quantité en stock">
   <input id="prAchat" type="number" placeholder="Prix d'achat">
   <input id="prVente" type="number" placeholder="Prix de vente">
-  <button onclick="patronAjouterProduit()">Ajouter</button></div>`+
-  snap.docs.map(d=>{const p=d.data();return `<div class="carte"><b>${esc(p.nom)}</b><br>
-  Stock : ${p.quantite} | Achat : ${argent(p.prixAchat)} | Vente : ${argent(p.prixVente)}</div>`}).join('');
+  <button style="width:100%" onclick="patronAjouterProduit()">Ajouter le produit</button></div>`+
+  snap.docs.map(d=>{const p=d.data();return `<div class="carte">
+  <b style="font-size:17px">📦 ${esc(p.nom)}</b><br>
+  Stock : <b>${p.quantite}</b> · Achat : ${argent(p.prixAchat)} · Vente : <b>${argent(p.prixVente)}</b></div>`}).join('');
 }
 async function patronAjouterProduit(){
   await bRef().collection('produits').add({
@@ -190,47 +243,47 @@ async function patronAjouterProduit(){
   patronProduits();
 }
 
-/* ---------- LIGNES D'AFFICHAGE ---------- */
 function ligneVente(v){const sup=v.statut==='supprimee';
-  return `<div class="carte"><span class="${sup?'barre':''}"><b>${argent(v.total)}</b>
-    - ${esc(v.produit||'')} x${v.quantite||1} - ${esc(v.paiement||'')}</span><br>
-  <small>Par ${esc(v.vendeur||'')} - ${dateTxt(v.date)} - ${esc(v.client||'')}</small>
-  ${v.motif?`<br><b style="color:#c0392b">${esc(v.statut)} : ${esc(v.motif)}</b>
+  return `<div class="carte"><span class="${sup?'barre':''}">
+  <b style="font-size:18px">🧾 ${argent(v.total)}</b>
+  · ${esc(v.produit||'')} x${v.quantite||1} · ${esc(v.paiement||'')}</span><br>
+  <small>Par ${esc(v.vendeur||'')} · ${dateTxt(v.date)} ${v.client?'· '+esc(v.client):''}</small>
+  ${v.motif?`<br><b style="color:#c0392b">⚠️ ${esc(v.statut)} : ${esc(v.motif)}</b>
   ${v.ancienTotal?`<br><small>Ancien total : ${argent(v.ancienTotal)}</small>`:''}`:''}</div>`}
-function ligneEntree(e){return `<div class="carte"><b>${esc(e.produit)}</b> - ${esc(e.fournisseur)}<br>
-  Bon : ${e.qteBon} | Compté : ${e.qteComptee} | Écart : <b>${e.ecart}</b><br>
-  <small>Par ${esc(e.vendeur||'')} - ${dateTxt(e.date)}</small></div>`}
-function ligneDette(d){return `<div class="carte"><b>${esc(d.client)}</b> doit <b>${argent(d.montantDu)}</b>
-  <br><small>${dateTxt(d.date)}</small></div>`}
-function ligneCloture(c){return `<div class="carte"><b>${esc(c.vendeur)}</b><br>
-  Attendu : ${argent(c.especesAttendues)} | Compté : ${argent(c.especesComptees)} |
+function ligneEntree(e){return `<div class="carte"><b>🚚 ${esc(e.produit)}</b> · ${esc(e.fournisseur)}<br>
+  Bon : ${e.qteBon} · Compté : ${e.qteComptee} · Écart : <b>${e.ecart}</b><br>
+  <small>Par ${esc(e.vendeur||'')} · ${dateTxt(e.date)}</small></div>`}
+function ligneDette(d){return `<div class="carte">📒 <b>${esc(d.client)}</b> doit
+  <b style="font-size:17px">${argent(d.montantDu)}</b><br><small>${dateTxt(d.date)}</small></div>`}
+function ligneCloture(c){return `<div class="carte">💰 <b>${esc(c.vendeur)}</b><br>
+  Attendu : ${argent(c.especesAttendues)} · Compté : ${argent(c.especesComptees)} ·
   Écart : <b>${argent(c.ecart)}</b><br><small>${dateTxt(c.date)}</small></div>`}
-function ligneActivite(a){return `<div class="carte">${esc(a.texte)}<br><small>${dateTxt(a.date)}</small></div>`}
+function ligneActivite(a){return `<div class="carte">🔔 ${esc(a.texte)}<br><small>${dateTxt(a.date)}</small></div>`}
 async function listeSimple(collection,ligne){
   const snap=await bRef().collection(collection).get();
   const docs=snap.docs.map(d=>d.data()).sort((a,b)=>(b.date||0)-(a.date||0));
   zone().innerHTML=docs.map(ligne).join('')||'<div class="carte">Rien pour le moment</div>';
 }
 
-/* ---------- INTERFACE VENDEUR ---------- */
 function interfaceVendeur(){
-  document.getElementById('qui').textContent=moi.nom+' ('+moi.boutiqueNom+')';
-  app.innerHTML=titre('Mon travail')+nav([
-    ['Vendre','vendeurVendre()'],['Mes ventes','vendeurMesVentes()'],
-    ['Recevoir','vendeurEntree()'],['Dettes','vendeurDettes()'],['Fermer la caisse','vendeurCloture()']]);
+  document.getElementById('qui').textContent=moi.nom+' · '+moi.boutiqueNom;
+  app.innerHTML=titre('🛒 Mon travail')+nav([
+    ['🛒<br>Vendre','vendeurVendre()'],['🧾<br>Mes ventes','vendeurMesVentes()'],
+    ['🚚<br>Recevoir','vendeurEntree()'],['📒<br>Dettes','vendeurDettes()'],
+    ['💰<br>Caisse','vendeurCloture()']]);
   vendeurVendre();
 }
 async function vendeurVendre(){
   const snap=await bRef().collection('produits').get();
   window._produits=snap.docs.map(d=>({id:d.id,...d.data()}));
-  zone().innerHTML=`<div class="carte"><h3>Nouvelle vente</h3>
+  zone().innerHTML=`<div class="carte"><h3>🛒 Nouvelle vente</h3>
   <select id="sProduit">${window._produits.map((p,i)=>
-    `<option value="${i}">${esc(p.nom)} - ${argent(p.prixVente)} (stock ${p.quantite})</option>`).join('')}</select>
+    `<option value="${i}">📦 ${esc(p.nom)} · ${argent(p.prixVente)} (stock ${p.quantite})</option>`).join('')}</select>
   <input id="sQte" type="number" value="1" placeholder="Quantité">
-  <select id="sPaiement"><option value="especes">Espèces</option>
-  <option value="mobile">Mobile Money</option><option value="dette">Dette</option></select>
+  <select id="sPaiement"><option value="especes">💵 Espèces</option>
+  <option value="mobile">📱 Mobile Money</option><option value="dette">📒 Dette</option></select>
   <input id="sClient" placeholder="Nom du client (si dette)">
-  <button style="width:100%" onclick="vendeurEnregistrerVente()">Valider la vente</button></div>`;
+  <button style="width:100%;padding:17px;font-size:18px" onclick="vendeurEnregistrerVente()">✅ Valider la vente</button></div>`;
 }
 async function vendeurEnregistrerVente(){
   const p=window._produits[document.getElementById('sProduit').value];
@@ -245,7 +298,7 @@ async function vendeurEnregistrerVente(){
   await bRef().collection('produits').doc(p.id).update({quantite:p.quantite-qte});
   if(paiement==='dette') await bRef().collection('dettes').add({client,montantDu:total,date:Date.now()});
   await activite(moi.nom+' a vendu '+p.nom+' x'+qte+' = '+argent(total)+' ('+paiement+')');
-  alert('Vente enregistrée : '+argent(total)); vendeurVendre();
+  alert('✅ Vente enregistrée : '+argent(total)); vendeurVendre();
 }
 async function vendeurMesVentes(){
   const snap=await bRef().collection('ventes').get();
@@ -253,8 +306,8 @@ async function vendeurMesVentes(){
     .sort((a,b)=>(b.data().date||0)-(a.data().date||0));
   zone().innerHTML=docs.map(d=>{const v=d.data();return ligneVente(v).replace('</div>',
     v.statut==='supprimee'?'</div>':
-    `<br><button class="bleu" onclick="vendeurModifierVente('${d.id}',${v.total})">Modifier</button>
-     <button class="rouge" onclick="vendeurSupprimerVente('${d.id}')">Supprimer</button></div>`)}).join('')
+    `<br><button class="bleu" onclick="vendeurModifierVente('${d.id}',${v.total})">✏️ Modifier</button>
+     <button class="rouge" onclick="vendeurSupprimerVente('${d.id}')">🗑️ Supprimer</button></div>`)}).join('')
     ||'<div class="carte">Aucune vente</div>';
 }
 async function vendeurSupprimerVente(id){
@@ -278,12 +331,12 @@ async function vendeurModifierVente(id,total){
   vendeurMesVentes();
 }
 function vendeurEntree(){
-  zone().innerHTML=`<div class="carte"><h3>Recevoir la marchandise</h3>
+  zone().innerHTML=`<div class="carte"><h3>🚚 Recevoir la marchandise</h3>
   <input id="eProduit" placeholder="Nom du produit">
   <input id="eFourn" placeholder="Fournisseur">
   <input id="eBon" type="number" placeholder="Quantité sur le bon">
   <input id="eCompte" type="number" placeholder="Quantité que tu as comptée">
-  <button style="width:100%" onclick="vendeurEnregistrerEntree()">Enregistrer</button></div>`;
+  <button style="width:100%" onclick="vendeurEnregistrerEntree()">✅ Enregistrer</button></div>`;
 }
 async function vendeurEnregistrerEntree(){
   const bon=Number(document.getElementById('eBon').value||0);
@@ -294,16 +347,16 @@ async function vendeurEnregistrerEntree(){
     qteBon:bon,qteComptee:compte,ecart:compte-bon,photoBon:'',
     vendeur:moi.nom,date:Date.now()});
   await activite(moi.nom+' a reçu '+produit+' : bon '+bon+', compté '+compte+', écart '+(compte-bon));
-  alert('Entrée enregistrée, écart : '+(compte-bon));
+  alert('✅ Entrée enregistrée, écart : '+(compte-bon));
 }
 async function vendeurDettes(){
   const snap=await bRef().collection('dettes').get();
   window._dettes=snap.docs.map(d=>({id:d.id,...d.data()}));
-  zone().innerHTML=`<div class="carte"><h3>Enregistrer un paiement de dette</h3>
+  zone().innerHTML=`<div class="carte"><h3>📒 Paiement de dette</h3>
   <select id="dChoix">${window._dettes.map((d,i)=>
     `<option value="${i}">${esc(d.client)} doit ${argent(d.montantDu)}</option>`).join('')}</select>
   <input id="dMontant" type="number" placeholder="Montant payé">
-  <button onclick="vendeurPaiementDette()">Enregistrer le paiement</button></div>`+
+  <button style="width:100%" onclick="vendeurPaiementDette()">✅ Enregistrer le paiement</button></div>`+
   window._dettes.map(ligneDette).join('');
 }
 async function vendeurPaiementDette(){
@@ -314,7 +367,7 @@ async function vendeurPaiementDette(){
   await bRef().collection('paiements').add({client:d.client,montant,resteApres:reste,
     recuPar:moi.nom,date:Date.now()});
   await activite(moi.nom+' a reçu '+argent(montant)+' de '+d.client+', reste '+argent(reste));
-  alert('Paiement enregistré, reste : '+argent(reste)); vendeurDettes();
+  alert('✅ Paiement enregistré, reste : '+argent(reste)); vendeurDettes();
 }
 async function vendeurCloture(){
   const snap=await bRef().collection('ventes').get();
@@ -323,10 +376,12 @@ async function vendeurCloture(){
     .filter(v=>v.vendeur===moi.nom&&v.paiement==='especes'&&v.statut!=='supprimee'&&v.date>=debut.getTime())
     .reduce((s,v)=>s+Number(v.total||0),0);
   window._attendu=attendu;
-  zone().innerHTML=`<div class="carte"><h3>Fermer la caisse</h3>
-  <p>Espèces attendues aujourd'hui : <b>${argent(attendu)}</b></p>
+  zone().innerHTML=`<div class="stats"><div class="stat">
+  <div class="libelle">💵 Espèces attendues aujourd'hui</div>
+  <div class="chiffre">${argent(attendu)}</div></div></div>
+  <div class="carte"><h3>💰 Fermer la caisse</h3>
   <input id="cCompte" type="number" placeholder="Espèces que tu as comptées">
-  <button style="width:100%" onclick="vendeurEnregistrerCloture()">Fermer la caisse</button></div>`;
+  <button style="width:100%;padding:17px" onclick="vendeurEnregistrerCloture()">Fermer la caisse</button></div>`;
 }
 async function vendeurEnregistrerCloture(){
   const compte=Number(document.getElementById('cCompte').value||0);
@@ -335,7 +390,7 @@ async function vendeurEnregistrerCloture(){
     especesAttendues:window._attendu,especesComptees:compte,ecart,date:Date.now()});
   await activite(moi.nom+' a fermé la caisse : attendu '+argent(window._attendu)
     +', compté '+argent(compte)+', écart '+argent(ecart));
-  alert('Caisse fermée, écart : '+argent(ecart));
+  alert('✅ Caisse fermée, écart : '+argent(ecart));
 }
 pageConnexion();
 </script></body></html>
