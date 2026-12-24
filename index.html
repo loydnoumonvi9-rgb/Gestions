@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestion..</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f6f8;color:#222}
+header{background:#0a7a42;color:#fff;padding:14px;font-size:20px;font-weight:bold}
+main{padding:14px;max-width:700px;margin:auto}
+input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
+button{padding:13px 16px;background:#0a7a42;color:#fff;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin:4px 2px}
+button.gris{background:#666} button.rouge{background:#c0392b} button.bleu{background:#2471a3}
+.carte{background:#fff;border-radius:12px;padding:14px;margin:10px 0}
+.barre{text-decoration:line-through;color:#c0392b}
+nav button{background:#fff;color:#0a7a42;border:2px solid #0a7a42}
+small{color:#666}
+</style></head><body>
+<header>Gestion.. <span id="qui" style="float:right;font-size:14px"></span></header>
+<main id="app"></main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey:"AIzaSyD8tlfUccKrsu0O5a502_ZmEJMlRPcXxI0",
+  authDomain:"gestion-aa07d.firebaseapp.com",
+  projectId:"gestion-aa07d",
+  storageBucket:"gestion-aa07d.firebasestorage.app",
+  messagingSenderId:"977602852892",
+  appId:"1:977602852892:web:cc0e0cb49f0fdda16a07d9"
+});
+const db=firebase.firestore();
+let moi=null, boutiqueId=null;
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const argent=n=>Number(n||0).toLocaleString('fr-FR')+" F";
+const dateTxt=t=>t?new Date(t).toLocaleString('fr-FR'):'';
+const bRef=()=>db.collection('boutiques').doc(boutiqueId);
+async function activite(texte){ if(boutiqueId) await bRef().collection('activites').add({texte,date:Date.now()}); }
+function titre(t){return `<h2>${t}</h2>`}
+function nav(items){return `<nav>${items.map(i=>`<button onclick="${i[1]}">${i[0]}</button>`).join('')}
+<button class="gris" onclick="location.reload()">Sortir</button></nav><div id="zone"></div>`}
+const zone=()=>document.getElementById('zone');
+
+/* ---------- CONNEXION nom + PIN ---------- */
+function pageConnexion(msg=''){
+  app.innerHTML=`${titre('Connexion')}
+  <div class="carte">
+  <input id="nom" placeholder="Ton nom">
+  <input id="pin" type="password" inputmode="numeric" placeholder="Ton PIN à 4 chiffres">
+  <button style="width:100%" onclick="connexion()">Entrer</button>
+  <p style="color:#c0392b">${esc(msg)}</p></div>`;
+}
+async function chercher(collection,nom,pin){
+  const snap=await db.collectionGroup(collection).get();
+  for(const d of snap.docs){const x=d.data();
+    if(String(x.nom).trim().toLowerCase()===nom && String(x.pin)===pin) return {id:d.id,...x,ref:d.ref};}
+  return null;
+}
+async function connexion(){
+  const nom=document.getElementById('nom').value.trim().toLowerCase();
+  const pin=document.getElementById('pin').value.trim();
+  if(!nom||!pin) return pageConnexion('Écris ton nom et ton PIN');
+  try{
+    let u=await chercher('admins',nom,pin);
+    if(u){moi={...u,role:'admin'};return interfaceAdmin();}
+    u=await chercher('patrons',nom,pin);
+    if(u){boutiqueId=u.ref.parent.parent.id;
+      const b=await bRef().get();
+      if(b.data().statut!=='actif') return pageConnexion('Boutique coupée. Contacte l\'admin.');
+      moi={...u,role:'patron',boutiqueNom:b.data().nom};return interfacePatron();}
+    u=await chercher('vendeurs',nom,pin);
+    if(u){if(u.actif===false) return pageConnexion('Compte désactivé par ton patron.');
+      boutiqueId=u.ref.parent.parent.id;
+      const b=await bRef().get();
+      if(b.data().statut!=='actif') return pageConnexion('Boutique coupée. Contacte l\'admin.');
+      moi={...u,role:'vendeur',boutiqueNom:b.data().nom};return interfaceVendeur();}
+    pageConnexion('Nom ou PIN incorrect');
+  }catch(e){pageConnexion('Erreur : '+e.message);}
+}
+async function nomLibre(nom){
+  nom=nom.trim().toLowerCase();
+  for(const c of ['admins','patrons','vendeurs']){
+    const snap=await db.collectionGroup(c).get();
+    for(const d of snap.docs) if(String(d.data().nom).trim().toLowerCase()===nom) return false;
+  } return true;
+}
+
+/* ---------- INTERFACE ADMIN ---------- */
+function interfaceAdmin(){
+  document.getElementById('qui').textContent=moi.nom+' (Admin)';
+  app.innerHTML=titre('Mes boutiques')+nav([['Boutiques','adminBoutiques()'],['Créer une boutique','adminCreer()']]);
+  adminBoutiques();
+}
+async function adminBoutiques(){
+  const snap=await db.collection('boutiques').get();
+  zone().innerHTML=snap.docs.map(d=>{const b=d.data();return `<div class="carte">
+    <b>${esc(b.nom)}</b> - ${esc(b.ville)}<br>
+    Statut : <b>${esc(b.statut)}</b> | Abonnement : ${esc(b.abonnement||'')}<br>
+    <button class="${b.statut==='actif'?'rouge':''}" onclick="adminStatut('${d.id}','${b.statut}')">
+    ${b.statut==='actif'?'Couper':'Activer'}</button>
+    <button class="bleu" onclick="adminRenouveler('${d.id}')">Renouveler</button></div>`}).join('')||'Aucune boutique';
+}
+async function adminStatut(id,statut){
+  await db.collection('boutiques').doc(id).update({statut:statut==='actif'?'coupe':'actif'});
+  adminBoutiques();
+}
+async function adminRenouveler(id){
+  const d=prompt('Nouvelle date de fin, exemple 31/12/2026'); if(!d)return;
+  await db.collection('boutiques').doc(id).update({abonnement:d,statut:'actif'}); adminBoutiques();
+}
+function adminCreer(){
+  zone().innerHTML=`<div class="carte">
+  <input id="bNom" placeholder="Nom de la boutique">
+  <input id="bVille" placeholder="Ville">
+  <input id="pNom" placeholder="Nom du patron (unique)">
+  <input id="pPin" inputmode="numeric" placeholder="PIN du patron, 4 chiffres">
+  <input id="bAbo" placeholder="Fin d'abonnement, exemple 31/12/2026">
+  <button style="width:100%" onclick="adminEnregistrer()">Créer la boutique et le patron</button></div>`;
+}
+async function adminEnregistrer(){
+  const pNom=document.getElementById('pNom').value.trim();
+  if(!(await nomLibre(pNom))) return alert('Ce nom existe déjà, ajoute un prénom ou une initiale');
+  const b=await db.collection('boutiques').add({
+    nom:document.getElementById('bNom').value.trim(),
+    ville:document.getElementById('bVille').value.trim(),
+    statut:'actif',abonnement:document.getElementById('bAbo').value.trim()});
+  await b.collection('patrons').add({nom:pNom,pin:document.getElementById('pPin').value.trim(),role:'patron'});
+  await b.collection('activites').add({texte:'Boutique créée, patron : '+pNom,date:Date.now()});
+  alert('Boutique créée'); adminBoutiques();
+}
+
+/* ---------- INTERFACE PATRON ---------- */
+function interfacePatron(){
+  document.getElementById('qui').textContent=moi.nom+' ('+moi.boutiqueNom+')';
+  app.innerHTML=titre('Tableau de bord')+nav([
+    ['Accueil','patronAccueil()'],['Vendeurs','patronVendeurs()'],['Produits','patronProduits()'],
+    ['Ventes','listeSimple(\'ventes\',ligneVente)'],['Entrées','listeSimple(\'entrees\',ligneEntree)'],
+    ['Dettes','listeSimple(\'dettes\',ligneDette)'],['Clôtures','listeSimple(\'clotures\',ligneCloture)'],
+    ['Activités','listeSimple(\'activites\',ligneActivite)']]);
+  patronAccueil();
+}
+async function patronAccueil(){
+  const [v,d,a]=await Promise.all([bRef().collection('ventes').get(),
+    bRef().collection('dettes').get(),bRef().collection('activites').orderBy('date','desc').limit(10).get()]);
+  const total=v.docs.filter(x=>x.data().statut!=='supprimee').reduce((s,x)=>s+Number(x.data().total||0),0);
+  const dettes=d.docs.reduce((s,x)=>s+Number(x.data().montantDu||0),0);
+  zone().innerHTML=`<div class="carte">Ventes totales : <b>${argent(total)}</b><br>
+  Dettes en cours : <b>${argent(dettes)}</b></div>
+  <h3>Dernières activités</h3>`+a.docs.map(x=>ligneActivite(x.data())).join('');
+}
+async function patronVendeurs(){
+  const snap=await bRef().collection('vendeurs').get();
+  zone().innerHTML=`<div class="carte"><h3>Ajouter un vendeur</h3>
+  <input id="vNom" placeholder="Nom du vendeur (unique)">
+  <input id="vPin" inputmode="numeric" placeholder="PIN à 4 chiffres">
+  <button onclick="patronAjouterVendeur()">Ajouter</button></div>`+
+  snap.docs.map(d=>{const v=d.data();return `<div class="carte"><b>${esc(v.nom)}</b>
+    - ${v.actif===false?'désactivé':'actif'}<br>
+  <button class="bleu" onclick="patronPinVendeur('${d.id}')">Changer PIN</button>
+  <button class="${v.actif===false?'':'rouge'}" onclick="patronActifVendeur('${d.id}',${v.actif!==false})">
+  ${v.actif===false?'Réactiver':'Désactiver'}</button></div>`}).join('');
+}
+async function patronAjouterVendeur(){
+  const nom=document.getElementById('vNom').value.trim();
+  if(!(await nomLibre(nom))) return alert('Ce nom existe déjà, ajoute un prénom ou une initiale');
+  await bRef().collection('vendeurs').add({nom,pin:document.getElementById('vPin').value.trim(),role:'vendeur',actif:true});
+  await activite('Vendeur créé : '+nom); patronVendeurs();
+}
+async function patronPinVendeur(id){const p=prompt('Nouveau PIN');if(!p)return;
+  await bRef().collection('vendeurs').doc(id).update({pin:p});alert('PIN changé');}
+async function patronActifVendeur(id,actif){
+  await bRef().collection('vendeurs').doc(id).update({actif:!actif});patronVendeurs();}
+async function patronProduits(){
+  const snap=await bRef().collection('produits').get();
+  zone().innerHTML=`<div class="carte"><h3>Ajouter un produit</h3>
+  <input id="prNom" placeholder="Nom du produit">
+  <input id="prQte" type="number" placeholder="Quantité en stock">
+  <input id="prAchat" type="number" placeholder="Prix d'achat">
+  <input id="prVente" type="number" placeholder="Prix de vente">
+  <button onclick="patronAjouterProduit()">Ajouter</button></div>`+
+  snap.docs.map(d=>{const p=d.data();return `<div class="carte"><b>${esc(p.nom)}</b><br>
+  Stock : ${p.quantite} | Achat : ${argent(p.prixAchat)} | Vente : ${argent(p.prixVente)}</div>`}).join('');
+}
+async function patronAjouterProduit(){
+  await bRef().collection('produits').add({
+    nom:document.getElementById('prNom').value.trim(),
+    quantite:Number(document.getElementById('prQte').value||0),
+    prixAchat:Number(document.getElementById('prAchat').value||0),
+    prixVente:Number(document.getElementById('prVente').value||0),photo:''});
+  patronProduits();
+}
+
+/* ---------- LIGNES D'AFFICHAGE ---------- */
+function ligneVente(v){const sup=v.statut==='supprimee';
+  return `<div class="carte"><span class="${sup?'barre':''}"><b>${argent(v.total)}</b>
+    - ${esc(v.produit||'')} x${v.quantite||1} - ${esc(v.paiement||'')}</span><br>
+  <small>Par ${esc(v.vendeur||'')} - ${dateTxt(v.date)} - ${esc(v.client||'')}</small>
+  ${v.motif?`<br><b style="color:#c0392b">${esc(v.statut)} : ${esc(v.motif)}</b>
+  ${v.ancienTotal?`<br><small>Ancien total : ${argent(v.ancienTotal)}</small>`:''}`:''}</div>`}
+function ligneEntree(e){return `<div class="carte"><b>${esc(e.produit)}</b> - ${esc(e.fournisseur)}<br>
+  Bon : ${e.qteBon} | Compté : ${e.qteComptee} | Écart : <b>${e.ecart}</b><br>
+  <small>Par ${esc(e.vendeur||'')} - ${dateTxt(e.date)}</small></div>`}
+function ligneDette(d){return `<div class="carte"><b>${esc(d.client)}</b> doit <b>${argent(d.montantDu)}</b>
+  <br><small>${dateTxt(d.date)}</small></div>`}
+function ligneCloture(c){return `<div class="carte"><b>${esc(c.vendeur)}</b><br>
+  Attendu : ${argent(c.especesAttendues)} | Compté : ${argent(c.especesComptees)} |
+  Écart : <b>${argent(c.ecart)}</b><br><small>${dateTxt(c.date)}</small></div>`}
+function ligneActivite(a){return `<div class="carte">${esc(a.texte)}<br><small>${dateTxt(a.date)}</small></div>`}
+async function listeSimple(collection,ligne){
+  const snap=await bRef().collection(collection).get();
+  const docs=snap.docs.map(d=>d.data()).sort((a,b)=>(b.date||0)-(a.date||0));
+  zone().innerHTML=docs.map(ligne).join('')||'<div class="carte">Rien pour le moment</div>';
+}
+
+/* ---------- INTERFACE VENDEUR ---------- */
+function interfaceVendeur(){
+  document.getElementById('qui').textContent=moi.nom+' ('+moi.boutiqueNom+')';
+  app.innerHTML=titre('Mon travail')+nav([
+    ['Vendre','vendeurVendre()'],['Mes ventes','vendeurMesVentes()'],
+    ['Recevoir','vendeurEntree()'],['Dettes','vendeurDettes()'],['Fermer la caisse','vendeurCloture()']]);
+  vendeurVendre();
+}
+async function vendeurVendre(){
+  const snap=await bRef().collection('produits').get();
+  window._produits=snap.docs.map(d=>({id:d.id,...d.data()}));
+  zone().innerHTML=`<div class="carte"><h3>Nouvelle vente</h3>
+  <select id="sProduit">${window._produits.map((p,i)=>
+    `<option value="${i}">${esc(p.nom)} - ${argent(p.prixVente)} (stock ${p.quantite})</option>`).join('')}</select>
+  <input id="sQte" type="number" value="1" placeholder="Quantité">
+  <select id="sPaiement"><option value="especes">Espèces</option>
+  <option value="mobile">Mobile Money</option><option value="dette">Dette</option></select>
+  <input id="sClient" placeholder="Nom du client (si dette)">
+  <button style="width:100%" onclick="vendeurEnregistrerVente()">Valider la vente</button></div>`;
+}
+async function vendeurEnregistrerVente(){
+  const p=window._produits[document.getElementById('sProduit').value];
+  const qte=Number(document.getElementById('sQte').value||1);
+  const paiement=document.getElementById('sPaiement').value;
+  const client=document.getElementById('sClient').value.trim();
+  if(qte>p.quantite) return alert('Stock insuffisant : il reste '+p.quantite);
+  if(paiement==='dette'&&!client) return alert('Écris le nom du client pour la dette');
+  const total=p.prixVente*qte;
+  await bRef().collection('ventes').add({produit:p.nom,produitId:p.id,quantite:qte,
+    total,paiement,client,vendeur:moi.nom,statut:'valide',motif:'',date:Date.now()});
+  await bRef().collection('produits').doc(p.id).update({quantite:p.quantite-qte});
+  if(paiement==='dette') await bRef().collection('dettes').add({client,montantDu:total,date:Date.now()});
+  await activite(moi.nom+' a vendu '+p.nom+' x'+qte+' = '+argent(total)+' ('+paiement+')');
+  alert('Vente enregistrée : '+argent(total)); vendeurVendre();
+}
+async function vendeurMesVentes(){
+  const snap=await bRef().collection('ventes').get();
+  const docs=snap.docs.filter(d=>d.data().vendeur===moi.nom)
+    .sort((a,b)=>(b.data().date||0)-(a.data().date||0));
+  zone().innerHTML=docs.map(d=>{const v=d.data();return ligneVente(v).replace('</div>',
+    v.statut==='supprimee'?'</div>':
+    `<br><button class="bleu" onclick="vendeurModifierVente('${d.id}',${v.total})">Modifier</button>
+     <button class="rouge" onclick="vendeurSupprimerVente('${d.id}')">Supprimer</button></div>`)}).join('')
+    ||'<div class="carte">Aucune vente</div>';
+}
+async function vendeurSupprimerVente(id){
+  const motif=prompt('Motif de la suppression (obligatoire, le patron le verra)');
+  if(!motif||!motif.trim()) return alert('Sans motif, impossible de supprimer');
+  const ref=bRef().collection('ventes').doc(id); const v=(await ref.get()).data();
+  await ref.update({statut:'supprimee',motif:motif.trim(),ancienTotal:v.total});
+  if(v.produitId){const pr=bRef().collection('produits').doc(v.produitId);
+    const p=(await pr.get()).data(); if(p) await pr.update({quantite:p.quantite+(v.quantite||1)});}
+  await activite(moi.nom+' a SUPPRIMÉ une vente de '+argent(v.total)+', motif : '+motif.trim());
+  vendeurMesVentes();
+}
+async function vendeurModifierVente(id,total){
+  const nouveau=prompt('Nouveau total en francs',total); if(!nouveau)return;
+  const motif=prompt('Motif de la modification (obligatoire, le patron le verra)');
+  if(!motif||!motif.trim()) return alert('Sans motif, impossible de modifier');
+  await bRef().collection('ventes').doc(id).update(
+    {total:Number(nouveau),statut:'modifiee',motif:motif.trim(),ancienTotal:total});
+  await activite(moi.nom+' a MODIFIÉ une vente : '+argent(total)+' devient '
+    +argent(nouveau)+', motif : '+motif.trim());
+  vendeurMesVentes();
+}
+function vendeurEntree(){
+  zone().innerHTML=`<div class="carte"><h3>Recevoir la marchandise</h3>
+  <input id="eProduit" placeholder="Nom du produit">
+  <input id="eFourn" placeholder="Fournisseur">
+  <input id="eBon" type="number" placeholder="Quantité sur le bon">
+  <input id="eCompte" type="number" placeholder="Quantité que tu as comptée">
+  <button style="width:100%" onclick="vendeurEnregistrerEntree()">Enregistrer</button></div>`;
+}
+async function vendeurEnregistrerEntree(){
+  const bon=Number(document.getElementById('eBon').value||0);
+  const compte=Number(document.getElementById('eCompte').value||0);
+  const produit=document.getElementById('eProduit').value.trim();
+  await bRef().collection('entrees').add({produit,
+    fournisseur:document.getElementById('eFourn').value.trim(),
+    qteBon:bon,qteComptee:compte,ecart:compte-bon,photoBon:'',
+    vendeur:moi.nom,date:Date.now()});
+  await activite(moi.nom+' a reçu '+produit+' : bon '+bon+', compté '+compte+', écart '+(compte-bon));
+  alert('Entrée enregistrée, écart : '+(compte-bon));
+}
+async function vendeurDettes(){
+  const snap=await bRef().collection('dettes').get();
+  window._dettes=snap.docs.map(d=>({id:d.id,...d.data()}));
+  zone().innerHTML=`<div class="carte"><h3>Enregistrer un paiement de dette</h3>
+  <select id="dChoix">${window._dettes.map((d,i)=>
+    `<option value="${i}">${esc(d.client)} doit ${argent(d.montantDu)}</option>`).join('')}</select>
+  <input id="dMontant" type="number" placeholder="Montant payé">
+  <button onclick="vendeurPaiementDette()">Enregistrer le paiement</button></div>`+
+  window._dettes.map(ligneDette).join('');
+}
+async function vendeurPaiementDette(){
+  const d=window._dettes[document.getElementById('dChoix').value]; if(!d)return;
+  const montant=Number(document.getElementById('dMontant').value||0);
+  const reste=Math.max(0,d.montantDu-montant);
+  await bRef().collection('dettes').doc(d.id).update({montantDu:reste});
+  await bRef().collection('paiements').add({client:d.client,montant,resteApres:reste,
+    recuPar:moi.nom,date:Date.now()});
+  await activite(moi.nom+' a reçu '+argent(montant)+' de '+d.client+', reste '+argent(reste));
+  alert('Paiement enregistré, reste : '+argent(reste)); vendeurDettes();
+}
+async function vendeurCloture(){
+  const snap=await bRef().collection('ventes').get();
+  const debut=new Date(); debut.setHours(0,0,0,0);
+  const attendu=snap.docs.map(d=>d.data())
+    .filter(v=>v.vendeur===moi.nom&&v.paiement==='especes'&&v.statut!=='supprimee'&&v.date>=debut.getTime())
+    .reduce((s,v)=>s+Number(v.total||0),0);
+  window._attendu=attendu;
+  zone().innerHTML=`<div class="carte"><h3>Fermer la caisse</h3>
+  <p>Espèces attendues aujourd'hui : <b>${argent(attendu)}</b></p>
+  <input id="cCompte" type="number" placeholder="Espèces que tu as comptées">
+  <button style="width:100%" onclick="vendeurEnregistrerCloture()">Fermer la caisse</button></div>`;
+}
+async function vendeurEnregistrerCloture(){
+  const compte=Number(document.getElementById('cCompte').value||0);
+  const ecart=compte-window._attendu;
+  await bRef().collection('clotures').add({vendeur:moi.nom,
+    especesAttendues:window._attendu,especesComptees:compte,ecart,date:Date.now()});
+  await activite(moi.nom+' a fermé la caisse : attendu '+argent(window._attendu)
+    +', compté '+argent(compte)+', écart '+argent(ecart));
+  alert('Caisse fermée, écart : '+argent(ecart));
+}
+pageConnexion();
+</script></body></html>
