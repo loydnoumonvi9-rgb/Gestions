@@ -1,0 +1,11 @@
+{
+  "name": "Gestion..",
+  "short_name": "Gestion..",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#063d24",
+  "theme_color": "#063d24",
+  "icons": [
+    { "src": "icone.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
