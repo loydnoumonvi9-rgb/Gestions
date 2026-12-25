@@ -12,7 +12,8 @@ header{position:sticky;top:0;background:#fff;padding:13px 16px;display:flex;alig
 .logo{font-size:21px;font-weight:800}.logo span{color:#f2b705}
 header small{display:block;color:#71837a;font-size:12px}
 #qui{margin-left:auto;background:#e8f6ee;color:#075e32;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:700}
-main{padding:18px 16px 115px;max-width:760px;margin:auto}
+.iconeHaut{width:40px;height:40px;border-radius:50%;background:#f2f8f4;color:#075e32;padding:0;margin:0;font-size:18px;flex:none}
+main{padding:18px 16px 125px;max-width:760px;margin:auto}
 h2{font-size:24px;margin:2px 0 3px}.sous{color:#71837a;margin:0 0 16px}
 h3{font-size:18px;margin:18px 0 10px}
 label{display:block;font-size:13px;font-weight:700;color:#40534a;margin:14px 0 6px}
@@ -43,9 +44,15 @@ button.plein{width:100%;padding:17px;font-size:17px;margin:14px 0 4px}
 .barre{text-decoration:line-through;color:#c0392b}
 .alerte{background:#fff5f4;border:1.5px solid #f3c6c1;border-radius:18px;padding:15px;margin:12px 0}
 .ok{background:#effaf2;border:1.5px solid #bfe6cd;border-radius:18px;padding:15px;margin:12px 0}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;overflow-x:auto;border-top:1px solid #e3ede5;padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:20}
-nav button{flex:1;background:none;color:#66796d;font-size:11px;padding:7px 3px;margin:0;white-space:nowrap}
-nav button b{display:block;font-size:20px;margin-bottom:2px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;align-items:flex-end;border-top:1px solid #e3ede5;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -4px 18px rgba(20,60,35,.07)}
+nav button{flex:1;background:none;color:#8a9a90;font-size:11px;font-weight:700;padding:4px 2px;margin:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.actif{color:#0a7a42}
+nav button.plusCentre{flex:0 0 64px}
+nav button.plusCentre span{width:56px;height:56px;border-radius:50%;margin-top:-30px;background:linear-gradient(135deg,#0a7a42,#12b76a);color:#fff;font-size:32px;font-weight:400;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(10,122,66,.4);border:4px solid #fff}
+#feuille{position:fixed;inset:0;background:rgba(10,30,18,.45);z-index:30;display:none}
+#feuille .boite{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+#feuille .boite button{width:100%;text-align:left;background:#f2f8f4;color:#16301f;padding:17px;border-radius:16px;margin:6px 0;font-size:16px}
 .grille{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .produit{background:#fff;border:1px solid #e3ede5;border-radius:18px;padding:14px;position:relative}
 .produit .img{height:76px;border-radius:13px;background:#e8f6ee;display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:9px}
@@ -62,26 +69,31 @@ nav button b{display:block;font-size:20px;margin-bottom:2px}
 .etape.actif{color:#075e32}.etape.actif i{background:#0a7a42;color:#fff}
 .photoZone{border:2px dashed #8fd0a8;background:#f0faf3;border-radius:18px;padding:26px;text-align:center;color:#075e32;font-weight:700}
 .initiales{width:48px;height:48px;border-radius:50%;background:#dcf2e5;color:#075e32;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
-#installer{display:none;background:#fff8dd;border:1.5px solid #ffd23f;border-radius:18px;padding:16px;margin:12px 0;text-align:center}
+#installer{background:#fff8dd;border:1.5px solid #ffd23f;border-radius:18px;padding:16px;margin:12px 0;text-align:center}
 .hero{text-align:center;padding:20px 8px 2px}.hero h1{font-size:30px;margin:8px 0 3px}
 </style></head><body>
 <header><div class="logoIcone">🛡️</div>
 <div><div class="logo">Gestion<span>.</span></div><small>Anti-vol boutique</small></div>
-<span id="qui"></span></header>
-<main><div id="installer">📲 <b>Installe l'appli sur ton téléphone</b><br>
-<button onclick="installerAppli()">Installer l'appli</button></div>
+<span id="qui"></span>
+<button class="iconeHaut" title="Télécharger l'appli" onclick="installerAppli()">⬇️</button>
+<button class="iconeHaut" id="btnSortir" title="Déconnexion" style="display:none" onclick="deconnexion()">⏻</button>
+</header>
+<main><div id="installer">📲 <b>Télécharge l'appli sur ton téléphone</b><br>
+<button onclick="installerAppli()">⬇️ Installer Gestion</button></div>
 <div id="app"></div></main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 let inviteInstall=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();inviteInstall=e;
-document.getElementById('installer').style.display='block';});
-async function installerAppli(){if(!inviteInstall)return alert("Ouvre le menu du navigateur (les 3 points) puis : Ajouter à l'écran d'accueil");
-inviteInstall.prompt();await inviteInstall.userChoice;
-document.getElementById('installer').style.display='none';}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();inviteInstall=e;});
+async function installerAppli(){
+if(window.matchMedia('(display-mode: standalone)').matches)return alert("✅ L'appli est déjà installée sur ce téléphone");
+if(!inviteInstall)return alert("Pour installer :\n1. Touche les 3 points en haut du navigateur\n2. Touche : Ajouter à l'écran d'accueil\n3. Touche : Installer");
+inviteInstall.prompt();const r=await inviteInstall.userChoice;
+if(r.outcome==='accepted')document.getElementById('installer').style.display='none';}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+function deconnexion(){if(confirm('Te déconnecter de Gestion ?'))location.reload();}
 
 firebase.initializeApp({apiKey:"AIzaSyD8tlfUccKrsu0O5a502_ZmEJMlRPcXxI0",
 authDomain:"gestion-aa07d.firebaseapp.com",projectId:"gestion-aa07d",
@@ -96,9 +108,28 @@ const debutJour=(decal=0)=>{const d=new Date();d.setHours(0,0,0,0);return d.getT
 const bRef=()=>db.collection('boutiques').doc(boutiqueId);
 async function activite(t){if(boutiqueId)await bRef().collection('activites').add({texte:t,date:Date.now()});}
 function entete(t,s){return `<h2>${t}</h2><p class="sous">${s}</p>`}
-function nav(items){return `<div id="zone"></div><nav>${items.map(i=>
-`<button onclick="${i[2]}"><b>${i[0]}</b>${i[1]}</button>`).join('')}
-<button onclick="location.reload()"><b>🚪</b>Sortir</button></nav>`}
+const ICONES={
+accueil:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+ventes:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+stock:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+antivol:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+caisse:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M3 11h18M7 16h4"/>',
+produits:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+plus:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
+function nav(items,actionPlus){
+return `<div id="zone"></div><div id="feuille" onclick="this.style.display='none'">
+<div class="boite" id="feuilleBoite" onclick="event.stopPropagation()"></div></div>
+<nav>${items.map((i,n)=>n===2
+?`<button class="plusCentre" onclick="${actionPlus}"><span>+</span>${i}</button>`
+:`<button class="${n===0?'actif':''}" onclick="activerMenu(this);${i[2]}">
+<svg viewBox="0 0 24 24">${ICONES[i[0]]}</svg>${i[1]}</button>`).join('')}</nav>`}
+function activerMenu(b){document.querySelectorAll('nav button').forEach(x=>x.classList.remove('actif'));
+b.classList.add('actif');window.scrollTo(0,0);}
+function feuille(titre,actions){
+document.getElementById('feuilleBoite').innerHTML=`<h3 style="margin-top:0">${titre}</h3>`+
+actions.map(a=>`<button onclick="document.getElementById('feuille').style.display='none';${a[1]}">${a[0]}</button>`).join('')+
+`<button onclick="document.getElementById('feuille').style.display='none'">Fermer</button>`;
+document.getElementById('feuille').style.display='block';}
 const zone=()=>document.getElementById('zone');
 function confirmation(titre,detail,retour,autre){
 zone().innerHTML=`<div class="carte" style="text-align:center"><div class="rond">✓</div>
@@ -106,6 +137,8 @@ zone().innerHTML=`<div class="carte" style="text-align:center"><div class="rond"
 <button class="plein" onclick="${retour}">Terminer</button>
 ${autre?`<button class="plein blanc" onclick="${autre[1]}">${autre[0]}</button>`:''}
 <small>${new Date().toLocaleString('fr-FR')}</small></div>`;}
+function connecte(texte){document.getElementById('qui').textContent=texte;
+document.getElementById('btnSortir').style.display='block';}
 
 function pageConnexion(msg=''){
 app.innerHTML=`<div class="hero"><div class="rond">🛡️</div><h1>Bienvenue</h1>
@@ -138,10 +171,12 @@ for(const c of['admins','patrons','vendeurs']){const s=await db.collectionGroup(
 for(const d of s.docs)if(String(d.data().nom).trim().toLowerCase()===nom)return false;}return true;}
 
 /* ADMIN */
-function interfaceAdmin(){document.getElementById('qui').textContent=moi.nom+' · Admin';
+function interfaceAdmin(){connecte(moi.nom+' · Admin');
 app.innerHTML=entete('Bonjour, '+esc(moi.nom),"Voici l'état de toutes tes boutiques")
-+nav([['🏠','Accueil','adminBoutiques()'],['🏢','Boutiques','adminBoutiques()'],['➕','Créer','adminCreer()']]);
-adminBoutiques();}
++nav([['accueil','Accueil','adminBoutiques()'],['stock','Boutiques','adminBoutiques()'],
+'Créer',['antivol','Alertes','adminBoutiques()'],
+['plus','Plus',"feuille('Plus',[['➕ Nouvelle boutique','adminCreer()'],['⬇️ Télécharger l\\'appli','installerAppli()'],['⏻ Déconnexion','deconnexion()']])"]],
+'adminCreer()');adminBoutiques();}
 async function adminBoutiques(){zone().innerHTML='<div class="carte">Chargement...</div>';
 const snap=await db.collection('boutiques').get();
 let actives=0,ventesJour=0,alertes=0,cartes='';
@@ -187,12 +222,13 @@ await b.collection('activites').add({texte:'Boutique créée, patron : '+pNom,da
 confirmation('Boutique créée',`<div class="ok">Le patron <b>${esc(pNom)}</b> peut déjà se connecter avec son nom et son PIN.</div>`,'adminBoutiques()');}
 
 /* PATRON */
-function interfacePatron(){document.getElementById('qui').textContent=moi.nom+' · '+moi.boutiqueNom;
+function interfacePatron(){connecte(moi.nom+' · '+moi.boutiqueNom);
 app.innerHTML=entete('Bonjour, Patron',esc(moi.boutiqueNom)+' · résumé de ta boutique')
-+nav([['🏠','Accueil','patronAccueil()'],['🧾','Ventes',"listeSimple('ventes',ligneVente)"],
-['📦','Stock','patronProduits()'],['👥','Vendeurs','patronVendeurs()'],
-['📒','Dettes',"listeSimple('dettes',ligneDette)"],
-['🛡️','Antivol',"listeSimple('activites',ligneActivite)"]]);
++nav([['accueil','Accueil','patronAccueil()'],
+['ventes','Ventes',"listeSimple('ventes',ligneVente)"],
+'Ajouter',['stock','Stock','patronProduits()'],
+['antivol','Sécurité',"listeSimple('activites',ligneActivite)"]],
+"feuille('Ajouter',[['📦 Nouveau produit','patronProduits()'],['👥 Mes vendeurs','patronVendeurs()'],['📒 Dettes clients',\"listeSimple('dettes',ligneDette)\"],['💰 Clôtures de caisse',\"listeSimple('clotures',ligneCloture)\"],['🚚 Entrées de stock',\"listeSimple('entrees',ligneEntree)\"],['⬇️ Télécharger l\\'appli','installerAppli()'],['⏻ Déconnexion','deconnexion()']])");
 patronAccueil();}
 async function patronAccueil(){
 const[v,d,a,p,c]=await Promise.all([bRef().collection('ventes').get(),
@@ -302,11 +338,11 @@ zone().innerHTML=(c==='dettes'?`<div class="grande"><small>Total des dettes</sma
 +(docs.map(ligne).join('')||'<div class="carte">Rien pour le moment</div>');}
 
 /* VENDEUR */
-function interfaceVendeur(){document.getElementById('qui').textContent=moi.nom+' · '+moi.boutiqueNom;
+function interfaceVendeur(){connecte(moi.nom+' · '+moi.boutiqueNom);
 app.innerHTML=entete('Bonjour, '+esc(moi.nom),'Vendeur · '+esc(moi.boutiqueNom))
-+nav([['🏠','Accueil','vendeurVendre()'],['🛒','Vendre','vendeurVendre()'],
-['🧾','Mes ventes','vendeurMesVentes()'],['🚚','Recevoir','vendeurEntree()'],
-['📒','Dettes','vendeurDettes()'],['💰','Caisse','vendeurCloture()']]);
++nav([['accueil','Accueil','vendeurVendre()'],['produits','Produits','vendeurVendre()'],
+'Vendre',['ventes','Ventes','vendeurMesVentes()'],['caisse','Caisse','vendeurCloture()']],
+"feuille('Que veux-tu faire ?',[['🛒 Nouvelle vente','vendeurVendre()'],['🚚 Recevoir du stock','vendeurEntree()'],['📒 Dettes clients','vendeurDettes()'],['💰 Fermer la caisse','vendeurCloture()'],['⬇️ Télécharger l\\'appli','installerAppli()'],['⏻ Déconnexion','deconnexion()']])");
 vendeurVendre();}
 async function vendeurVendre(){const s=await bRef().collection('produits').get();
 window._produits=s.docs.map(d=>({id:d.id,...d.data()}));
