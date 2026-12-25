@@ -1269,7 +1269,7 @@ if(!motif||!motif.trim())return alert('Sans motif, impossible');
 const ref=col('ventes').doc(id),v=(await ref.get()).data();
 await ref.update({statut:'supprimee',motif:motif.trim(),ancienTotal:v.total});
 for(const x of(v.items||[])){const pr=col('produits').doc(x.produitId);
-const p=(awaitawait pr.get()).data();if(p)await pr.update({quantite:p.quantite+x.quantite});}
+const p=(await pr.get()).data();if(p)await pr.update({quantite:p.quantite+x.quantite});}
 await activite(moi.nom+' a SUPPRIMÉ une vente de '+F(v.total)+', motif : '+motif.trim(),'alerte');
 vendeurMesVentes();}
 async function modifierVente(id,total){
