@@ -40,6 +40,7 @@ label{display:block;font-size:12px;font-weight:700;color:#475069;margin:11px 0 5
 input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:13px;font-size:15px;background:#fff;color:var(--ink);outline:none;font-family:inherit}
 input:focus,select:focus,textarea:focus{border-color:var(--p1)}
 button{border:0;border-radius:13px;padding:12px 15px;font-size:14px;font-weight:800;cursor:pointer;background:var(--grad);color:#fff}
+button:disabled{opacity:.65;cursor:wait}
 button.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 button.green{background:var(--ok);color:#fff}
 button.danger{background:var(--badSoft);color:var(--bad);border:1px solid #f7c7c3}
@@ -105,7 +106,7 @@ nav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width
   <div id="app"></div>
 </main>
 
-<nav id="nav" style="display:none"></nav>
+<nav id="navBar" style="display:none"></nav>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -166,11 +167,11 @@ document.getElementById('btnInstallTop').onclick = doInstall;
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 syncInstall();
 
-/* ÉTAT & HELPERS FIRESTORE (COLLECTIONS META AI) */
+/* ÉTAT & HELPERS FIRESTORE */
 let moi = null, boutiqueId = null, boutique = {};
 let _produits = [], _clients = [], _panier = {}, _paiement = 'especes', _cat = 'Tout', _rech = '', _clot = null;
 const app = document.getElementById('app');
-const nav = document.getElementById('nav');
+const navBar = document.getElementById('navBar');
 const bRef = () => db.collection('boutiques').doc(boutiqueId);
 const col = (c) => bRef().collection(c);
 const tout = async (c) => (await col(c).get()).docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -193,8 +194,8 @@ const ICONS = {
   caisse: '<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M3 11h18"/>'
 };
 function setNav(items, activeIdx) {
-  nav.style.display = 'flex';
-  nav.innerHTML = items.map((it, i) => `
+  navBar.style.display = 'flex';
+  navBar.innerHTML = items.map((it, i) => `
     <button class="${i === activeIdx ? 'on' : ''}" onclick="${it[2]}">
       <svg viewBox="0 0 24 24">${ICONES[it[0]] || ICONS.accueil}</svg>
       <span>${esc(it[1])}</span>
@@ -207,8 +208,9 @@ async function numero(prefixe) {
   let n = 1;
   await db.runTransaction(async (t) => {
     const d = await t.get(ref);
-    n = (d.data()['compteur_' + prefixe] || 0) + 1;
-    t.update(ref, { ['compteur_' + prefixe]: n });
+    const data = d.exists ? d.data() : {};
+    n = (data['compteur_' + prefixe] || 0) + 1;
+    t.set(ref, { ['compteur_' + prefixe]: n }, { merge: true });
   });
   return `${prefixe}-${new Date().getFullYear()}-${String(n).padStart(4, '0')}`;
 }
@@ -227,53 +229,77 @@ function lirePhoto(file) {
   });
 }
 
-/* PAGE DE CONNEXION UNIQUE (NOM + PIN, COMME META AI) */
-function pageConnexion(msg = '') {
-  nav.style.display = 'none';
+/* PAGE DE CONNEXION UNIQUE (NOM + PIN) */
+function pageConnexion(msg = '', valNom = '', valPin = '') {
+  navBar.style.display = 'none';
   setHeader(salutation(), "Entrez votre nom et votre PIN pour continuer.", "Lomé, Togo", "G", false);
   app.innerHTML = `
     <div class="card mainCard">
-      <label>👤 Nom</label><input id="nom" placeholder="Votre nom">
-      <label>🔑 Code PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="4 chiffres">
-      <button class="full" style="margin-top:14px" onclick="connexion()">Entrer ➜</button>
-      ${msg ? `<p style="color:var(--bad);font-weight:700;text-align:center;margin:10px 0 0">${esc(msg)}</p>` : ''}
+      <label>👤 Nom</label><input id="nom" value="${esc(valNom)}" placeholder="ex: robert">
+      <label>🔑 Code PIN</label><input id="pin" type="password" inputmode="numeric" value="${esc(valPin)}" placeholder="0000">
+      <button class="full" id="btnLogin" style="margin-top:14px" onclick="connexion()">Entrer ➜</button>
+      <div id="loginErr" style="color:var(--bad);font-weight:700;text-align:center;margin:10px 0 0">${esc(msg)}</div>
     </div>
   `;
 }
+
+function pinMatch(dbPin, inputPin) {
+  const a = String(dbPin ?? '').trim();
+  const b = String(inputPin ?? '').trim();
+  return a === b || a.padStart(4, '0') === b || b.padStart(4, '0') === a;
+}
+
 async function chercher(c, nom, pin) {
   const s = await db.collectionGroup(c).get();
   for (const d of s.docs) {
-    const x = d.data();
-    if (String(x.nom || '').trim().toLowerCase() === nom && String(x.pin || '') === pin) {
+    const x = d.data() || {};
+    if (String(x.nom || '').trim().toLowerCase() === nom && pinMatch(x.pin, pin)) {
       return { id: d.id, ...x, ref: d.ref };
     }
   }
   return null;
 }
+
 async function connexion() {
-  const nom = document.getElementById('nom').value.trim().toLowerCase();
-  const pin = document.getElementById('pin').value.trim();
-  if (!nom || !pin) return pageConnexion('Écris ton nom et ton PIN');
+  const nomEl = document.getElementById('nom');
+  const pinEl = document.getElementById('pin');
+  const btn = document.getElementById('btnLogin');
+  const errEl = document.getElementById('loginErr');
+  const rawNom = (nomEl?.value || '').trim();
+  const rawPin = (pinEl?.value || '').trim();
+  const nom = rawNom.toLowerCase();
+
+  if (!nom || !rawPin) {
+    if (errEl) errEl.textContent = 'Écris ton nom et ton PIN';
+    return;
+  }
+
+  if (btn) { btn.disabled = true; btn.textContent = 'Connexion...'; }
+  if (errEl) errEl.textContent = '';
+
   try {
-    let u = await chercher('admins', nom, pin);
+    let u = await chercher('admins', nom, rawPin);
     if (u) {
       moi = { ...u, role: 'admin', adminUid: ADMIN_UID };
-      return interfaceAdmin();
+      return await interfaceAdmin();
     }
     for (const role of ['patrons', 'vendeurs']) {
-      u = await chercher(role, nom, pin);
+      u = await chercher(role, nom, rawPin);
       if (u) {
-        if (u.actif === false) return pageConnexion('Compte désactivé.');
+        if (u.actif === false) return pageConnexion('Compte désactivé.', rawNom, rawPin);
         boutiqueId = u.ref.parent.parent.id;
         boutique = (await bRef().get()).data() || {};
-        if (boutique.statut !== 'actif') return pageConnexion("Boutique coupée. Contacte l'admin.");
+        if (boutique.statut !== 'actif') return pageConnexion("Boutique coupée. Contacte l'admin.", rawNom, rawPin);
         moi = { ...u, role: role === 'patrons' ? 'patron' : 'vendeur', boutiqueNom: boutique.nom };
-        return role === 'patrons' ? patronAccueil() : vendeurVendre();
+        return role === 'patrons' ? await patronAccueil() : await vendeurVendre();
       }
     }
-    pageConnexion('Nom ou PIN incorrect');
+    pageConnexion('Nom ou PIN incorrect', rawNom, rawPin);
   } catch (e) {
-    pageConnexion('Erreur : ' + e.message);
+    console.error(e);
+    pageConnexion('Erreur Firestore (' + (e.code || 'inconnu') + ') : ' + (e.message || e), rawNom, rawPin);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Entrer ➜'; }
   }
 }
 
@@ -343,7 +369,7 @@ async function adminEnregistrer() {
 async function adminToggle(id, s) { await db.collection('boutiques').doc(id).update({ statut: s === 'actif' ? 'coupe' : 'actif' }); interfaceAdmin(0); }
 async function adminSuppr(id) { if (!confirm('Supprimer cette boutique ?')) return; await db.collection('boutiques').doc(id).delete(); interfaceAdmin(0); }
 
-/* PATRON (DESIGN FIDÈLE À LA CAPTURE) */
+/* PATRON */
 async function patronAccueil(active = 0) {
   setHeader(salutation() + ', Patron', "Voici l'essentiel de votre boutique aujourd'hui.", boutique.ville || 'Lomé, Togo', moi.nom, true);
   setNav([['accueil','Accueil','patronAccueil(0)'],['ventes','Ventes','patronSoir()'],['stock','Stock','patronStock()'],['secu','Sécurité','patronSecu()']], active);
