@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gestion</title><meta name="theme-color" content="#0b6e3f">
+<title>Gestion</title><meta name="theme-color" content="#0b4fd8">
 <style>
 :root{--vert:#0b6e3f;--vertFonce:#0a4d2c;--vertClair:#e9f4ee;--texte:#1c2b22;--gris:#7a8a80;--bord:#e6ece8;--rouge:#c0392b;--or:#d9a400}
 *{box-sizing:border-box}
@@ -11,8 +11,8 @@ body{font-family:'Segoe UI',Arial,sans-serif;margin:0;background:#f6f8f7;color:v
 @keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
 @keyframes tracer{to{stroke-dashoffset:0}}
 header{position:sticky;top:0;background:#fff;padding:12px 16px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--bord);z-index:20}
-.logoIcone{width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,var(--vertFonce),#0e8a52);display:flex;align-items:center;justify-content:center;flex:none}
-.logo{font-size:21px;font-weight:800;letter-spacing:-.5px}.logo span{color:var(--or)}
+.logoIcone{width:46px;height:46px;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.logo{font-size:21px;font-weight:800;letter-spacing:-.5px}.logo span{color:#0b4fd8}
 header small{display:block;color:var(--gris);font-size:11px}
 #qui{margin-left:auto;background:var(--vertClair);color:var(--vertFonce);padding:7px 11px;border-radius:20px;font-size:12px;font-weight:700}
 .iconeHaut{width:40px;height:40px;border-radius:50%;background:#f2f6f3;color:var(--vertFonce);padding:0;margin:0;font-size:16px;flex:none}
@@ -99,11 +99,12 @@ nav button.plusCentre span{width:56px;height:56px;border-radius:50%;margin-top:-
 .courbeTrace{stroke-dasharray:1400;stroke-dashoffset:1400;animation:tracer 1.4s ease forwards}
 .zoneCourbe{animation:fondu 1s ease .3s both}
 .pointCourbe{animation:pop .4s ease both}
-#bienvenue{position:fixed;inset:0;z-index:50;background:linear-gradient(150deg,var(--vertFonce),var(--vert) 60%,#0e8a52);color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
+#bienvenue{position:fixed;inset:0;z-index:50;background:linear-gradient(150deg,#073a9e,#0b4fd8 60%,#2f74e8);color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
 #bienvenue .contenu{animation:pop .6s ease both}
 #bienvenue h1{font-size:34px;margin:16px 0 6px;letter-spacing:-.5px}
-#bienvenue .logoIcone{width:84px;height:84px;border-radius:24px;margin:auto;background:rgba(255,255,255,.14)}
-</style> <script>
+#bienvenue .logoIcone{width:84px;height:84px;border-radius:24px;margin:auto;background:#fff}
+</style>
+<script>
 /* ===== LOGO + ICONES + MANIFEST INTEGRES DANS LE CODE ===== */
 function iconeGestion(taille){
 const c=document.createElement('canvas');c.width=c.height=taille;
@@ -140,7 +141,8 @@ document.head.appendChild(lienManifest);
 const lienIcone=document.createElement('link');
 lienIcone.rel='icon';lienIcone.href=iconeGestion(192);
 document.head.appendChild(lienIcone);
-</script></head><body>
+</script>
+</head><body>
 
 <div id="bienvenue"><div class="contenu">
 <div class="logoIcone" id="bvLogo"></div>
@@ -159,14 +161,12 @@ document.head.appendChild(lienIcone);
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-/* ===== NOUVEAU LOGO : bouclier + courbe qui monte ===== */
+/* ===== LOGO : G blanc sur bouclier bleu ===== */
 function logoSVG(taille){return `<svg viewBox="0 0 48 48" width="${taille}" height="${taille}">
-<path d="M24 3 L41 9 V24 C41 35 33.5 42 24 45 C14.5 42 7 35 7 24 V9 Z" fill="rgba(255,255,255,.18)"/>
-<path d="M14 31 L21 23 L26 27 L34 16" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="34" cy="16" r="3" fill="#ffd23f"/>
-<path d="M28 34 H36" stroke="#ffd23f" stroke-width="3.4" stroke-linecap="round"/></svg>`;}
-document.getElementById('logoHaut').innerHTML=logoSVG(30);
-document.getElementById('bvLogo').innerHTML=logoSVG(56);
+<path d="M24 3 L41 9 V24 C41 35 33.5 42 24 45 C14.5 42 7 35 7 24 V9 Z" fill="#0b4fd8"/>
+<text x="24" y="33" font-size="24" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">G</text></svg>`;}
+document.getElementById('logoHaut').innerHTML=logoSVG(38);
+document.getElementById('bvLogo').innerHTML=logoSVG(68);
 
 /* ===== INSTALLATION : visible une fois, disparait apres ===== */
 let inviteInstall=null;
@@ -269,7 +269,7 @@ const zonePhoto=(cible,titre,oblig)=>`
 
 /* CONNEXION */
 function pageConnexion(msg=''){const[s,e]=salutation();
-app.innerHTML=`<div class="hero"><div class="logoIcone" style="width:84px;height:84px;border-radius:24px;margin:10px auto">${logoSVG(56)}</div>
+app.innerHTML=`<div class="hero"><div class="logoIcone" style="width:84px;height:84px;border-radius:24px;margin:10px auto">${logoSVG(68)}</div>
 <h1>${s} ${e}</h1><p class="sous">Bienvenue sur Gestion.<br>Entre ton nom et ton PIN pour continuer</p></div>
 <div class="carte"><label>👤 Ton nom</label><input id="nom">
 <label>🔑 Ton PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="4 chiffres">
@@ -1298,8 +1298,7 @@ const momo=mes.filter(v=>['flooz','tmoney'].includes(v.paiement)).reduce((s,v)=>
 const credits=mes.filter(v=>v.paiement==='dette').reduce((s,v)=>s+Number(v.total||0),0);
 const fond=Number(boutique.fondCaisse||0);
 window._attendu=espVentes+espDettes+fond;
-const parVendeur={};d.jour.forEach(v=>{parVendeur[v.vendeur]=parVendeur[v.vendeur```javascript
-parVendeur[v.vendeur]||{n:0,t:0};
+const parVendeur={};d.jour.forEach(v=>{parVendeur[v.vendeur]=parVendeur[v.vendeur]||{n:0,t:0};
 parVendeur[v.vendeur].n++;parVendeur[v.vendeur].t+=Number(v.total||0);});
 const maxV=Math.max(...Object.values(parVendeur).map(x=>x.t),1);
 const deja=(await tout('clotures')).find(c=>c.vendeur===moi.nom&&c.date>=jour());
