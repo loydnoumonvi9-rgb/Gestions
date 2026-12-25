@@ -1,111 +1,111 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gestion</title><meta name="theme-color" content="#071a3a">
+<title>Gestion</title><meta name="theme-color" content="#123524">
 <style>
-:root{--nuit:#071a3a;--nuit2:#0b2a5b;--bleu:#0b4fd8;--bleuClair:#eaf1fe;--vert:#0b8a52;--vertClair:#e7f6ee;--texte:#12233f;--gris:#72839c;--bord:#e4eaf4;--rouge:#d92d20;--or:#e8a200}
+:root{--nuit:#123524;--nuit2:#1b5e3b;--bleu:#e86a17;--bleuClair:#fdebd7;--vert:#1b7a43;--vertClair:#e3f2e7;--texte:#1d2b21;--gris:#7a8478;--bord:#eadfc8;--rouge:#d92d20;--or:#e8a200}
 *{box-sizing:border-box}
-body{font-family:'Segoe UI',system-ui,Arial,sans-serif;margin:0;background:#f4f7fc;color:var(--texte)}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;margin:0;background:#f7f1e3;color:var(--texte)}
 @keyframes fondu{from{opacity:0}to{opacity:1}}
 @keyframes monter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);padding:12px 16px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--bord);z-index:20}
-.logoIcone{width:46px;height:46px;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 2px 10px rgba(7,26,58,.10)}
+header{position:sticky;top:0;background:rgba(247,241,227,.95);backdrop-filter:blur(10px);padding:12px 16px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--bord);z-index:20}
+.logoIcone{width:46px;height:46px;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 2px 10px rgba(18,53,36,.12)}
 .logo{font-size:21px;font-weight:800;letter-spacing:-.5px;color:var(--nuit)}.logo span{color:var(--bleu)}
 header small{display:block;color:var(--gris);font-size:11px;letter-spacing:.4px}
-#qui{margin-left:auto;background:var(--bleuClair);color:var(--nuit2);padding:7px 11px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
-.iconeHaut{width:40px;height:40px;border-radius:50%;background:#eef3fb;color:var(--nuit);padding:0;margin:0;font-size:16px;flex:none}
+#qui{margin-left:auto;background:var(--vertClair);color:var(--nuit2);padding:7px 11px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
+.iconeHaut{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--nuit);padding:0;margin:0;font-size:16px;flex:none;box-shadow:0 2px 8px rgba(18,53,36,.12);position:relative}
+#clocheBadge{position:absolute;top:-3px;right:-3px;background:#e23b2e;color:#fff;border-radius:50%;width:19px;height:19px;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #f7f1e3}
 main{padding:18px 16px 125px;max-width:760px;margin:auto}
 h2{font-size:25px;margin:2px 0 3px;letter-spacing:-.6px;color:var(--nuit)}.sous{color:var(--gris);margin:0 0 16px}
 h3{font-size:17px;margin:20px 0 10px;color:var(--nuit)}
-label{display:block;font-size:13px;font-weight:700;color:#3c4f6e;margin:14px 0 6px}
+label{display:block;font-size:13px;font-weight:700;color:#42513f;margin:14px 0 6px}
 input,select,textarea{width:100%;padding:15px;border:1.5px solid var(--bord);border-radius:13px;font-size:16px;background:#fff;outline:none;transition:border-color .2s,box-shadow .2s;font-family:inherit}
 input:focus,select:focus,textarea:focus{border-color:var(--bleu);box-shadow:0 0 0 3px var(--bleuClair)}
 button{padding:13px 16px;background:var(--bleu);color:#fff;border:0;border-radius:13px;font-size:15px;font-weight:700;margin:5px 3px;cursor:pointer;transition:transform .15s}
 button:active{transform:scale(.97)}
-button.blanc{background:#fff;color:var(--nuit);border:1.5px solid #cfdcf2}
+button.blanc{background:#fff;color:var(--nuit);border:1.5px solid #e3d3ae}
 button.rouge{background:#fff;color:var(--rouge);border:1.5px solid #f3c6c1}
 button.rougePlein{background:var(--rouge);color:#fff}
 button.vert{background:var(--vert)}
-button.plein{width:100%;padding:16px;font-size:16px;margin:12px 0 4px;box-shadow:0 6px 18px rgba(11,79,216,.25)}
-button.vert.plein{box-shadow:0 6px 18px rgba(11,138,82,.25)}
-.carte{background:#fff;border:1px solid var(--bord);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 2px 10px rgba(7,26,58,.05);line-height:1.55}
-.grande{background:linear-gradient(140deg,var(--nuit),var(--nuit2) 55%,var(--bleu));color:#fff;border-radius:22px;padding:22px;margin:12px 0;box-shadow:0 12px 28px rgba(7,26,58,.30)}
-.grande small{color:#bcd2f5}.montant{font-size:36px;font-weight:800;letter-spacing:-1px}
+button.plein{width:100%;padding:16px;font-size:16px;margin:12px 0 4px;box-shadow:0 6px 18px rgba(232,106,23,.28)}
+button.vert.plein{box-shadow:0 6px 18px rgba(27,122,67,.25)}
+.carte{background:#fff;border:1px solid var(--bord);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 2px 10px rgba(18,53,36,.06);line-height:1.55}
+.grande{background:linear-gradient(140deg,#0f2f1f,#1b5e3b 60%,#2e7d4f);color:#fff;border-radius:22px;padding:22px;margin:12px 0;box-shadow:0 12px 28px rgba(18,53,36,.32)}
+.grande small{color:#cfe6d6}.montant{font-size:36px;font-weight:800;letter-spacing:-1px}
 .barreProg{height:8px;background:rgba(255,255,255,.25);border-radius:20px;overflow:hidden;margin:9px 0 5px}
 .barreProg div{height:100%;background:#ffd23f;border-radius:20px;transition:width .9s cubic-bezier(.22,.8,.36,1)}
 .miniStats{display:flex;gap:6px;margin-top:14px}.miniStats div{flex:1;background:rgba(255,255,255,.13);border-radius:13px;padding:10px 4px;text-align:center}
 .miniStats b{display:block;font-size:15px}.miniStats small{font-size:10px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
-.stat{background:#fff;border:1px solid var(--bord);border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(7,26,58,.04)}
-.libelle{font-size:13px;color:#5b6f8c}.chiffre{font-size:22px;font-weight:800;margin-top:3px;color:var(--nuit)}
+.stat{background:#fff;border:1px solid var(--bord);border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(18,53,36,.05)}
+.libelle{font-size:13px;color:#5f6d5c}.chiffre{font-size:22px;font-weight:800;margin-top:3px;color:var(--nuit)}
 .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
 .bVert{background:#dcf2e5;color:#07663c}.bRouge{background:#fde3e0;color:var(--rouge)}
-.bOrange{background:#fff0d6;color:#9a6200}.bBleu{background:var(--bleuClair);color:var(--bleu)}.bGris{background:#eef1f6;color:#5b6f8c}
+.bOrange{background:#fff0d6;color:#9a6200}.bBleu{background:var(--bleuClair);color:#b44d08}.bGris{background:#eef1ea;color:#5f6d5c}
 .ligne{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .gros{font-size:17px;font-weight:800}small{color:var(--gris)}.barre{text-decoration:line-through;color:var(--rouge)}
 .alerte{background:#fdf3f2;border:1.5px solid #f2d7d3;border-radius:18px;padding:15px;margin:12px 0}
 .ok{background:var(--vertClair);border:1.5px solid #c4e9d4;border-radius:18px;padding:15px;margin:12px 0}
-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);display:flex;align-items:flex-end;border-top:1px solid var(--bord);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:20}
-nav button{flex:1;background:none;color:#8a9ab5;font-size:11px;font-weight:700;padding:4px 2px;margin:0;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,253,247,.98);display:flex;align-items:flex-end;border-top:1px solid var(--bord);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:20}
+nav button{flex:1;background:none;color:#9aa08f;font-size:11px;font-weight:700;padding:4px 2px;margin:0;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;box-shadow:none}
 nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 nav button.actif{color:var(--bleu)}nav button.actif svg{transform:translateY(-3px) scale(1.12)}
-nav button.plusCentre{flex:0 0 64px}
-nav button.plusCentre span{width:56px;height:56px;border-radius:50%;margin-top:-30px;background:linear-gradient(145deg,var(--bleu),var(--nuit2));color:#fff;font-size:32px;font-weight:400;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(11,79,216,.40);border:4px solid #fff}
+nav button.plusCentre{flex:0 0 64px;color:#9aa08f}
+nav button.plusCentre span{width:56px;height:56px;border-radius:50%;margin-top:-30px;background:linear-gradient(145deg,#f07d1a,#d95d0f);color:#fff;font-size:32px;font-weight:400;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(232,106,23,.45);border:4px solid #fffdf7}
 .navBadge{position:absolute;top:-4px;right:18%;background:#e23b2e;color:#fff;border-radius:20px;padding:1px 6px;font-size:10px}
-#feuille{position:fixed;inset:0;background:rgba(4,15,38,.55);z-index:30;display:none}
-#feuille .boite{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:14px 18px calc(20px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto;animation:monter .3s ease both}
-#feuille .boite button{width:100%;text-align:left;background:#f2f6fd;color:var(--texte);padding:16px;border-radius:15px;margin:5px 0;font-size:16px}
-.croix{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;background:#eef3fb;color:var(--nuit);font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:800;z-index:2}
+#feuille{position:fixed;inset:0;background:rgba(10,30,20,.55);z-index:30;display:none}
+#feuille .boite{position:absolute;left:0;right:0;bottom:0;background:#fffdf7;border-radius:26px 26px 0 0;padding:14px 18px calc(20px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto;animation:monter .3s ease both}
+#feuille .boite button{width:100%;text-align:left;background:#f7f1e3;color:var(--texte);padding:16px;border-radius:15px;margin:5px 0;font-size:16px;box-shadow:none}
+.croix{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;background:#f1e7d0;color:var(--nuit);font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:800;z-index:2}
 .grille{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.produit{background:#fff;border:1px solid var(--bord);border-radius:18px;padding:12px;position:relative;box-shadow:0 2px 10px rgba(7,26,58,.04)}
+.produit{background:#fff;border:1px solid var(--bord);border-radius:18px;padding:12px;position:relative;box-shadow:0 2px 10px rgba(18,53,36,.05)}
 .produit .img{height:92px;border-radius:13px;background:var(--bleuClair);display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:9px;overflow:hidden}
 .produit .img img{width:100%;height:100%;object-fit:cover}
 .prix{color:var(--bleu);font-weight:800;font-size:17px}
 .plus{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;padding:0;font-size:22px;margin:0}
 .qteBadge{position:absolute;top:8px;left:8px;background:var(--bleu);color:#fff;border-radius:20px;padding:2px 9px;font-weight:800;font-size:13px;z-index:2}
-#panierHaut{position:sticky;top:74px;z-index:15;background:linear-gradient(140deg,var(--nuit),var(--nuit2));color:#fff;border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:0 12px 28px rgba(7,26,58,.35);animation:monter .3s ease both}
-#panierHaut small{color:#bcd2f5}
+#panierHaut{position:sticky;top:74px;z-index:15;background:linear-gradient(140deg,#d95d0f,#f07d1a);color:#fff;border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:0 12px 28px rgba(217,93,15,.40);animation:monter .3s ease both}
+#panierHaut small{color:#ffe3cc}
 #panierHaut .qteInput{width:64px;padding:9px 4px;text-align:center;font-size:17px;font-weight:800;border-radius:10px;border:0}
-#panierHaut .miniBtn{width:36px;height:36px;border-radius:50%;padding:0;margin:0;background:rgba(255,255,255,.18);font-size:18px}
+#panierHaut .miniBtn{width:36px;height:36px;border-radius:50%;padding:0;margin:0;background:rgba(255,255,255,.22);font-size:18px;box-shadow:none}
 #panierHaut select{margin-top:8px}
 .paiements{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
 .paie{background:#fff;border:2px solid var(--bord);border-radius:15px;padding:15px 6px;text-align:center;font-weight:700;cursor:pointer;transition:all .2s;color:var(--texte)}
 .paie.choisi{border-color:var(--bleu);background:var(--bleuClair);color:var(--nuit)}
-#panierHaut .paie{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.25);color:#fff}
-#panierHaut .paie.choisi{background:#fff;color:var(--nuit);border-color:#fff}
-.rond{width:94px;height:94px;border-radius:50%;background:var(--vertClair);color:var(--vert);font-size:52px;display:flex;align-items:center;justify-content:center;margin:16px auto;box-shadow:0 0 0 14px #eef8f2;animation:pop .55s ease both}
-.photoZone{border:2px dashed #a9c2ec;background:#f4f8ff;border-radius:18px;padding:20px;text-align:center;color:var(--nuit2);font-weight:700}
+#panierHaut .paie{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.30);color:#fff}
+#panierHaut .paie.choisi{background:#fff;color:#b44d08;border-color:#fff}
+.rond{width:94px;height:94px;border-radius:50%;background:var(--vertClair);color:var(--vert);font-size:52px;display:flex;align-items:center;justify-content:center;margin:16px auto;box-shadow:0 0 0 14px #eef8f0;animation:pop .55s ease both}
+.photoZone{border:2px dashed #e8b07d;background:#fdf6ea;border-radius:18px;padding:20px;text-align:center;color:#8a4b12;font-weight:700}
 .photoZone img{max-width:100%;max-height:190px;border-radius:13px}
-.initiales{width:50px;height:50px;border-radius:50%;background:var(--bleuClair);color:var(--nuit2);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+.initiales{width:50px;height:50px;border-radius:50%;background:var(--vertClair);color:var(--nuit2);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
 #installer{background:#fffaf0;border:1.5px solid #f0d98c;border-radius:18px;padding:16px;margin:12px 0;text-align:center;animation:monter .45s ease both}
 .hero{text-align:center;padding:18px 8px 2px}.hero h1{font-size:30px;margin:8px 0 3px;letter-spacing:-.5px;color:var(--nuit)}
 .pastilles{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
-.pastille{flex:none;background:#fff;border:1.5px solid var(--bord);color:#3c4f6e;border-radius:20px;padding:9px 15px;font-weight:700;cursor:pointer}
+.pastille{flex:none;background:#fff;border:1.5px solid var(--bord);color:#42513f;border-radius:20px;padding:9px 15px;font-weight:700;cursor:pointer}
 .pastille.actif{background:var(--nuit);color:#fff;border-color:var(--nuit)}
 .choix{border:2px solid var(--bord);border-radius:20px;padding:20px;margin:14px 0;background:#fff;cursor:pointer}
-.choix.sel{border-color:var(--bleu);background:#f4f8ff}
+.choix.sel{border-color:var(--bleu);background:#fdf6ea}
 .choix .bas{border-top:1px solid var(--bord);margin-top:14px;padding-top:12px}
 .wa{background:#e7f6df;border-radius:15px;padding:16px;white-space:pre-wrap;line-height:1.5}
 .graph{display:flex;align-items:flex-end;gap:7px;height:140px;margin-top:14px}
-.graph div{flex:1;background:linear-gradient(var(--bleu),var(--nuit2));border-radius:7px 7px 0 0;min-height:5px;position:relative;animation:monter .6s ease both}
+.graph div{flex:1;background:linear-gradient(#2e7d4f,#123524);border-radius:7px 7px 0 0;min-height:5px;position:relative;animation:monter .6s ease both}
 .graph span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:10px;color:var(--gris)}
 .graph b{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:10px;color:var(--nuit2)}
-.enteteNuit{background:linear-gradient(140deg,var(--nuit),var(--nuit2) 60%,var(--bleu));color:#fff;border-radius:22px;padding:20px;margin:0 0 14px;box-shadow:0 12px 28px rgba(7,26,58,.28)}
-.enteteNuit small{color:#bcd2f5}.enteteNuit .initiales{background:rgba(255,255,255,.16);color:#fff}
+.enteteNuit{background:linear-gradient(140deg,#0f2f1f,#1b5e3b 65%,#2e7d4f);color:#fff;border-radius:22px;padding:20px;margin:0 0 14px;box-shadow:0 12px 28px rgba(18,53,36,.30)}
+.enteteNuit small{color:#cfe6d6}.enteteNuit .initiales{background:rgba(255,255,255,.16);color:#fff}
 #zone{animation:fondu .3s ease}
 #zone .carte,#zone .stat,#zone .produit,#zone .grande,#zone .alerte,#zone .ok,#zone .choix{animation:monter .45s cubic-bezier(.22,.8,.36,1) both}
 #zone .carte:nth-child(2){animation-delay:.04s}#zone .carte:nth-child(3){animation-delay:.08s}
 #zone .carte:nth-child(4){animation-delay:.12s}#zone .carte:nth-child(5){animation-delay:.16s}
 .camembert{width:190px;height:190px;border-radius:50%;margin:14px auto;position:relative;animation:pop .6s ease both}
 .camembert::after{content:'';position:absolute;inset:24%;background:#fff;border-radius:50%}
-.legende{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #edf1f8}
+.legende{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #f1e7d0}
 .point{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:8px}
 .decision{border-left:6px solid var(--vert)}
 .decision.surveiller{border-left-color:#f59e0b}.decision.abandonner{border-left-color:#e23b2e}
 .conseil{display:flex;gap:14px;align-items:flex-start}
-.conseil .illus{width:74px;height:74px;border-radius:20px;flex:none;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:inset 0 -10px 18px rgba(0,0,0,.12),0 6px 14px rgba(7,26,58,.14)}
+.conseil .illus{width:74px;height:74px;border-radius:20px;flex:none;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:inset 0 -10px 18px rgba(0,0,0,.12),0 6px 14px rgba(18,53,36,.16)}
 .recap{cursor:pointer;border-left:6px solid var(--bleu)}
 .recap .detail{display:none;margin-top:12px;border-top:1px solid var(--bord);padding-top:12px}
 .recap.ouvert .detail{display:block;animation:fondu .3s ease}
@@ -113,7 +113,7 @@ nav button.plusCentre span{width:56px;height:56px;border-radius:50%;margin-top:-
 .recap.ouvert .fleche{transform:rotate(90deg)}
 #alerteFin{position:fixed;left:14px;right:14px;top:84px;z-index:40;background:linear-gradient(140deg,#8a4b00,#e8a200);color:#fff;border-radius:18px;padding:16px;box-shadow:0 14px 30px rgba(0,0,0,.30);display:none;animation:monter .35s ease both}
 #alerteFin .croix{background:rgba(255,255,255,.25);color:#fff}
-#bienvenue{position:fixed;inset:0;z-index:50;background:linear-gradient(150deg,var(--nuit),var(--nuit2) 55%,var(--bleu));color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
+#bienvenue{position:fixed;inset:0;z-index:50;background:linear-gradient(150deg,#0f2f1f,#1b5e3b 55%,#e86a17);color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
 #bienvenue .contenu{animation:pop .6s ease both}
 #bienvenue h1{font-size:34px;margin:16px 0 6px;letter-spacing:-.5px}
 #bienvenue .logoIcone{width:84px;height:84px;border-radius:24px;margin:auto}
@@ -128,7 +128,7 @@ x.moveTo(24*u,3*u);x.lineTo(41*u,9*u);x.lineTo(41*u,24*u);
 x.bezierCurveTo(41*u,35*u,33.5*u,42*u,24*u,45*u);
 x.bezierCurveTo(14.5*u,42*u,7*u,35*u,7*u,24*u);
 x.lineTo(7*u,9*u);x.closePath();
-x.fillStyle='#0b4fd8';x.fill();
+x.fillStyle='#1b5e3b';x.fill();
 x.fillStyle='#ffffff';x.font='800 '+(24*u)+'px Arial';
 x.textAlign='center';x.textBaseline='middle';
 x.fillText('G',24*u,25*u);
@@ -136,7 +136,7 @@ return c.toDataURL('image/png');}
 const manifestGestion={name:'Gestion - Contrôle et Gestion',short_name:'Gestion',
 start_url:location.href,scope:location.href.replace(/[^/]*$/,''),
 display:'standalone',orientation:'portrait',
-background_color:'#071a3a',theme_color:'#071a3a',
+background_color:'#123524',theme_color:'#123524',
 icons:[{src:iconeGestion(192),sizes:'192x192',type:'image/png',purpose:'any maskable'},
 {src:iconeGestion(512),sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
 const lm=document.createElement('link');lm.rel='manifest';
@@ -158,6 +158,7 @@ document.head.appendChild(li);
 <div><div class="logo">Gestion<span>.</span></div><small>Contrôle et Gestion</small></div>
 <span id="qui"></span>
 <button class="iconeHaut" id="btnInstallerHaut" style="display:none" onclick="installerAppli()">⬇️</button>
+<button class="iconeHaut" id="btnCloche" style="display:none" onclick="ouvrirCloche()">🔔<span id="clocheBadge">3</span></button>
 <button class="iconeHaut" id="btnSortir" style="display:none" onclick="demanderDeconnexion()">⏻</button></header>
 <main><div id="installer" style="display:none">📲 <b>Installe Gestion sur ton téléphone</b><br>
 <small>Comme une vraie appli, en un toucher</small><br>
@@ -168,7 +169,7 @@ document.head.appendChild(li);
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 function logoSVG(t){return `<svg viewBox="0 0 48 48" width="${t}" height="${t}">
-<path d="M24 3 L41 9 V24 C41 35 33.5 42 24 45 C14.5 42 7 35 7 24 V9 Z" fill="#0b4fd8"/>
+<path d="M24 3 L41 9 V24 C41 35 33.5 42 24 45 C14.5 42 7 35 7 24 V9 Z" fill="#1b5e3b"/>
 <text x="24" y="33" font-size="24" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">G</text></svg>`;}
 document.getElementById('logoHaut').innerHTML=logoSVG(38);
 document.getElementById('bvLogo').innerHTML=logoSVG(68);
@@ -255,6 +256,11 @@ document.getElementById('feuilleBoite').innerHTML=
 onclick="location.reload()">⏻ Déconnecté, je confirme</button>
 <button style="text-align:center" onclick="document.getElementById('feuille').style.display='none'">Rester connecté</button>`;
 f.style.display='block';}
+function ouvrirCloche(){
+document.getElementById('clocheBadge').style.display='none';
+if(moi&&moi.role==='patron')listeSimple('activites',ligneActivite);
+else if(moi&&moi.role==='vendeur')vendeurDettes();
+else adminBoutiques();}
 function confirmation(titre,sous,detail,retour,autre,numero){
 zone().innerHTML=`<div class="carte" style="text-align:center"><div class="rond">✓</div>
 <h2>${titre}</h2><p class="sous">${sous}</p><div style="text-align:left">${detail}</div>
@@ -262,7 +268,8 @@ zone().innerHTML=`<div class="carte" style="text-align:center"><div class="rond"
 ${autre?`<button class="plein blanc" onclick="${autre[1]}">${autre[0]}</button>`:''}
 <small>${numero||''} · ${new Date().toLocaleString('fr-FR')}</small></div>`;}
 function connecte(t){document.getElementById('qui').textContent=t;
-document.getElementById('btnSortir').style.display='block';}
+document.getElementById('btnSortir').style.display='block';
+document.getElementById('btnCloche').style.display='block';}
 async function numero(prefixe){const ref=bRef();let n=1;
 await db.runTransaction(async t=>{const d=await t.get(ref);
 n=(d.data()['compteur_'+prefixe]||0)+1;
@@ -553,15 +560,15 @@ const ligneMobile=mobile.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed
 const lignePrev='M'+X(n-1).toFixed(1)+' '+Y(points[n-1].total).toFixed(1)+' '+
 previsions.map((v,i)=>'L'+X(n+i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
 const grille=[0,.25,.5,.75,1].map(f=>{const v=max*f,y=Y(v);
-return '<line x1="'+marge+'" y1="'+y+'" x2="'+(L-marge)+'" y2="'+y+'" stroke="#e4eaf4"/>'+
-'<text x="'+(marge-6)+'" y="'+(y+4)+'" font-size="11" fill="#72839c" text-anchor="end">'+
+return '<line x1="'+marge+'" y1="'+y+'" x2="'+(L-marge)+'" y2="'+y+'" stroke="#eadfc8"/>'+
+'<text x="'+(marge-6)+'" y="'+(y+4)+'" font-size="11" fill="#7a8478" text-anchor="end">'+
 (v>=1000?Math.round(v/1000)+'k':Math.round(v))+'</text>';}).join('');
 const etiquettes=points.map((p,i)=>{
 if(nb>10&&i%Math.ceil(nb/6)!==0)return '';
-return '<text x="'+X(i)+'" y="'+(H-8)+'" font-size="11" fill="#72839c" text-anchor="middle">'+
+return '<text x="'+X(i)+'" y="'+(H-8)+'" font-size="11" fill="#7a8478" text-anchor="middle">'+
 p.date.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+'</text>';}).join('');
 const cercles=points.map((p,i)=>nb<=31?
-'<circle cx="'+X(i)+'" cy="'+Y(p.total)+'" r="3.5" fill="#0b4fd8" stroke="#fff" stroke-width="1.5"><title>'+
+'<circle cx="'+X(i)+'" cy="'+Y(p.total)+'" r="3.5" fill="#e86a17" stroke="#fff" stroke-width="1.5"><title>'+
 p.date.toLocaleDateString('fr-FR')+' : '+F(p.total)+'</title></circle>':'').join('');
 const derniers=points.slice(-4),avant=points.slice(-8,-4);
 const moyD=derniers.reduce((s,p)=>s+p.total,0)/Math.max(derniers.length,1);
@@ -584,12 +591,12 @@ ${evol!==null?`<span class="badge ${evol>=0?'bVert':'bRouge'}">${evol>=0?'▲ +'
 <div><b>${F(meilleur.total)}</b><small>Meilleur ${parSemaine?'semaine':'jour'}</small></div>
 <div><b>${F(totalPrevu)}</b><small>Prévu 7 jours</small></div></div></div>
 <div class="carte"><div class="ligne"><h3 style="margin:0">Courbe des ventes</h3>
-<small><span style="color:#0b4fd8">━</span> Ventes <span style="color:#9db4d9">┄</span> Tendance <span style="color:#e8a200">┄</span> Prévision</small></div>
+<small><span style="color:#e86a17">━</span> Ventes <span style="color:#b9c9b4">┄</span> Tendance <span style="color:#1b5e3b">┄</span> Prévision</small></div>
 <svg viewBox="0 0 ${L} ${H}" style="width:100%;height:auto;margin-top:10px">
-${grille}<path d="${zoneSvg}" fill="rgba(11,79,216,.10)"/>
-<path d="${ligneMobile}" fill="none" stroke="#9db4d9" stroke-width="2" stroke-dasharray="5 5"/>
-<path d="${ligne}" fill="none" stroke="#0b4fd8" stroke-width="3" stroke-linecap="round"/>
-<path d="${lignePrev}" fill="none" stroke="#e8a200" stroke-width="2.5" stroke-dasharray="6 5"/>
+${grille}<path d="${zoneSvg}" fill="rgba(232,106,23,.10)"/>
+<path d="${ligneMobile}" fill="none" stroke="#b9c9b4" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="${ligne}" fill="none" stroke="#e86a17" stroke-width="3" stroke-linecap="round"/>
+<path d="${lignePrev}" fill="none" stroke="#1b5e3b" stroke-width="2.5" stroke-dasharray="6 5"/>
 ${cercles}${etiquettes}</svg>
 <small>Touche un point pour voir le montant exact du jour.</small></div>
 <div class="stats">
@@ -682,7 +689,7 @@ const ps=paiements.filter(p=>dans(p)&&contient((p.client||'')+' '+(p.recuPar||''
 .sort((a,b)=>b.date-a.date);
 blocs+='<h3>📒 Paiements de dettes ('+ps.length+')</h3>'+
 (ps.map(p=>`<div class="carte"><div class="ligne"><span>💰 <b>${esc(p.client)}</b></span>
-<b style="color:#0b8a52">+${F(p.montant)}</b></div>
+<b style="color:#1b7a43">+${F(p.montant)}</b></div>
 <small>${esc(p.numero||'')} · ${esc(p.paiement||'')} · Reçu par ${esc(p.recuPar||'')} · Reste ${F(p.resteApres)} · ${dateTxt(p.date)}</small></div>`).join('')
 ||'<div class="carte">Aucun paiement à cette date</div>');}
 if(type==='tout'||type==='clotures'){
@@ -697,7 +704,7 @@ document.getElementById('hResultat').innerHTML=
 <div><b>${F(totalEntrees)}</b><small>Achats entrés</small></div></div></div>`+blocs;}
 
 /* STATISTIQUES */
-const COULEURS=['#0b4fd8','#0b8a52','#f59e0b','#7c5cd6','#e23b2e','#0b7fa5','#d9a400','#5b8def'];
+const COULEURS=['#1b5e3b','#e86a17','#f5b301','#7c5cd6','#e23b2e','#0b7fa5','#d9a400','#2e7d4f'];
 function camembert(parts){
 const total=parts.reduce((s,p)=>s+p.valeur,0);
 if(!total)return '<div class="carte">Pas encore de données</div>';
@@ -755,7 +762,7 @@ zone().innerHTML=`<h2>📊 Statistiques</h2>
 <div class="carte"><h3 style="margin-top:0">📈 Ventes des 7 derniers jours</h3>
 <div class="graph" style="margin:34px 0 26px">${semaine.map((v,i)=>{
 const date=new Date(jour(6-i));
-return `<div style="height:${Math.max(4,v/maxS*100)}%;${i===6?'':'background:linear-gradient(#7db8dd,#0b7fa5)'}">
+return `<div style="height:${Math.max(4,v/maxS*100)}%;${i===6?'background:linear-gradient(#f07d1a,#d95d0f)':''}">
 <b>${v>=1000?Math.round(v/1000)+'k':v}</b><span>${joursNoms[date.getDay()]}</span></div>`}).join('')}</div></div>
 <div class="carte"><h3 style="margin-top:0">🥧 Comment les clients paient</h3>
 ${camembert(Object.entries(parPaie).map(([k,v])=>({nom:nomsPaie[k]||k,valeur:v})))}</div>
@@ -765,7 +772,7 @@ ${camembert(Object.entries(parCat).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({nom:k,v
 ${lignes.map((l,i)=>`<div class="carte decision ${l.classe}">
 <div class="ligne"><b class="gros">${i+1}. ${esc(l.p.nom)}</b>
 <span class="badge ${l.classe==='abandonner'?'bRouge':l.classe==='surveiller'?'bOrange':'bVert'}">${l.decision}</span></div>
-<div class="barreProg" style="background:#e4eaf4"><div style="width:${l.v.ca/maxCA*100}%;background:${COULEURS[i%COULEURS.length]}"></div></div>
+<div class="barreProg" style="background:#f1e7d0"><div style="width:${l.v.ca/maxCA*100}%;background:${COULEURS[i%COULEURS.length]}"></div></div>
 <div class="ligne"><span><b>${F(l.v.ca)}</b> <small>(${l.part.toFixed(1)}% des ventes)</small></span>
 <span>${l.v.qte} vendu(s)</span></div>
 <small>Stock : ${l.p.quantite} ${esc(l.p.unite||'')}${l.joursStock!==null?' · environ '+l.joursStock+' jour(s) de stock':''}
@@ -790,7 +797,7 @@ if(jr<=5)conseils.push(['⏳','linear-gradient(145deg,#ffd9d4,#f2705c)','Rupture
 '<b>'+esc(p.nom)+'</b> finira dans environ <b>'+jr+' jour(s)</b> au rythme actuel. Commande maintenant.','bRouge']);}});
 const dormants=produits.filter(p=>p.quantite>0&&!parProduit[p.nom]);
 if(dormants.length){const bloque=dormants.reduce((s,p)=>s+p.quantite*(p.prixAchat||0),0);
-conseils.push(['📦','linear-gradient(145deg,#e3e9f5,#93a9cc)','Stock qui dort',
+conseils.push(['📦','linear-gradient(145deg,#e8e2d2,#b3a888)','Stock qui dort',
 dormants.length+' produit(s) sans aucune vente cette semaine'+
 (bloque?' : environ <b>'+F(bloque)+'</b> bloqués en stock.':'')+
 ' Baisse le prix ou mets-les en avant.','bGris']);}
@@ -814,7 +821,7 @@ if(j>=3)conseils.push(['📒','linear-gradient(145deg,#ffe3c2,#f59e0b)','Client 
 const ecartsPar={};clotures.filter(c=>c.date>=jour(7)&&Number(c.ecart)<0)
 .forEach(c=>ecartsPar[c.vendeur]=(ecartsPar[c.vendeur]||0)+Math.abs(c.ecart));
 const suspect=Object.entries(ecartsPar).sort((a,b)=>b[1]-a[1])[0];
-if(suspect)conseils.push(['🔍','linear-gradient(145deg,#d7e5ff,#0b4fd8)','Caisse à surveiller',
+if(suspect)conseils.push(['🔍','linear-gradient(145deg,#d9ecd9,#1b5e3b)','Caisse à surveiller',
 '<b>'+esc(suspect[0])+'</b> cumule '+F(suspect[1])+
 " d'écarts négatifs cette semaine. Vérifie ses récaps de journée.",'bBleu']);
 const parHeure={};semaine.forEach(v=>{const h=new Date(v.date).getHours();
@@ -867,7 +874,7 @@ bas.map(x=>`${esc(x.nom)} : reste ${x.quantite}`).join('<br>')+'</div>':''}
 <div class="carte"><h3 style="margin-top:0">📊 Ventes de la semaine</h3>
 <div class="graph" style="margin-bottom:26px">${semaine.map((v,i)=>{
 const date=new Date(jour(6-i));
-return `<div style="height:${Math.max(4,v/maxS*100)}%;${i===6?'':'background:linear-gradient(#7db8dd,#0b7fa5)'}">
+return `<div style="height:${Math.max(4,v/maxS*100)}%;${i===6?'background:linear-gradient(#f07d1a,#d95d0f)':''}">
 <span>${joursNoms[date.getDay()]}</span></div>`}).join('')}</div></div>
 <button class="plein" onclick="exporterRapport()">⬇️ Exporter le rapport</button>
 <button class="plein blanc" onclick="window.open('https://wa.me/?text='+encodeURIComponent(window._rapport))">
@@ -937,7 +944,7 @@ ${zonePhoto('_photoProduit','Photo du produit',true)}
 <label>Prix d'achat <span class="badge bGris">Optionnel</span></label>
 <input id="prAchat" type="number" placeholder="Pour calculer ta marge">
 <div class="ok">📦 <b>${ps.length} produits enregistrés</b>
-<div class="barreProg" style="background:#dcefe2"><div style="width:${Math.min(100,ps.length/30*100)}%;background:#0b8a52"></div></div>
+<div class="barreProg" style="background:#dcefe2"><div style="width:${Math.min(100,ps.length/30*100)}%;background:#1b7a43"></div></div>
 <small>${ps.length} / 30 pour bien démarrer</small></div>
 <button class="plein" onclick="enregistrerProduit()">Enregistrer ➜</button>
 <small>Tes données sont sauvegardées automatiquement</small></div>`;
@@ -1046,13 +1053,13 @@ ${limite?`<div class="barreProg"><div style="width:${pct}%;background:${pct>=90?
 <small>${pct}% de la limite atteinte</small>`:''}</div>
 <h3>Historique des achats</h3><div class="carte">`+
 ds.map(d=>{const v=ventes.find(x=>x.id===d.venteId);
-return `<div class="ligne" style="padding:10px 0;border-bottom:1px solid #edf1f8">
+return `<div class="ligne" style="padding:10px 0;border-bottom:1px solid #f1e7d0">
 <div><b>${new Date(d.date).toLocaleDateString('fr-FR')}</b> <small>${esc(d.numero||'')}</small>
 <br><small>${esc(v?v.produit:'Achat à crédit')}</small>
 ${d.montantDu>0&&d.montantDu<d.montantInitial?'<br><span class="badge bGris">Payé partiellement</span>':''}</div>
 <div style="text-align:right"><b>${F(d.montantInitial||d.montantDu)}</b><br>
 <span class="badge ${d.montantDu>0?'bRouge':'bVert'}">${d.montantDu>0?'Non payé':'Payé'}</span></div></div>`}).join('')
-+`</div><div class="carte" style="background:#f4f8ff"><h3 style="margin-top:0">💰 Recevoir un paiement</h3>
++`</div><div class="carte" style="background:#fdf6ea"><h3 style="margin-top:0">💰 Recevoir un paiement</h3>
 <label>Montant reçu</label><input id="dMontant" type="number" style="font-size:22px;font-weight:800"
 oninput="document.getElementById('restePaie').textContent=
 'Reste après paiement : '+F(Math.max(0,${total}-Number(this.value||0)))">
@@ -1091,9 +1098,9 @@ confirmation('Paiement reçu','',`
 <div><b class="gros">${esc(nom)}</b><br><small>Dette boutique · ${new Date().toLocaleString('fr-FR')}</small></div></div>
 <span class="badge bVert">${window._paieDette}</span></div>
 <div class="ligne" style="margin-top:14px;text-align:center">
-<div style="flex:1"><small>Montant payé</small><br><b class="gros" style="color:#0b8a52">${F(montant)}</b></div>
+<div style="flex:1"><small>Montant payé</small><br><b class="gros" style="color:#1b7a43">${F(montant)}</b></div>
 <div style="flex:1"><small>Reste à payer</small><br><b class="gros">${F(reste)}</b></div></div>
-<div class="barreProg" style="background:#e4eaf4"><div style="width:${pct}%;background:#0b8a52"></div></div>
+<div class="barreProg" style="background:#f1e7d0"><div style="width:${pct}%;background:#1b7a43"></div></div>
 <small>${pct}% remboursé sur ce paiement</small></div>
 <h3>Reçu WhatsApp</h3><div class="wa">${esc(recu)}</div>
 <button class="plein blanc" onclick="window.open('https://wa.me/'+window._telClient+
@@ -1172,7 +1179,7 @@ zone().innerHTML=
 (panier.length?`<div id="panierHaut">
 <div class="ligne"><h3 style="margin:0;color:#fff">🧺 Panier</h3>
 <span class="badge bBleu">${nbArticles} article(s)</span></div>
-${panier.map(([i,q])=>`<div class="ligne" style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.15)">
+${panier.map(([i,q])=>`<div class="ligne" style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,.25)">
 <span><b>${esc(window._produits[i].nom)}</b><br><small>${F(window._produits[i].prixVente)} / unité</small></span>
 <span style="display:flex;align-items:center;gap:7px">
 <button class="miniBtn" onclick="changerQte(${i},-1)">−</button>
@@ -1253,7 +1260,7 @@ if(client)await col('dettes').add({client:client.nom,clientId:client.id,venteId:
 numero:num,montantInitial:total,montantDu:total,date:Date.now()});
 await activite(moi.nom+' a vendu '+resume+' = '+F(total)+' ('+window._paiement+')','vente');
 confirmation('Vente enregistrée','',`<div class="ok" style="text-align:center">
-<b style="font-size:28px;color:#0b8a52">${F(total)}</b><br>${esc(resume)}</div>`,
+<b style="font-size:28px;color:#1b7a43">${F(total)}</b><br>${esc(resume)}</div>`,
 'vendeurVendre()',null,num);}
 async function vendeurMesVentes(){const vs=(await tout('ventes'))
 .filter(v=>v.vendeur===moi.nom).sort((a,b)=>b.date-a.date);
@@ -1261,6 +1268,7 @@ zone().innerHTML='<h3>🧾 Mes ventes</h3><button class="plein blanc" onclick="h
 (vs.map(v=>
 ligneVente(v).replace(/<\/div>$/,v.statut==='supprimee'?'</div>':
 `<br><button class="blanc" onclick="modifierVente('${v.id}',${v.total})">✏️ Modifier</button>
+<button class="rouge" onclick="supprimerVente('${v.id}')">🗑️ Supprimer</```html
 <button class="rouge" onclick="supprimerVente('${v.id}')">🗑️ Supprimer</button></div>`)
 ).join('')||'<div class="carte">Aucune vente</div>');}
 async function supprimerVente(id){
@@ -1314,7 +1322,7 @@ const p=window._produitsEntree[document.getElementById('eProduit').value]||{};
 document.getElementById('eInfo').innerHTML=
 `<div class="ok"><div class="ligne"><div>Total d'achat<br>
 <small>${compte} ${esc(p.unite||'')} × ${F(prix)}</small></div>
-<b style="font-size:23px;color:#0b8a52">${F(compte*prix)}</b></div></div>`+
+<b style="font-size:23px;color:#1b7a43">${F(compte*prix)}</b></div></div>`+
 (bon?compte===bon?'<span class="badge bVert">✓ Conforme au bon de livraison</span>'
 :`<span class="badge bRouge">⚠️ Écart de ${compte-bon} par rapport au bon</span>`:'');}
 async function enregistrerEntree(){
@@ -1377,7 +1385,7 @@ const mesRecaps=d.clotures.filter(c=>c.vendeur===moi.nom).sort((a,b)=>b.date-a.d
 const deja=mesRecaps.find(c=>c.date>=jour());
 zone().innerHTML=`<h2>Clôture de la journée</h2>
 <p class="sous">${new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} · ${esc(moi.boutiqueNom)}</p>
-<div class="carte" style="background:#f4f8ff"><div class="ligne">
+<div class="carte" style="background:#fdf6ea"><div class="ligne">
 <div style="display:flex;gap:11px;align-items:center"><div class="initiales">${esc(moi.nom.slice(0,2).toUpperCase())}</div>
 <div><b class="gros">${salutation()}, ${esc(moi.nom)}</b><br><small>Vendeur · ${esc(moi.poste||'')}</small></div></div>
 ${moi.finService?`<span class="badge bBleu">🌙 Fin de service ${esc(moi.finService)}</span>`:''}</div></div>
@@ -1404,12 +1412,12 @@ ${mesRecaps.length?mesRecaps.map(carteRecap).join('')
 :'<div class="carte">Aucune journée fermée. Tes récaps datés apparaîtront ici, touche-les pour déplier.</div>'}
 <h3>Résumé des ventes du jour par employé</h3><div class="carte">`+
 Object.entries(parVendeur).sort((a,b)=>b[1].t-a[1].t).map(([n,x])=>
-`<div style="padding:10px 0;border-bottom:1px solid #edf1f8">
+`<div style="padding:10px 0;border-bottom:1px solid #f1e7d0">
 <div class="ligne"><span style="display:flex;gap:10px;align-items:center">
 <span class="initiales">${esc(n.slice(0,2).toUpperCase())}</span>
 <span><b>${esc(n)}${n===moi.nom?' (vous)':''}</b><br><small>${x.n} vente(s)</small></span></span>
 <b>${F(x.t)}</b></div>
-<div class="barreProg" style="background:#e4eaf4"><div style="width:${x.t/maxV*100}%;background:var(--bleu)"></div></div></div>`).join('')
+<div class="barreProg" style="background:#f1e7d0"><div style="width:${x.t/maxV*100}%;background:var(--bleu)"></div></div></div>`).join('')
 +`<div class="ligne" style="padding-top:12px"><b>Total boutique</b>
 <b>${F(d.total)} · ${d.jour.length} vente(s)</b></div></div>`;}
 function infoCloture(){const compte=Number(document.getElementById('cCompte').value||0);
