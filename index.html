@@ -961,6 +961,73 @@ if('serviceWorker' in navigator){
 navigator.serviceWorker.register('./sw.js').catch(function(){});}
 afficherBarreInstall();
 restaurer();
+<script>
+/* ===== UNE SEULE PAGE, 3 LOGINS ===== */
+function pageConnexion(){
+$('nav').style.display='none';$('qui').style.display='none';
+$('cloche').style.display='none';$('panierHaut').style.display='none';
+$('sousTitre').textContent='Contrôle et Gestion';
+zone().innerHTML='<div id="bienvenue"><div style="font-size:52px">🛡️</div>'
++'<h2>Gestion</h2><p>Contrôle et Gestion</p></div>'
+
++'<div class="carte"><h3 style="margin-top:0">👑 Admin</h3>'
++'<label>Ton code PIN admin</label>'
++'<input id="pinAdmin" type="tel" maxlength="6" placeholder="••••" style="letter-spacing:6px;font-size:20px;text-align:center">'
++'<button class="plein" onclick="loginAdmin()">Entrer comme Admin</button></div>'
+
++'<div class="carte"><h3 style="margin-top:0">🏪 Patron de boutique</h3>'
++'<label>Nom de la boutique</label><input id="boutiquePatron" placeholder="Ex : Boutique Amina">'
++'<label>Ton nom</label><input id="nomPatron" placeholder="Ex : Amina">'
++'<label>Ton code PIN</label>'
++'<input id="pinPatron" type="tel" maxlength="6" placeholder="••••" style="letter-spacing:6px;font-size:20px;text-align:center">'
++'<button class="plein" onclick="loginPatron()">Entrer comme Patron</button></div>'
+
++'<div class="carte"><h3 style="margin-top:0">🧑‍💼 Vendeur</h3>'
++'<label>Nom de la boutique</label><input id="boutiqueVendeur" placeholder="Ex : Boutique Amina">'
++'<label>Ton nom</label><input id="nomVendeur" placeholder="Ex : Kossi">'
++'<label>Ton code PIN</label>'
++'<input id="pinVendeur" type="tel" maxlength="6" placeholder="••••" style="letter-spacing:6px;font-size:20px;text-align:center">'
++'<button class="plein" onclick="loginVendeur()">Entrer comme Vendeur</button></div>';
+afficherBarreInstall();}
+async function loginAdmin(){
+var pin=$('pinAdmin').value.trim();
+if(pin.length<4){toast('PIN admin : 4 chiffres minimum');return;}
+try{
+var doc=await db.collection('config').doc('admin').get();
+if(!doc.exists){
+await db.collection('config').doc('admin').set({uid:'vrN0Cq74YuYmrtbtFfks3VdYoNk1',pin:pin,date:Date.now()});
+toast('👑 PIN admin créé, retiens-le bien');}
+else if(String(doc.data().pin)!==pin){toast('PIN admin incorrect');return;}
+role='admin';moi={nom:'Admin'};boutique=null;sauverSession();
+if(typeof interfaceAdmin=='function')interfaceAdmin();else interface();
+}catch(e){toast('Erreur : '+e.message);}}
+function abonnementValide(b){
+if(b.statut=='suspendu'){toast('⛔ Boutique suspendue, contacte l\'administrateur');return false;}
+if(b.dateFin&&b.dateFin<Date.now()){toast('⛔ Abonnement expiré, contacte l\'administrateur');return false;}
+return true;}
+async function loginPatron(){
+var nomB=$('boutiquePatron').value.trim(),nomU=$('nomPatron').value.trim(),pin=$('pinPatron').value.trim();
+if(!nomB||!nomU||!pin){toast('Remplis les 3 cases du Patron');return;}
+try{
+var b=await trouverBoutique(nomB);
+if(!b){toast('Boutique introuvable, vérifie le nom');return;}
+if(!abonnementValide(b))return;
+if(bas(nomU)!==bas(b.patronNom)||pin!==String(b.patronPin)){toast('Nom ou PIN patron incorrect');return;}
+boutique=b;moi={nom:b.patronNom};role='patron';sauverSession();interface();
+}catch(e){toast('Erreur : '+e.message);}}
+async function loginVendeur(){
+var nomB=$('boutiqueVendeur').value.trim(),nomU=$('nomVendeur').value.trim(),pin=$('pinVendeur').value.trim();
+if(!nomB||!nomU||!pin){toast('Remplis les 3 cases du Vendeur');return;}
+try{
+var b=await trouverBoutique(nomB);
+if(!b){toast('Boutique introuvable, vérifie le nom');return;}
+if(!abonnementValide(b))return;
+boutique=b;
+var vs=await ref('vendeurs').where('nomLower','==',bas(nomU)).where('pin','==',pin).limit(1).get();
+if(vs.empty){boutique=null;toast('Nom ou PIN vendeur incorrect');return;}
+moi=vs.docs[0].data();moi.id=vs.docs[0].id;role='vendeur';sauverSession();interface();
+}catch(e){toast('Erreur : '+e.message);}}
+if(!role)pageConnexion();
 </script>
 </body>
 </html>
