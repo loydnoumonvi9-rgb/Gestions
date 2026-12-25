@@ -1,83 +1,89 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gestion</title>
-<meta name="theme-color" content="#0a7a42">
+<title>Gestion</title><meta name="theme-color" content="#0a7a42">
 <link rel="manifest" href="manifest.json">
 <style>
-*{box-sizing:border-box}
-body{font-family:'Segoe UI',Arial;margin:0;background:#f7faf8;color:#16301f}
-header{position:sticky;top:0;background:#fff;padding:13px 16px;display:flex;align-items:center;gap:11px;border-bottom:1px solid #e3ede5;z-index:20}
-.logoIcone{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#075e32,#12b76a);display:flex;align-items:center;justify-content:center;font-size:23px}
-.logo{font-size:21px;font-weight:800}.logo span{color:#f2b705}
-header small{display:block;color:#71837a;font-size:12px}
-#qui{margin-left:auto;background:#e8f6ee;color:#075e32;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:700}
-.iconeHaut{width:40px;height:40px;border-radius:50%;background:#f2f8f4;color:#075e32;padding:0;margin:0;font-size:18px;flex:none}
+*{box-sizing:border-box}body{font-family:'Segoe UI',Arial;margin:0;background:#f7faf8;color:#16301f}
+header{position:sticky;top:0;background:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #e3ede5;z-index:20}
+.logoIcone{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#075e32,#12b76a);display:flex;align-items:center;justify-content:center;font-size:22px}
+.logo{font-size:21px;font-weight:800}.logo span{color:#f2b705}header small{display:block;color:#71837a;font-size:11px}
+#qui{margin-left:auto;background:#e8f6ee;color:#075e32;padding:7px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.iconeHaut{width:40px;height:40px;border-radius:50%;background:#f2f8f4;color:#075e32;padding:0;margin:0;font-size:17px;flex:none}
 main{padding:18px 16px 125px;max-width:760px;margin:auto}
-h2{font-size:24px;margin:2px 0 3px}.sous{color:#71837a;margin:0 0 16px}
-h3{font-size:18px;margin:18px 0 10px}
+h2{font-size:24px;margin:2px 0 3px}.sous{color:#71837a;margin:0 0 16px}h3{font-size:18px;margin:18px 0 10px}
 label{display:block;font-size:13px;font-weight:700;color:#40534a;margin:14px 0 6px}
 input,select{width:100%;padding:15px;border:1.5px solid #dbe7de;border-radius:14px;font-size:16px;background:#fff;outline:none}
 input:focus,select:focus{border-color:#0a7a42;box-shadow:0 0 0 3px #dcf2e5}
-button{padding:13px 18px;background:linear-gradient(135deg,#0a7a42,#12a150);color:#fff;border:0;border-radius:14px;font-size:15px;font-weight:800;margin:5px 3px;cursor:pointer}
-button:active{transform:scale(.97)}
+button{padding:13px 16px;background:linear-gradient(120deg,#0a7a42,#0b7fa5);color:#fff;border:0;border-radius:14px;font-size:15px;font-weight:800;margin:5px 3px;cursor:pointer}
 button.blanc{background:#fff;color:#075e32;border:1.5px solid #bcd8c6}
 button.rouge{background:#fff;color:#c0392b;border:1.5px solid #f0c4bf}
 button.bleu{background:#eaf3fb;color:#1a5f8a;border:1.5px solid #c3dcee}
 button.plein{width:100%;padding:17px;font-size:17px;margin:14px 0 4px}
 .carte{background:#fff;border:1px solid #e3ede5;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 3px 12px rgba(20,60,35,.05);line-height:1.55}
-.grande{background:linear-gradient(120deg,#0b5fa5,#0a7a42 65%,#12b76a);color:#fff;border:0;border-radius:24px;padding:22px;margin:12px 0;box-shadow:0 10px 24px rgba(10,90,60,.28)}
-.grande small{color:#d7f2e2}.grande .montant{font-size:36px;font-weight:800;margin:2px 0}
+.grande{background:linear-gradient(120deg,#0b3d91,#0a7a42 70%,#12b76a);color:#fff;border-radius:24px;padding:22px;margin:12px 0;box-shadow:0 10px 24px rgba(10,90,60,.28)}
+.grande small{color:#d7f2e2}.montant{font-size:36px;font-weight:800}
 .barreProg{height:9px;background:rgba(255,255,255,.3);border-radius:20px;overflow:hidden;margin:9px 0 5px}
 .barreProg div{height:100%;background:#ffd23f;border-radius:20px}
-.miniStats{display:flex;gap:8px;margin-top:14px}
-.miniStats div{flex:1;background:rgba(255,255,255,.16);border-radius:14px;padding:10px;text-align:center}
-.miniStats b{display:block;font-size:17px}.miniStats small{font-size:11px}
+.miniStats{display:flex;gap:6px;margin-top:14px}.miniStats div{flex:1;background:rgba(255,255,255,.16);border-radius:14px;padding:10px 4px;text-align:center}
+.miniStats b{display:block;font-size:16px}.miniStats small{font-size:10px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
 .stat{background:#fff;border:1px solid #e3ede5;border-radius:20px;padding:16px}
-.stat .libelle{font-size:13px;color:#5b6f63}.stat .chiffre{font-size:24px;font-weight:800;margin-top:3px}
+.libelle{font-size:13px;color:#5b6f63}.chiffre{font-size:23px;font-weight:800;margin-top:3px}
 .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:800}
 .bVert{background:#dcf2e5;color:#075e32}.bRouge{background:#fde3e0;color:#c0392b}
-.bOrange{background:#fff0d6;color:#9a6200}.bBleu{background:#e1eefb;color:#1a5f8a}
+.bOrange{background:#fff0d6;color:#9a6200}.bBleu{background:#e1eefb;color:#1a5f8a}.bGris{background:#eef1ef;color:#5b6f63}
 .ligne{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.gros{font-size:18px;font-weight:800}small{color:#7d8f85}
-.barre{text-decoration:line-through;color:#c0392b}
+.gros{font-size:18px;font-weight:800}small{color:#7d8f85}.barre{text-decoration:line-through;color:#c0392b}
 .alerte{background:#fff5f4;border:1.5px solid #f3c6c1;border-radius:18px;padding:15px;margin:12px 0}
 .ok{background:#effaf2;border:1.5px solid #bfe6cd;border-radius:18px;padding:15px;margin:12px 0}
 nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;align-items:flex-end;border-top:1px solid #e3ede5;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -4px 18px rgba(20,60,35,.07)}
-nav button{flex:1;background:none;color:#8a9a90;font-size:11px;font-weight:700;padding:4px 2px;margin:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button{flex:1;background:none;color:#8a9a90;font-size:11px;font-weight:700;padding:4px 2px;margin:0;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
 nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-nav button.actif{color:#0a7a42}
-nav button.plusCentre{flex:0 0 64px}
+nav button.actif{color:#0a7a42}nav button.plusCentre{flex:0 0 64px}
 nav button.plusCentre span{width:56px;height:56px;border-radius:50%;margin-top:-30px;background:linear-gradient(135deg,#0a7a42,#12b76a);color:#fff;font-size:32px;font-weight:400;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(10,122,66,.4);border:4px solid #fff}
+.navBadge{position:absolute;top:-4px;right:18%;background:#e23b2e;color:#fff;border-radius:20px;padding:1px 6px;font-size:10px}
 #feuille{position:fixed;inset:0;background:rgba(10,30,18,.45);z-index:30;display:none}
-#feuille .boite{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
-#feuille .boite button{width:100%;text-align:left;background:#f2f8f4;color:#16301f;padding:17px;border-radius:16px;margin:6px 0;font-size:16px}
+#feuille .boite{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
+#feuille .boite button{width:100%;text-align:left;background:#f2f8f4;color:#16301f;padding:16px;border-radius:16px;margin:5px 0;font-size:16px}
 .grille{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.produit{background:#fff;border:1px solid #e3ede5;border-radius:18px;padding:14px;position:relative}
-.produit .img{height:76px;border-radius:13px;background:#e8f6ee;display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:9px}
-.produit .prix{color:#0a7a42;font-weight:800;font-size:17px}
-.plus{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;padding:0;font-size:22px;margin:0}
-.qteBadge{position:absolute;top:8px;right:8px;background:#f2b705;color:#3a2c00;border-radius:20px;padding:2px 9px;font-weight:800;font-size:13px}
+.produit{background:#fff;border:1px solid #e3ede5;border-radius:18px;padding:12px;position:relative}
+.produit .img{height:92px;border-radius:13px;background:#e8f6ee;display:flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:9px;overflow:hidden}
+.produit .img img{width:100%;height:100%;object-fit:cover}
+.prix{color:#0a7a42;font-weight:800;font-size:17px}
+.plus{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;padding:0;font-size:22px;margin:0;background:#0a7a42}
+.qteBadge{position:absolute;top:8px;left:8px;background:#0a7a42;color:#fff;border-radius:20px;padding:2px 9px;font-weight:800;font-size:13px;z-index:2}
 .paiements{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
-.paie{background:#fff;border:2px solid #dbe7de;border-radius:16px;padding:16px 8px;text-align:center;font-weight:800;cursor:pointer}
+.paie{background:#fff;border:2px solid #dbe7de;border-radius:16px;padding:15px 6px;text-align:center;font-weight:800;cursor:pointer;position:relative}
 .paie.choisi{border-color:#0a7a42;background:#e8f6ee;color:#075e32}
-.rond{width:94px;height:94px;border-radius:50%;background:#dcf2e5;color:#0a7a42;font-size:54px;display:flex;align-items:center;justify-content:center;margin:16px auto}
+.rond{width:94px;height:94px;border-radius:50%;background:#dcf2e5;color:#0a7a42;font-size:54px;display:flex;align-items:center;justify-content:center;margin:16px auto;box-shadow:0 0 0 16px #f0faf3,0 0 0 34px #f7fdf9}
 .etapes{display:flex;align-items:center;gap:6px;margin:6px 0 16px}
 .etape{flex:1;text-align:center;font-size:12px;font-weight:700;color:#93a69a}
 .etape i{display:flex;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;background:#e3ede5;color:#66796d;align-items:center;justify-content:center;font-style:normal}
 .etape.actif{color:#075e32}.etape.actif i{background:#0a7a42;color:#fff}
-.photoZone{border:2px dashed #8fd0a8;background:#f0faf3;border-radius:18px;padding:26px;text-align:center;color:#075e32;font-weight:700}
-.initiales{width:48px;height:48px;border-radius:50%;background:#dcf2e5;color:#075e32;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+.photoZone{border:2px dashed #8fd0a8;background:#f0faf3;border-radius:18px;padding:22px;text-align:center;color:#075e32;font-weight:700}
+.photoZone img{max-width:100%;max-height:190px;border-radius:14px}
+.initiales{width:50px;height:50px;border-radius:50%;background:#dcf2e5;color:#075e32;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
 #installer{background:#fff8dd;border:1.5px solid #ffd23f;border-radius:18px;padding:16px;margin:12px 0;text-align:center}
-.hero{text-align:center;padding:20px 8px 2px}.hero h1{font-size:30px;margin:8px 0 3px}
+.hero{text-align:center;padding:18px 8px 2px}.hero h1{font-size:30px;margin:8px 0 3px}
+.pastilles{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.pastille{flex:none;background:#fff;border:1.5px solid #dbe7de;color:#40534a;border-radius:20px;padding:9px 15px;font-weight:700;cursor:pointer}
+.pastille.actif{background:#0a7a42;color:#fff;border-color:#0a7a42}
+.choix{border:2px solid #dbe7de;border-radius:22px;padding:20px;margin:14px 0;background:#fff;cursor:pointer;position:relative}
+.choix.sel{border-color:#0a7a42;background:#f0faf3}
+.choix .bas{border-top:1px solid #e3ede5;margin-top:14px;padding-top:12px}
+.wa{background:#e7f6df;border-radius:16px;padding:16px;white-space:pre-wrap;line-height:1.5}
+.graph{display:flex;align-items:flex-end;gap:7px;height:130px;margin-top:14px}
+.graph div{flex:1;background:linear-gradient(#12b76a,#0b7fa5);border-radius:8px 8px 0 0;min-height:5px;position:relative}
+.graph span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:10px;color:#7d8f85}
+.enteteVerte{background:linear-gradient(135deg,#075e32,#0a7a42);color:#fff;border-radius:24px;padding:20px;margin:0 0 14px}
+.enteteVerte small{color:#cdeed9}
 </style></head><body>
 <header><div class="logoIcone">🛡️</div>
-<div><div class="logo">Gestion<span>.</span></div><small>Anti-vol boutique</small></div>
+<div><div class="logo">Gestion<span>.</span></div><small>Anti-vol pour boutiques</small></div>
 <span id="qui"></span>
-<button class="iconeHaut" title="Télécharger l'appli" onclick="installerAppli()">⬇️</button>
-<button class="iconeHaut" id="btnSortir" title="Déconnexion" style="display:none" onclick="deconnexion()">⏻</button>
-</header>
+<button class="iconeHaut" onclick="installerAppli()">⬇️</button>
+<button class="iconeHaut" id="btnSortir" style="display:none" onclick="deconnexion()">⏻</button></header>
 <main><div id="installer">📲 <b>Télécharge l'appli sur ton téléphone</b><br>
 <button onclick="installerAppli()">⬇️ Installer Gestion</button></div>
 <div id="app"></div></main>
@@ -86,12 +92,11 @@ nav button.plusCentre span{width:56px;height:56px;border-radius:50%;margin-top:-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 let inviteInstall=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();inviteInstall=e;});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();inviteInstall=e;});
 async function installerAppli(){
-if(window.matchMedia('(display-mode: standalone)').matches)return alert("✅ L'appli est déjà installée sur ce téléphone");
-if(!inviteInstall)return alert("Pour installer :\n1. Touche les 3 points en haut du navigateur\n2. Touche : Ajouter à l'écran d'accueil\n3. Touche : Installer");
-inviteInstall.prompt();const r=await inviteInstall.userChoice;
-if(r.outcome==='accepted')document.getElementById('installer').style.display='none';}
+if(matchMedia('(display-mode: standalone)').matches)return alert("✅ Déjà installée");
+if(!inviteInstall)return alert("Touche les 3 points du navigateur, puis : Ajouter à l'écran d'accueil, puis Installer");
+inviteInstall.prompt();await inviteInstall.userChoice;}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 function deconnexion(){if(confirm('Te déconnecter de Gestion ?'))location.reload();}
 
@@ -99,72 +104,92 @@ firebase.initializeApp({apiKey:"AIzaSyD8tlfUccKrsu0O5a502_ZmEJMlRPcXxI0",
 authDomain:"gestion-aa07d.firebaseapp.com",projectId:"gestion-aa07d",
 storageBucket:"gestion-aa07d.firebasestorage.app",messagingSenderId:"977602852892",
 appId:"1:977602852892:web:cc0e0cb49f0fdda16a07d9"});
-const db=firebase.firestore();let moi=null,boutiqueId=null;
+const db=firebase.firestore();let moi=null,boutiqueId=null,boutique={};
 const app=document.getElementById('app');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const argent=n=>Number(n||0).toLocaleString('fr-FR')+" FCFA";
+const F=n=>Number(n||0).toLocaleString('fr-FR')+" FCFA";
 const dateTxt=t=>t?new Date(t).toLocaleString('fr-FR'):'';
-const debutJour=(decal=0)=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()-decal*86400000;};
+const jour=(d=0)=>{const x=new Date();x.setHours(0,0,0,0);return x.getTime()-d*86400000;};
 const bRef=()=>db.collection('boutiques').doc(boutiqueId);
-async function activite(t){if(boutiqueId)await bRef().collection('activites').add({texte:t,date:Date.now()});}
+const col=c=>bRef().collection(c);
+async function tout(c){const s=await col(c).get();return s.docs.map(d=>({id:d.id,...d.data()}));}
+async function activite(texte,type='info'){if(boutiqueId)await col('activites').add({texte,type,date:Date.now()});}
 function entete(t,s){return `<h2>${t}</h2><p class="sous">${s}</p>`}
-const ICONES={
-accueil:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+const zone=()=>document.getElementById('zone');
+const ICONES={accueil:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
 ventes:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
 stock:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
 antivol:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
 caisse:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M3 11h18M7 16h4"/>',
 produits:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
-plus:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
-function nav(items,actionPlus){
+dettes:'<path d="M5 3h14v18l-2.3-1.6L14.3 21l-2.3-1.6L9.7 21l-2.4-1.6L5 21z"/><path d="M8.5 8h7M8.5 12h7"/>'};
+function nav(items,actionPlus,badges={}){
 return `<div id="zone"></div><div id="feuille" onclick="this.style.display='none'">
 <div class="boite" id="feuilleBoite" onclick="event.stopPropagation()"></div></div>
 <nav>${items.map((i,n)=>n===2
 ?`<button class="plusCentre" onclick="${actionPlus}"><span>+</span>${i}</button>`
 :`<button class="${n===0?'actif':''}" onclick="activerMenu(this);${i[2]}">
-<svg viewBox="0 0 24 24">${ICONES[i[0]]}</svg>${i[1]}</button>`).join('')}</nav>`}
+<svg viewBox="0 0 24 24">${ICONES[i[0]]}</svg>${i[1]}
+${badges[i[1]]?`<span class="navBadge">${badges[i[1]]}</span>`:''}</button>`).join('')}</nav>`}
 function activerMenu(b){document.querySelectorAll('nav button').forEach(x=>x.classList.remove('actif'));
-b.classList.add('actif');window.scrollTo(0,0);}
+b.classList.add('actif');scrollTo(0,0);}
 function feuille(titre,actions){
 document.getElementById('feuilleBoite').innerHTML=`<h3 style="margin-top:0">${titre}</h3>`+
 actions.map(a=>`<button onclick="document.getElementById('feuille').style.display='none';${a[1]}">${a[0]}</button>`).join('')+
 `<button onclick="document.getElementById('feuille').style.display='none'">Fermer</button>`;
 document.getElementById('feuille').style.display='block';}
-const zone=()=>document.getElementById('zone');
-function confirmation(titre,detail,retour,autre){
+function confirmation(titre,sous,detail,retour,autre,numero){
 zone().innerHTML=`<div class="carte" style="text-align:center"><div class="rond">✓</div>
-<h2>${titre}</h2><div style="text-align:left">${detail}</div>
-<button class="plein" onclick="${retour}">Terminer</button>
+<h2>${titre}</h2><p class="sous">${sous}</p><div style="text-align:left">${detail}</div>
+<button class="plein" onclick="${retour}">Terminer ➜</button>
 ${autre?`<button class="plein blanc" onclick="${autre[1]}">${autre[0]}</button>`:''}
-<small>${new Date().toLocaleString('fr-FR')}</small></div>`;}
-function connecte(texte){document.getElementById('qui').textContent=texte;
+<small>🛡️ ${numero||''} · ${new Date().toLocaleString('fr-FR')}</small></div>`;}
+function connecte(t){document.getElementById('qui').textContent=t;
 document.getElementById('btnSortir').style.display='block';}
+async function numero(prefixe){const ref=bRef();let n=1;
+await db.runTransaction(async t=>{const d=await t.get(ref);
+n=(d.data()['compteur_'+prefixe]||0)+1;
+t.update(ref,{['compteur_'+prefixe]:n});});
+return prefixe+'-'+new Date().getFullYear()+'-'+String(n).padStart(4,'0');}
+function lirePhoto(input,cible){const f=input.files[0];if(!f)return;
+const img=new Image();img.onload=()=>{const c=document.createElement('canvas');
+const r=Math.min(1,700/img.width);c.width=img.width*r;c.height=img.height*r;
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+window[cible]=c.toDataURL('image/jpeg',.72);
+document.getElementById(cible+'Apercu').innerHTML=
+`<img src="${window[cible]}"><br>✓ Photo prête`;};
+img.src=URL.createObjectURL(f);}
+const zonePhoto=(cible,titre,oblig)=>`
+<label>📷 ${titre} ${oblig?'<span style="color:#c0392b">obligatoire</span>':''}</label>
+<div class="photoZone" id="${cible}Apercu">📷<br>${titre}<br>
+<small>Preuve enregistrée avec l'opération</small></div>
+<div style="display:flex;gap:8px">
+<button class="blanc" style="flex:1" onclick="document.getElementById('${cible}Cam').click()">📷 Prendre une photo</button>
+<button class="blanc" style="flex:1" onclick="document.getElementById('${cible}Gal').click()">🖼️ Galerie</button></div>
+<input id="${cible}Cam" type="file" accept="image/*" capture="environment" hidden onchange="lirePhoto(this,'${cible}')">
+<input id="${cible}Gal" type="file" accept="image/*" hidden onchange="lirePhoto(this,'${cible}')">`;
 
-function pageConnexion(msg=''){
-app.innerHTML=`<div class="hero"><div class="rond">🛡️</div><h1>Bienvenue</h1>
-<p class="sous">Entre ton nom et ton PIN pour continuer</p></div>
-<div class="carte"><label>👤 Ton nom</label><input id="nom" placeholder="Ton nom">
+/* CONNEXION */
+function pageConnexion(msg=''){app.innerHTML=`<div class="hero"><div class="rond">🛡️</div>
+<h1>Bienvenue</h1><p class="sous">Entre ton nom et ton PIN pour continuer</p></div>
+<div class="carte"><label>👤 Ton nom</label><input id="nom">
 <label>🔑 Ton PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="4 chiffres">
 <button class="plein" onclick="connexion()">Entrer ➜</button>
 <p style="color:#c0392b;text-align:center">${esc(msg)}</p></div>`;}
 async function chercher(c,nom,pin){const s=await db.collectionGroup(c).get();
 for(const d of s.docs){const x=d.data();
 if(String(x.nom).trim().toLowerCase()===nom&&String(x.pin)===pin)return{id:d.id,...x,ref:d.ref};}return null;}
-async function connexion(){
-const nom=document.getElementById('nom').value.trim().toLowerCase();
+async function connexion(){const nom=document.getElementById('nom').value.trim().toLowerCase();
 const pin=document.getElementById('pin').value.trim();
 if(!nom||!pin)return pageConnexion('Écris ton nom et ton PIN');
 try{let u=await chercher('admins',nom,pin);
 if(u){moi={...u,role:'admin'};return interfaceAdmin();}
-u=await chercher('patrons',nom,pin);
-if(u){boutiqueId=u.ref.parent.parent.id;const b=await bRef().get();
-if(b.data().statut!=='actif')return pageConnexion("Boutique coupée. Contacte l'admin.");
-moi={...u,role:'patron',boutiqueNom:b.data().nom};return interfacePatron();}
-u=await chercher('vendeurs',nom,pin);
+for(const role of['patrons','vendeurs']){u=await chercher(role,nom,pin);
 if(u){if(u.actif===false)return pageConnexion('Compte désactivé par ton patron.');
-boutiqueId=u.ref.parent.parent.id;const b=await bRef().get();
-if(b.data().statut!=='actif')return pageConnexion("Boutique coupée. Contacte l'admin.");
-moi={...u,role:'vendeur',boutiqueNom:b.data().nom};return interfaceVendeur();}
+boutiqueId=u.ref.parent.parent.id;const b=await bRef().get();boutique=b.data();
+if(boutique.statut!=='actif')return pageConnexion("Boutique coupée. Contacte l'admin.");
+moi={...u,role:role==='patrons'?'patron':'vendeur',boutiqueNom:boutique.nom};
+return role==='patrons'?interfacePatron():interfaceVendeur();}}
 pageConnexion('Nom ou PIN incorrect');}catch(e){pageConnexion('Erreur : '+e.message);}}
 async function nomLibre(nom){nom=nom.trim().toLowerCase();
 for(const c of['admins','patrons','vendeurs']){const s=await db.collectionGroup(c).get();
@@ -172,346 +197,736 @@ for(const d of s.docs)if(String(d.data().nom).trim().toLowerCase()===nom)return 
 
 /* ADMIN */
 function interfaceAdmin(){connecte(moi.nom+' · Admin');
-app.innerHTML=entete('Bonjour, '+esc(moi.nom),"Voici l'état de toutes tes boutiques")
+app.innerHTML=entete('Bonjour, '+esc(moi.nom),"État de toutes tes boutiques")
 +nav([['accueil','Accueil','adminBoutiques()'],['stock','Boutiques','adminBoutiques()'],
 'Créer',['antivol','Alertes','adminBoutiques()'],
-['plus','Plus',"feuille('Plus',[['➕ Nouvelle boutique','adminCreer()'],['⬇️ Télécharger l\\'appli','installerAppli()'],['⏻ Déconnexion','deconnexion()']])"]],
+['dettes','Plus',"feuille('Plus',[['➕ Nouvelle boutique','adminCreer()'],['⬇️ Télécharger','installerAppli()'],['⏻ Déconnexion','deconnexion()']])"]],
 'adminCreer()');adminBoutiques();}
 async function adminBoutiques(){zone().innerHTML='<div class="carte">Chargement...</div>';
 const snap=await db.collection('boutiques').get();
-let actives=0,ventesJour=0,alertes=0,cartes='';
+let actives=0,total=0,alertes=0,cartes='';
 for(const d of snap.docs){const b=d.data();if(b.statut==='actif')actives++;
 const v=await d.ref.collection('ventes').get();
-const totalJour=v.docs.map(x=>x.data()).filter(x=>x.statut!=='supprimee'&&x.date>=debutJour())
-.reduce((s,x)=>s+Number(x.total||0),0);ventesJour+=totalJour;
+const tj=v.docs.map(x=>x.data()).filter(x=>x.statut!=='supprimee'&&x.date>=jour())
+.reduce((s,x)=>s+Number(x.total||0),0);total+=tj;
 const c=await d.ref.collection('clotures').get();
-const ecarts=c.docs.filter(x=>Number(x.data().ecart||0)!==0).length;alertes+=ecarts;
+const ec=c.docs.filter(x=>Number(x.data().ecart||0)!==0).length;alertes+=ec;
 cartes+=`<div class="carte"><div class="ligne"><div><span class="gros">🏪 ${esc(b.nom)}</span>
 <br><small>📍 ${esc(b.ville||'')}</small></div>
 <span class="badge ${b.statut==='actif'?'bVert':'bRouge'}">${b.statut==='actif'?'🟢 Active':'🔴 Coupée'}</span></div>
-<div class="ligne" style="margin-top:12px"><div><small>Ventes du jour</small><br><b>${argent(totalJour)}</b></div>
+<div class="ligne" style="margin-top:12px"><div><small>Ventes du jour</small><br><b>${F(tj)}</b></div>
 <div><small>Abonnement</small><br><b>${esc(b.abonnement||'-')}</b></div>
-<div><small>Écarts caisse</small><br><span class="badge ${ecarts?'bRouge':'bVert'}">${ecarts}</span></div></div>
-<div style="margin-top:10px"><button class="${b.statut==='actif'?'rouge':'blanc'}"
-onclick="adminStatut('${d.id}','${b.statut}')">${b.statut==='actif'?'Couper':'Activer'}</button>
-<button class="bleu" onclick="adminRenouveler('${d.id}')">Renouveler</button></div></div>`;}
+<div><small>Écarts</small><br><span class="badge ${ec?'bRouge':'bVert'}">${ec}</span></div></div>
+<button class="${b.statut==='actif'?'rouge':'blanc'}" onclick="adminStatut('${d.id}','${b.statut}')">
+${b.statut==='actif'?'Couper':'Activer'}</button>
+<button class="bleu" onclick="adminRenouveler('${d.id}')">Renouveler</button></div>`;}
 zone().innerHTML=`<div class="grande"><small>Ventes du jour, toutes boutiques</small>
-<div class="montant">${argent(ventesJour)}</div>
-<div class="miniStats"><div><b>${snap.size}</b><small>Boutiques</small></div>
+<div class="montant">${F(total)}</div><div class="miniStats">
+<div><b>${snap.size}</b><small>Boutiques</small></div>
 <div><b>${actives}</b><small>En service</small></div>
 <div><b>${alertes}</b><small>Écarts caisse</small></div></div></div>
-<h3>Mes boutiques</h3>`+(cartes||'<div class="carte">Aucune boutique pour le moment</div>');}
+<h3>Mes boutiques</h3>`+(cartes||'<div class="carte">Aucune boutique</div>');}
 async function adminStatut(id,s){await db.collection('boutiques').doc(id)
 .update({statut:s==='actif'?'coupe':'actif'});adminBoutiques();}
-async function adminRenouveler(id){const d=prompt('Nouvelle date de fin, exemple 31/12/2026');if(!d)return;
+async function adminRenouveler(id){const d=prompt('Nouvelle date de fin');if(!d)return;
 await db.collection('boutiques').doc(id).update({abonnement:d,statut:'actif'});adminBoutiques();}
 function adminCreer(){zone().innerHTML=`<div class="carte"><h3>➕ Nouvelle boutique</h3>
-<label>🏪 Nom de la boutique</label><input id="bNom">
-<label>📍 Ville</label><input id="bVille">
-<label>👤 Nom du patron, unique dans toute l'appli</label><input id="pNom">
-<label>🔑 PIN du patron</label><input id="pPin" inputmode="numeric" placeholder="4 chiffres">
+<label>🏪 Nom de la boutique</label><input id="bNom"><label>📍 Ville</label><input id="bVille">
+<label>👤 Nom du patron, unique</label><input id="pNom">
+<label>🔑 PIN du patron</label><input id="pPin" inputmode="numeric">
 <label>📅 Fin d'abonnement</label><input id="bAbo" placeholder="31/12/2026">
 <button class="plein" onclick="adminEnregistrer()">Créer la boutique et le patron</button></div>`;}
 async function adminEnregistrer(){const pNom=document.getElementById('pNom').value.trim();
-if(!(await nomLibre(pNom)))return alert('Ce nom existe déjà, ajoute un prénom ou une initiale');
+if(!(await nomLibre(pNom)))return alert('Ce nom existe déjà');
 const b=await db.collection('boutiques').add({nom:document.getElementById('bNom').value.trim(),
 ville:document.getElementById('bVille').value.trim(),statut:'actif',
-abonnement:document.getElementById('bAbo').value.trim()});
+abonnement:document.getElementById('bAbo').value.trim(),objectif:0,fondCaisse:0,onboarding:false});
 await b.collection('patrons').add({nom:pNom,pin:document.getElementById('pPin').value.trim(),role:'patron'});
-await b.collection('activites').add({texte:'Boutique créée, patron : '+pNom,date:Date.now()});
-confirmation('Boutique créée',`<div class="ok">Le patron <b>${esc(pNom)}</b> peut déjà se connecter avec son nom et son PIN.</div>`,'adminBoutiques()');}
+await b.collection('activites').add({texte:'Boutique créée, patron : '+pNom,type:'info',date:Date.now()});
+confirmation('Boutique créée','',`<div class="ok">Le patron <b>${esc(pNom)}</b> peut se connecter.</div>`,'adminBoutiques()');}
 
 /* PATRON */
-function interfacePatron(){connecte(moi.nom+' · '+moi.boutiqueNom);
-app.innerHTML=entete('Bonjour, Patron',esc(moi.boutiqueNom)+' · résumé de ta boutique')
-+nav([['accueil','Accueil','patronAccueil()'],
-['ventes','Ventes',"listeSimple('ventes',ligneVente)"],
+async function interfacePatron(){connecte(moi.nom+' · '+moi.boutiqueNom);
+const dettes=await tout('dettes');
+const nb=dettes.filter(d=>d.montantDu>0).length;
+app.innerHTML=entete('Bonjour, Patron 👋',esc(moi.boutiqueNom)+' · '+(boutique.ville||''))
++nav([['accueil','Accueil','patronAccueil()'],['ventes','Ventes',"listeSimple('ventes',ligneVente)"],
 'Ajouter',['stock','Stock','patronProduits()'],
 ['antivol','Sécurité',"listeSimple('activites',ligneActivite)"]],
-"feuille('Ajouter',[['📦 Nouveau produit','patronProduits()'],['👥 Mes vendeurs','patronVendeurs()'],['📒 Dettes clients',\"listeSimple('dettes',ligneDette)\"],['💰 Clôtures de caisse',\"listeSimple('clotures',ligneCloture)\"],['🚚 Entrées de stock',\"listeSimple('entrees',ligneEntree)\"],['⬇️ Télécharger l\\'appli','installerAppli()'],['⏻ Déconnexion','deconnexion()']])");
-patronAccueil();}
-async function patronAccueil(){
-const[v,d,a,p,c]=await Promise.all([bRef().collection('ventes').get(),
-bRef().collection('dettes').get(),bRef().collection('activites').orderBy('date','desc').limit(8).get(),
-bRef().collection('produits').get(),bRef().collection('clotures').get()]);
-const ventes=v.docs.map(x=>x.data()).filter(x=>x.statut!=='supprimee');
-const jour=ventes.filter(x=>x.date>=debutJour());
-const hier=ventes.filter(x=>x.date>=debutJour(1)&&x.date<debutJour());
-const totalJour=jour.reduce((s,x)=>s+Number(x.total||0),0);
-const totalHier=hier.reduce((s,x)=>s+Number(x.total||0),0);
-const evol=totalHier?Math.round((totalJour-totalHier)/totalHier*100):0;
-const especes=jour.filter(x=>x.paiement==='especes').reduce((s,x)=>s+Number(x.total||0),0);
-const momo=jour.filter(x=>['flooz','tmoney','mobile'].includes(x.paiement)).reduce((s,x)=>s+Number(x.total||0),0);
-const dettes=d.docs.reduce((s,x)=>s+Number(x.data().montantDu||0),0);
-const bas=p.docs.map(x=>x.data()).filter(x=>Number(x.quantite)<=8);
-const ecarts=c.docs.map(x=>x.data()).filter(x=>Number(x.ecart||0)!==0);
-zone().innerHTML=`<div class="grande"><div class="ligne"><small>Ventes d'aujourd'hui</small>
+"feuille('Ajouter',[['📦 Nouveau produit','nouveauProduit()'],['👥 Mes vendeurs','patronVendeurs()'],['📒 Dettes clients','pageDettes()'],['👤 Clients','pageClients()'],['🏭 Fournisseurs','pageFournisseurs()'],['🌙 Résumé du soir','resumeSoir()'],['⚙️ Réglages boutique','reglages()'],['⬇️ Télécharger','installerAppli()'],['⏻ Déconnexion','deconnexion()']])",
+{nb});
+if(!boutique.onboarding)return onboarding();
+patronAccueil();
+col('activites').orderBy('date','desc').limit(1).onSnapshot(()=>{
+if(document.getElementById('direct'))patronAccueil(true);});}
+function onboarding(){window._modeStock='fil';
+zone().innerHTML=`<div class="ligne"><small><b>Étape 1 sur 3</b></small><small>Première utilisation</small></div>
+<div class="barreProg" style="background:#e3ede5"><div style="width:33%;background:linear-gradient(90deg,#0a7a42,#0b7fa5)"></div></div>
+<h2>Comment enregistrer ton <u>stock de départ</u> ?</h2>
+<p class="sous">Choisis la méthode qui te convient. Tu pourras changer plus tard.</p>
+<div class="choix sel" id="choixFil" onclick="choisirMode('fil')">
+<span class="badge bVert">⭐ RECOMMANDÉ</span><h3>⚡ Au fil des ventes</h3>
+<p>Commence à vendre tout de suite. Chaque produit se crée à sa première vente.</p>
+<div class="bas ligne"><small>Idéal pour démarrer vite</small><b>›</b></div></div>
+<div class="choix" id="choixInv" onclick="choisirMode('inventaire')">
+<h3>📋 Inventaire un à un</h3>
+<p>Compte tous tes produits d'abord, un par un, avec photo et quantité exacte.</p>
+<div class="bas ligne"><small>Stock exact dès le départ</small><b>›</b></div></div>
+<div class="ok">🛡️ Tes données sont sauvegardées en sécurité.</div>
+<button class="plein" onclick="validerOnboarding()">Continuer ➜</button>
+<p style="text-align:center"><a href="#" onclick="validerOnboarding();return false">Je ferai ça plus tard</a></p>`;}
+function choisirMode(m){window._modeStock=m;
+document.getElementById('choixFil').classList.toggle('sel',m==='fil');
+document.getElementById('choixInv').classList.toggle('sel',m==='inventaire');}
+async function validerOnboarding(){
+await bRef().update({onboarding:true,modeStock:window._modeStock||'fil'});
+boutique.onboarding=true;boutique.modeStock=window._modeStock;
+if(boutique.modeStock==='inventaire')nouveauProduit();else patronAccueil();}
+async function donneesJour(decal=0){
+const[ventes,dettes,produits,clotures,paiements]=await Promise.all(
+[tout('ventes'),tout('dettes'),tout('produits'),tout('clotures'),tout('paiements')]);
+const v=ventes.filter(x=>x.statut!=='supprimee'&&x.date>=jour(decal)&&x.date<jour(decal-1));
+return{ventes,dettes,produits,clotures,paiements,jour:v,
+total:v.reduce((s,x)=>s+Number(x.total||0),0),
+especes:v.filter(x=>x.paiement==='especes').reduce((s,x)=>s+Number(x.total||0),0),
+momo:v.filter(x=>['flooz','tmoney'].includes(x.paiement)).reduce((s,x)=>s+Number(x.total||0),0),
+credits:v.filter(x=>x.paiement==='dette').reduce((s,x)=>s+Number(x.total||0),0)};}
+async function patronAccueil(silencieux){
+const d=await donneesJour(),h=await donneesJour(1);
+const actes=(await tout('activites')).sort((a,b)=>b.date-a.date).slice(0,8);
+const evol=h.total?Math.round((d.total-h.total)/h.total*100):0;
+const obj=Number(boutique.objectif||0),pct=obj?Math.min(100,Math.round(d.total/obj*100)):0;
+const dettesTotal=d.dettes.reduce((s,x)=>s+Number(x.montantDu||0),0);
+const nbDettes=d.dettes.filter(x=>x.montantDu>0).length;
+const bas=d.produits.filter(x=>Number(x.quantite)<=8);
+const ecarts=d.clotures.filter(x=>Number(x.ecart||0)!==0&&x.date>=jour());
+const vendeursActifs=new Set(d.jour.map(x=>x.vendeur)).size;
+const heures=d.jour.length?new Date(Math.min(...d.jour.map(x=>x.date))).getHours()+'h - '+
+new Date(Math.max(...d.jour.map(x=>x.date))).getHours()+'h':'-';
+const parHeure=Array(14).fill(0);
+d.jour.forEach(x=>{const hh=new Date(x.date).getHours()-7;if(hh>=0&&hh<14)parHeure[hh]+=Number(x.total||0);});
+const maxH=Math.max(...parHeure,1);
+zone().innerHTML=`<div class="grande" id="direct">
+<div class="ligne"><small>👁️ Ventes d'aujourd'hui</small>
 <span class="badge ${evol>=0?'bVert':'bRouge'}">${evol>=0?'+':''}${evol}% vs hier</span></div>
-<div class="montant">${argent(totalJour)}</div>
-<div class="miniStats"><div><b>${jour.length}</b><small>Ventes</small></div>
-<div><b>${argent(jour.length?totalJour/jour.length:0)}</b><small>Panier moyen</small></div>
-<div><b>${argent(totalHier)}</b><small>Hier</small></div></div></div>
-${ecarts.length?`<div class="alerte"><b>⚠️ Écart de caisse</b><br>
-${esc(ecarts[0].vendeur)} : écart de <b>${argent(ecarts[0].ecart)}</b>
-<button class="rouge" style="float:right" onclick="listeSimple('clotures',ligneCloture)">Vérifier</button></div>`:''}
+<div class="montant">${F(d.total)}</div>
+${obj?`<small>Objectif du jour : ${F(obj)}</small>
+<div class="barreProg"><div style="width:${pct}%"></div></div><small>${pct}% atteint</small>`
+:'<small>Définis ton objectif dans Réglages boutique</small>'}
+<div class="miniStats"><div><b>${d.jour.length}</b><small>Ventes</small></div>
+<div><b>${F(d.jour.length?d.total/d.jour.length:0)}</b><small>Panier moyen</small></div>
+<div><b>${vendeursActifs}</b><small>Vendeurs actifs</small></div>
+<div><b>${heures}</b><small>Horaires</small></div></div></div>
+${ecarts.length?`<div class="alerte"><div class="ligne"><div><b>⚠️ Alerte écart de caisse</b><br>
+${esc(ecarts[0].vendeur)} : écart de <b>${F(ecarts[0].ecart)}</b><br><small>${dateTxt(ecarts[0].date)}</small></div>
+<button class="rouge" onclick="listeSimple('clotures',ligneCloture)">Vérifier ›</button></div></div>`:''}
+<div class="stats" style="grid-template-columns:1fr 1fr 1fr">
+<div class="stat"><div class="libelle">💵 Espèces attendues</div><div class="chiffre">${F(d.especes)}</div>
+<span class="badge bVert">En caisse</span></div>
+<div class="stat"><div class="libelle">📱 MoMo attendu</div><div class="chiffre">${F(d.momo)}</div>
+<span class="badge bBleu">Flooz / T-Money</span></div>
+<div class="stat" onclick="pageDettes()"><div class="libelle">📒 Dettes clients</div>
+<div class="chiffre" style="color:#9a6200">${F(dettesTotal)}</div>
+<span class="badge bOrange">${nbDettes} à suivre</span></div></div>
+${bas.length?`<div class="alerte"><b>⚠️ Produits presque finis</b><br>`+
+bas.map(x=>`${esc(x.nom)} : reste <b>${x.quantite}</b>`).join('<br>')+'</div>':''}
+<div class="ligne"><h3>🟢 Activité en direct <span class="badge bVert">EN DIRECT</span></h3></div>
+${actes.map(ligneActivite).join('')||'<div class="carte">Aucune activité</div>'}
+<div class="carte"><h3 style="margin-top:0">📊 Ventes par heure</h3>
+<div class="graph" style="margin-bottom:26px">${parHeure.map((v,i)=>
+`<div style="height:${Math.max(4,v/maxH*100)}%" title="${F(v)}"><span>${i+7}h</span></div>`).join('')}</div></div>
+<button class="plein blanc" onclick="resumeSoir()">🌙 Voir le résumé du soir</button>`;}
+async function resumeSoir(){const d=await donneesJour(),h=await donneesJour(1);
+const evol=h.total?Math.round((d.total-h.total)/h.total*100):0;
+const parVendeur={};d.jour.forEach(x=>{parVendeur[x.vendeur]=(parVendeur[x.vendeur]||0)+Number(x.total||0);});
+const clotJour=d.clotures.filter(c=>c.date>=jour());
+const nouvelles=d.dettes.filter(x=>x.date>=jour());
+const bas=d.produits.filter(x=>Number(x.quantite)<=8);
+const semaine=[];for(let i=6;i>=0;i--){const dd=await donneesJour(i);semaine.push(dd.total);}
+const maxS=Math.max(...semaine,1);
+const joursNoms=['dim','lun','mar','mer','jeu','ven','sam'];
+window._rapport=`Gestion - ${moi.boutiqueNom}\nRésumé du ${new Date().toLocaleDateString('fr-FR')}\n`+
+`Ventes : ${F(d.total)} (${d.jour.length} ventes)\nEspèces : ${F(d.especes)}\nMoMo : ${F(d.momo)}\n`+
+`Crédits du jour : ${F(d.credits)}\n`+
+Object.entries(parVendeur).map(([n,t])=>n+' : '+F(t)).join('\n');
+zone().innerHTML=`<div class="enteteVerte"><h2>Bonsoir, Patron 👋</h2>
+<small>Résumé du soir · ${new Date().toLocaleDateString('fr-FR')}</small></div>
+<div class="carte"><small>TOTAL VENTES DU JOUR</small>
+<span class="badge ${evol>=0?'bVert':'bRouge'}" style="float:right">${evol>=0?'+':''}${evol}% vs hier</span>
+<div class="montant">${F(d.total)}</div><small>📍 ${esc(moi.boutiqueNom)}</small></div>
+<h3>Détail par employé</h3>
+${Object.entries(parVendeur).map(([n,t])=>{const c=clotJour.find(x=>x.vendeur===n);
+return `<div class="carte" ${c&&Number(c.ecart)!==0?'style="background:#fff5f4;border-color:#f3c6c1"':''}>
+<div class="ligne"><div style="display:flex;gap:11px;align-items:center">
+<div class="initiales">${esc(n.slice(0,2).toUpperCase())}</div><b class="gros">${esc(n)}</b></div>
+<b class="gros">${F(t)}</b></div>
+${c?`<span class="badge ${Number(c.ecart)===0?'bVert':'bRouge'}">
+${Number(c.ecart)===0?'✓ Écart 0 F':'⚠️ Écart '+F(c.ecart)}</span>`
+:'<span class="badge bOrange">⏳ Caisse non fermée</span>'}</div>`}).join('')||'<div class="carte">Aucune vente</div>'}
 <div class="stats">
-<div class="stat"><div class="libelle">💵 Espèces attendues</div><div class="chiffre">${argent(especes)}</div></div>
-<div class="stat"><div class="libelle">📱 MoMo attendu</div><div class="chiffre">${argent(momo)}</div><small>Flooz / T-Money</small></div>
-<div class="stat"><div class="libelle">📒 Dettes clients</div><div class="chiffre" style="color:#9a6200">${argent(dettes)}</div><small>${d.size} client(s) à suivre</small></div>
-<div class="stat"><div class="libelle">⚠️ Stock bas</div><div class="chiffre" style="color:${bas.length?'#c0392b':'#0a7a42'}">${bas.length}</div><small>Produit(s) presque fini(s)</small></div></div>
-${bas.length?'<h3>Produits presque finis</h3>'+bas.map(x=>
-`<div class="carte ligne"><b>📦 ${esc(x.nom)}</b><span class="badge bRouge">Reste ${x.quantite}</span></div>`).join(''):''}
-<h3>🟢 Activité en direct</h3>`+a.docs.map(x=>ligneActivite(x.data())).join('');}
-async function patronVendeurs(){const s=await bRef().collection('vendeurs').get();
+<div class="stat"><div class="libelle">💵 Espèces</div><div class="chiffre">${F(d.especes)}</div>
+<span class="badge bVert">${d.total?Math.round(d.especes/d.total*100):0}%</span></div>
+<div class="stat"><div class="libelle">📱 MoMo</div><div class="chiffre">${F(d.momo)}</div>
+<span class="badge bBleu">${d.total?Math.round(d.momo/d.total*100):0}%</span></div></div>
+<div class="carte" onclick="pageDettes()">📒 <b>Nouvelles dettes</b><br>
+${nouvelles.length} client(s) · ${F(nouvelles.reduce((s,x)=>s+Number(x.montantInitial||x.montantDu||0),0))} à récupérer ›</div>
+${bas.length?`<div class="alerte">⚠️ <b>Produits presque finis</b><br>`+
+bas.map(x=>`${esc(x.nom)} : reste ${x.quantite}`).join('<br>')+'</div>':''}
+<div class="carte"><h3 style="margin-top:0">📊 Ventes de la semaine</h3>
+<div class="graph" style="margin-bottom:26px">${semaine.map((v,i)=>{
+const date=new Date(jour(6-i));
+return `<div style="height:${Math.max(4,v/maxS*100)}%;${i===6?'background:#0a7a42':'background:#7db8dd'}">
+<span>${joursNoms[date.getDay()]}</span></div>`}).join('')}</div></div>
+<button class="plein" onclick="exporterRapport()">⬇️ Exporter le rapport</button>
+<button class="plein blanc" onclick="window.open('https://wa.me/?text='+encodeURIComponent(window._rapport))">
+💬 Partager sur WhatsApp</button>`;}
+function exporterRapport(){const w=window.open('','_blank');
+w.document.write('<pre style="font-family:Arial;font-size:16px">'+esc(window._rapport)+'</pre>');
+w.document.close();w.print();}
+function reglages(){zone().innerHTML=`<div class="carte"><h3>⚙️ Réglages boutique</h3>
+<label>🎯 Objectif de ventes par jour</label><input id="rObj" type="number" value="${boutique.objectif||''}">
+<label>💵 Fond de caisse le matin</label><input id="rFond" type="number" value="${boutique.fondCaisse||''}">
+<button class="plein" onclick="sauverReglages()">Enregistrer</button></div>`;}
+async function sauverReglages(){
+boutique.objectif=Number(document.getElementById('rObj').value||0);
+boutique.fondCaisse=Number(document.getElementById('rFond').value||0);
+await bRef().update({objectif:boutique.objectif,fondCaisse:boutique.fondCaisse});
+alert('✅ Réglages enregistrés');patronAccueil();}
+async function patronVendeurs(){const vs=await tout('vendeurs');
 zone().innerHTML=`<div class="carte"><h3>➕ Ajouter un vendeur</h3>
-<label>👤 Nom du vendeur, unique</label><input id="vNom">
-<label>🔑 PIN</label><input id="vPin" inputmode="numeric" placeholder="4 chiffres">
-<button class="plein" onclick="patronAjouterVendeur()">Ajouter le vendeur</button></div>`+
-s.docs.map(d=>{const v=d.data();return `<div class="carte"><div class="ligne">
+<label>👤 Nom, unique</label><input id="vNom">
+<label>🔑 PIN</label><input id="vPin" inputmode="numeric">
+<label>📍 Poste</label><input id="vPoste" placeholder="Caisse 1, Rayon 2...">
+<label>🌙 Fin de service</label><input id="vFin" placeholder="21:00">
+<button class="plein" onclick="ajouterVendeur()">Ajouter le vendeur</button></div>`+
+vs.map(v=>`<div class="carte"><div class="ligne">
 <div style="display:flex;gap:11px;align-items:center"><div class="initiales">${esc(v.nom.slice(0,2).toUpperCase())}</div>
-<b class="gros">${esc(v.nom)}</b></div>
+<div><b class="gros">${esc(v.nom)}</b><br><small>${esc(v.poste||'')} ${v.finService?'· fin '+esc(v.finService):''}</small></div></div>
 <span class="badge ${v.actif===false?'bRouge':'bVert'}">${v.actif===false?'Désactivé':'Actif'}</span></div>
-<button class="bleu" onclick="patronPinVendeur('${d.id}')">Changer PIN</button>
-<button class="${v.actif===false?'blanc':'rouge'}" onclick="patronActifVendeur('${d.id}',${v.actif!==false})">
-${v.actif===false?'Réactiver':'Désactiver'}</button></div>`}).join('');}
-async function patronAjouterVendeur(){const nom=document.getElementById('vNom').value.trim();
-if(!(await nomLibre(nom)))return alert('Ce nom existe déjà, ajoute un prénom ou une initiale');
-await bRef().collection('vendeurs').add({nom,pin:document.getElementById('vPin').value.trim(),role:'vendeur',actif:true});
+<button class="bleu" onclick="pinVendeur('${v.id}')">Changer PIN</button>
+<button class="${v.actif===false?'blanc':'rouge'}" onclick="actifVendeur('${v.id}',${v.actif!==false})">
+${v.actif===false?'Réactiver':'Désactiver'}</button></div>`).join('');}
+async function ajouterVendeur(){const nom=document.getElementById('vNom').value.trim();
+if(!(await nomLibre(nom)))return alert('Ce nom existe déjà');
+await col('vendeurs').add({nom,pin:document.getElementById('vPin').value.trim(),
+poste:document.getElementById('vPoste').value.trim(),
+finService:document.getElementById('vFin').value.trim(),role:'vendeur',actif:true});
 await activite('Vendeur créé : '+nom);patronVendeurs();}
-async function patronPinVendeur(id){const p=prompt('Nouveau PIN');if(!p)return;
-await bRef().collection('vendeurs').doc(id).update({pin:p});alert('✅ PIN changé');}
-async function patronActifVendeur(id,a){await bRef().collection('vendeurs').doc(id).update({actif:!a});patronVendeurs();}
-async function patronProduits(){const s=await bRef().collection('produits').get();
+async function pinVendeur(id){const p=prompt('Nouveau PIN');if(!p)return;
+await col('vendeurs').doc(id).update({pin:p});alert('✅ PIN changé');}
+async function actifVendeur(id,a){await col('vendeurs').doc(id).update({actif:!a});patronVendeurs();}
+
+/* PRODUITS */
+async function patronProduits(){const ps=await tout('produits');
+zone().innerHTML=`<div class="ligne"><h3>Mes produits (${ps.length})</h3>
+<button onclick="nouveauProduit()">➕ Nouveau</button></div><div class="grille">`+
+ps.map(p=>`<div class="produit"><div class="img">${p.photo?`<img src="${p.photo}">`:'📦'}</div>
+<b>${esc(p.nom)}</b><br><small>${esc(p.variante||'')}</small><br>
+<span class="prix">${F(p.prixVente)}</span><br>
+<small>Stock : ${p.quantite} ${esc(p.unite||'')}</small>
+${Number(p.quantite)<=8?' <span class="badge bRouge">Bas</span>':''}</div>`).join('')+'</div>';}
+async function nouveauProduit(){window._photoProduit='';
+const ps=await tout('produits');
 zone().innerHTML=`<div class="carte">
-<div class="etapes"><div class="etape actif"><i>1</i>Produit</div>
+<div class="etapes"><div class="etape actif"><i>✓</i>Produit</div>
 <div class="etape actif"><i>2</i>Stock & Prix</div><div class="etape"><i>3</i>Validation</div></div>
 <h3>➕ Nouveau produit</h3>
-<div class="photoZone">📷<br>Photo du produit<br><small>La photo arrive dans la prochaine version</small></div>
-<label>📦 Nom du produit</label><input id="prNom">
+<label>🏷️ Nom du produit</label><input id="prNom">
+<div id="prDoublon"></div>
+<label>📂 Catégorie</label><select id="prCat">
+<option>Alimentation</option><option>Bâtiment</option><option>Quincaillerie</option>
+<option>Boissons</option><option>Autre</option></select>
+<label>📏 Variante</label><input id="prVar" placeholder="Sac 50kg, Bouteille 1L...">
+${zonePhoto('_photoProduit','Photo du produit',true)}
 <label>🔢 Combien tu en as en boutique ?</label><input id="prQte" type="number">
-<label>💰 Prix de vente</label><input id="prVente" type="number" style="font-size:20px;font-weight:800">
-<label>Prix d'achat, optionnel, pour calculer la marge</label><input id="prAchat" type="number">
-<button class="plein" onclick="patronAjouterProduit()">Enregistrer le produit</button>
-<small>Tes données sont sauvegardées automatiquement</small></div>
-<h3>Mes produits (${s.size})</h3><div class="grille">`+
-s.docs.map(d=>{const p=d.data();return `<div class="produit"><div class="img">📦</div>
-<b>${esc(p.nom)}</b><br><span class="prix">${argent(p.prixVente)}</span><br>
-<small>Stock : ${p.quantite}</small>${Number(p.quantite)<=8?' <span class="badge bRouge">Bas</span>':''}</div>`}).join('')+'</div>';}
-async function patronAjouterProduit(){
-await bRef().collection('produits').add({nom:document.getElementById('prNom').value.trim(),
+<label>📦 Unité</label><input id="prUnite" placeholder="sacs, bouteilles, pièces">
+<label>💰 Prix de vente ?</label><input id="prVente" type="number" style="font-size:20px;font-weight:800">
+<label>Prix d'achat <span class="badge bGris">Optionnel</span></label>
+<input id="prAchat" type="number" placeholder="Pour calculer ta marge">
+<div class="ok">📦 <b>${ps.length} produits enregistrés</b>
+<div class="barreProg" style="background:#dcefe2"><div style="width:${Math.min(100,ps.length/30*100)}%;background:#0a7a42"></div></div>
+<small>${ps.length} / 30 pour bien démarrer</small></div>
+<button class="plein" onclick="enregistrerProduit()">Suivant ➜</button>
+<small>🛡️ Tes données sont sauvegardées automatiquement</small></div>`;
+document.getElementById('prNom').addEventListener('input',e=>{
+const existe=ps.some(p=>p.nom.toLowerCase()===e.target.value.trim().toLowerCase());
+document.getElementById('prDoublon').innerHTML=existe?
+'<span class="badge bRouge">⚠️ Ce produit existe déjà</span>':
+(e.target.value?'<span class="badge bVert">✓ Nom libre</span>':'');});}
+async function enregistrerProduit(){
+const nom=document.getElementById('prNom').value.trim();
+if(!nom)return alert('Écris le nom du produit');
+if(!window._photoProduit)return alert('La photo du produit est obligatoire');
+const ps=await tout('produits');
+if(ps.some(p=>p.nom.toLowerCase()===nom.toLowerCase()))return alert('Ce produit existe déjà');
+await col('produits').add({nom,categorie:document.getElementById('prCat').value,
+variante:document.getElementById('prVar').value.trim(),
 quantite:Number(document.getElementById('prQte').value||0),
+unite:document.getElementById('prUnite').value.trim(),
 prixVente:Number(document.getElementById('prVente').value||0),
-prixAchat:Number(document.getElementById('prAchat').value||0),photo:''});
-patronProduits();}
+prixAchat:Number(document.getElementById('prAchat').value||0),
+photo:window._photoProduit,reference:'REF-'+Date.now().toString().slice(-6)});
+await activite('Produit ajouté : '+nom,'stock');
+confirmation('Produit enregistré','',`<div class="ok"><b>${esc(nom)}</b> est maintenant dans ton stock.</div>`,
+'patronProduits()',['➕ Ajouter un autre produit','nouveauProduit()']);}
+
+/* CLIENTS ET DETTES */
+async function pageClients(){const cs=await tout('clients');
+zone().innerHTML=`<div class="carte"><h3>➕ Nouveau client</h3>
+<label>👤 Nom</label><input id="clNom"><label>📞 Téléphone</label><input id="clTel">
+<label>📍 Lieu</label><input id="clLieu" placeholder="Boutique, marché...">
+<label>💳 Limite de crédit</label><input id="clLimite" type="number">
+<button class="plein" onclick="ajouterClient()">Ajouter le client</button></div>`+
+cs.map(c=>`<div class="carte ligne"><div style="display:flex;gap:11px;align-items:center">
+<div class="initiales">${esc(c.nom.slice(0,2).toUpperCase())}</div>
+<div><b class="gros">${esc(c.nom)}</b><br><small>${esc(c.tel||'')} · ${esc(c.lieu||'')}</small></div></div>
+<span class="badge bBleu">Limite ${F(c.limite)}</span></div>`).join('');}
+async function ajouterClient(){
+await col('clients').add({nom:document.getElementById('clNom').value.trim(),
+tel:document.getElementById('clTel').value.trim(),
+lieu:document.getElementById('clLieu').value.trim(),
+limite:Number(document.getElementById('clLimite').value||0),date:Date.now()});
+pageClients();}
+async function pageDettes(filtre='toutes'){
+const[dettes,clients,paiements]=await Promise.all([tout('dettes'),tout('clients'),tout('paiements')]);
+const actives=dettes.filter(d=>d.montantDu>0);
+const total=actives.reduce((s,d)=>s+Number(d.montantDu||0),0);
+const semaine=dettes.filter(d=>d.date>=jour(7)).reduce((s,d)=>s+Number(d.montantInitial||0),0);
+const recupere=paiements.filter(p=>p.date>=jour(30)).reduce((s,p)=>s+Number(p.montant||0),0);
+const parClient={};actives.forEach(d=>{const k=d.clientId||d.client;
+parClient[k]=parClient[k]||{client:d.client,clientId:d.clientId,total:0,plusVieille:d.date};
+parClient[k].total+=Number(d.montantDu);parClient[k].plusVieille=Math.min(parClient[k].plusVieille,d.date);});
+let liste=Object.values(parClient).sort((a,b)=>a.plusVieille-b.plusVieille);
+const jours=d=>Math.floor((Date.now()-d.plusVieille)/86400000);
+if(filtre==='relancer')liste=liste.filter(d=>jours(d)>=3);
+if(filtre==='recentes')liste=liste.filter(d=>jours(d)<3);
+if(filtre==='anciennes')liste=liste.filter(d=>jours(d)>=7);
+window._clients=clients;
+zone().innerHTML=`<h2>Dettes clients</h2><p class="sous">Suivi des crédits et relances</p>
+<div class="grande"><small>TOTAL DES DETTES</small><div class="montant">${F(total)}</div>
+<span class="badge bOrange">+ ${F(semaine)} cette semaine</span>
+<div class="miniStats"><div><b>${liste.length}</b><small>Clients concernés</small></div>
+<div><b>${Object.values(parClient).filter(d=>jours(d)>=3).length}</b><small>Relances à faire</small></div>
+<div><b>${F(recupere)}</b><small>Récupérés ce mois-ci</small></div></div></div>
+<input id="rechDette" placeholder="🔍 Rechercher un client..." oninput="filtrerDettes(this.value)">
+<div class="pastilles">${[['toutes','Toutes'],['relancer','À relancer'],
+['recentes','Récentes'],['anciennes','Anciennes']].map(([v,t])=>
+`<span class="pastille ${filtre===v?'actif':''}" onclick="pageDettes('${v}')">${t}</span>`).join('')}</div>
+<div id="listeDettes">`+liste.map(d=>carteDette(d,jours(d),clients)).join('')+'</div>';}
+function carteDette(d,j,clients){const c=clients.find(x=>x.id===d.clientId)||{};
+const etat=j>=7?['En retard','bRouge','#fff5f4']:j>=3?['À relancer','bOrange','#fffaf0']:['Récente','bVert','#fff'];
+const msg=encodeURIComponent(`Bonjour ${d.client}, c'est ${moi.boutiqueNom}. `+
+`Votre dette est de ${F(d.total)}, depuis ${j} jour(s). Merci de passer régler. - Gestion`);
+const tel=String(c.tel||'').replace(/\D/g,'');
+return `<div class="carte" data-nom="${esc(d.client.toLowerCase())}" style="background:${etat[2]}"
+onclick="detailDette('${d.clientId||''}','${esc(d.client)}')">
+<div class="ligne"><div style="display:flex;gap:11px;align-items:center">
+<div class="initiales">${esc(d.client.slice(0,2).toUpperCase())}</div>
+<div><b class="gros">${esc(d.client)}</b> <span class="badge ${etat[1]}">${etat[0]}</span>
+<br><small>📍 ${esc(c.lieu||'')} · 🕐 Depuis ${j} jour(s)</small></div></div>
+<b class="gros" style="color:${j>=7?'#c0392b':'inherit'}">${F(d.total)}</b></div>
+<button class="plein ${j>=7?'':'blanc'}" onclick="event.stopPropagation();
+${tel?`window.open('https://wa.me/${tel}?text=${msg}')`:`alert('Pas de numéro pour ce client')`}">
+💬 Relancer par WhatsApp</button></div>`}
+function filtrerDettes(q){document.querySelectorAll('#listeDettes .carte').forEach(c=>{
+c.style.display=c.dataset.nom.includes(q.toLowerCase())?'':'none';});}
+async function detailDette(clientId,nom){
+const[dettes,clients,ventes]=await Promise.all([tout('dettes'),tout('clients'),tout('ventes')]);
+const c=clients.find(x=>x.id===clientId)||{nom};
+const ds=dettes.filter(d=>(clientId&&d.clientId===clientId)||d.client===nom)
+.sort((a,b)=>a.date-b.date);
+const total=ds.reduce((s,d)=>s+Number(d.montantDu||0),0);
+const limite=Number(c.limite||0),pct=limite?Math.min(100,Math.round(total/limite*100)):0;
+const jours=ds.length?Math.floor((Date.now()-ds[0].date)/86400000):0;
+window._detteClient={clientId,nom,total,dettes:ds,client:c};
+window._paieDette='especes';
+zone().innerHTML=`<h2>Détail dette</h2><p class="sous">${esc(moi.boutiqueNom)}</p>
+<div class="carte"><div class="ligne"><div style="display:flex;gap:11px;align-items:center">
+<div class="initiales">${esc(nom.slice(0,2).toUpperCase())}</div>
+<div><b class="gros">${esc(nom)}</b> ${jours>=7?'<span class="badge bRouge">En retard</span>':''}
+<br><small>📞 ${esc(c.tel||'')} · Client depuis ${c.date?new Date(c.date).toLocaleDateString('fr-FR'):''}</small></div></div></div></div>
+<div class="grande"><div class="ligne"><small>Montant dû</small>
+<span class="badge bOrange">Depuis ${jours} jour(s)</span></div>
+<div class="montant">Doit ${F(total)}</div>
+<div class="miniStats"><div><b>${ds.length}</b><small>Achats à crédit</small></div>
+<div><b>${ds.length?new Date(ds[ds.length-1].date).toLocaleDateString('fr-FR'):'-'}</b><small>Dernier achat</small></div>
+<div><b>${limite?F(limite):'-'}</b><small>Limite</small></div></div>
+${limite?`<div class="barreProg"><div style="width:${pct}%;background:${pct>=90?'#ff6b5e':pct>=70?'#ffd23f':'#7be3a8'}"></div></div>
+<small>${pct}% de la limite atteinte</small>`:''}</div>
+<h3>Historique des achats</h3><div class="carte">`+
+ds.map(d=>{const v=ventes.find(x=>x.id===d.venteId);
+return `<div class="ligne" style="padding:10px 0;border-bottom:1px solid #eef3ef">
+<div><b>${new Date(d.date).toLocaleDateString('fr-FR')}</b> <small>${esc(d.numero||'')}</small>
+<br><small>${esc(v?v.produit:'Achat à crédit')}</small>
+${d.montantDu>0&&d.montantDu<d.montantInitial?'<br><span class="badge bGris">Payé partiellement</span>':''}</div>
+<div style="text-align:right"><b>${F(d.montantInitial||d.montantDu)}</b><br>
+<span class="badge ${d.montantDu>0?'bRouge':'bVert'}">${d.montantDu>0?'Non payé':'Payé'}</span></div></div>`}).join('')
++`</div><div class="carte" style="background:#f0faf3"><h3 style="margin-top:0">💰 Recevoir un paiement</h3>
+<label>Montant reçu</label><input id="dMontant" type="number" style="font-size:22px;font-weight:800"
+oninput="document.getElementById('restePaie').textContent=
+'Reste après paiement : '+F(Math.max(0,${total}-Number(this.value||0)))">
+<div class="paiements" style="grid-template-columns:1fr 1fr 1fr">
+${[['especes','💵 Espèces'],['flooz','📱 Flooz'],['tmoney','📱 T-Money']].map(([v,t])=>
+`<div class="paie ${v==='especes'?'choisi':''}" onclick="window._paieDette='${v}';
+document.querySelectorAll('.paie').forEach(x=>x.classList.remove('choisi'));this.classList.add('choisi')">${t}</div>`).join('')}
+</div><div class="ok" id="restePaie">Reste après paiement : ${F(total)}</div>
+<button class="plein" onclick="recevoirPaiement()">✓ Recevoir un paiement</button></div>
+<div style="display:flex;gap:8px">
+<button class="blanc" style="flex:1" onclick="location.href='tel:${esc(c.tel||'')}'">📞 Appeler</button>
+<button class="blanc" style="flex:1" onclick="location.href='sms:${esc(c.tel||'')}?body='+
+encodeURIComponent('Bonjour ${esc(nom)}, votre dette chez ${esc(moi.boutiqueNom)} est de ${F(total)}. Merci.')">💬 SMS</button>
+<button class="blanc" style="flex:1" onclick="pageDettes()">⬅️ Retour</button></div>`;}
+async function recevoirPaiement(){
+const{clientId,nom,total,dettes,client}=window._detteClient;
+let montant=Number(document.getElementById('dMontant').value||0);
+if(!montant)return alert('Écris le montant reçu');
+let resteARepartir=montant;
+for(const d of dettes){if(resteARepartir<=0)break;
+const paie=Math.min(d.montantDu,resteARepartir);
+await col('dettes').doc(d.id).update({montantDu:d.montantDu-paie});
+resteARepartir-=paie;}
+const reste=Math.max(0,total-montant);
+const num=await numero('PAI');
+await col('paiements').add({client:nom,clientId,montant,resteApres:reste,
+paiement:window._paieDette,recuPar:moi.nom,numero:num,date:Date.now()});
+await activite(moi.nom+' a reçu '+F(montant)+' de '+nom+', reste '+F(reste),'dette');
+const pct=total?Math.round(montant/total*100):100;
+const recu=`Bonjour ${nom} 👋\nPaiement reçu : ${F(montant)}\nReste à payer : ${F(reste)}\n`+
+`Merci de votre confiance.\n${moi.boutiqueNom} - Gestion`;
+window._recu=recu;window._telClient=String(client.tel||'').replace(/\D/g,'');
+confirmation('Paiement reçu','',`
+<div class="carte" style="margin:0"><div class="ligne">
+<div style="display:flex;gap:11px;align-items:center"><div class="initiales">${esc(nom.slice(0,2).toUpperCase())}</div>
+<div><b class="gros">${esc(nom)}</b><br><small>Dette boutique · ${new Date().toLocaleString('fr-FR')}</small></div></div>
+<span class="badge bVert">${window._paieDette}</span></div>
+<div class="ligne" style="margin-top:14px;text-align:center">
+<div style="flex:1"><small>Montant payé</small><br><b class="gros" style="color:#0a7a42">${F(montant)}</b></div>
+<div style="flex:1"><small>Reste à payer</small><br><b class="gros">${F(reste)}</b></div></div>
+<div class="barreProg" style="background:#e3ede5"><div style="width:${pct}%;background:#0a7a42"></div></div>
+<small>${pct}% remboursé sur ce paiement</small></div>
+<h3>Reçu WhatsApp</h3><div class="wa">${esc(recu)}</div>
+<button class="plein blanc" onclick="window.open('https://wa.me/'+window._telClient+
+'?text='+encodeURIComponent(window._recu))">💬 Envoyer le reçu sur WhatsApp</button>
+<div class="ok">💰 ${F(montant)} ajoutés à la caisse de ${esc(moi.nom)}<br>
+🔔 Patron notifié dans l'application</div>`,
+moi.role==='patron'?'pageDettes()':'vendeurDettes()',
+['Voir la dette',`detailDette('${clientId||''}','${esc(nom)}')`],num);}
+
+/* FOURNISSEURS */
+async function pageFournisseurs(){const[fs,dfs]=await Promise.all([tout('fournisseurs'),tout('dettesFournisseurs')]);
+zone().innerHTML=`<div class="carte"><h3>➕ Nouveau fournisseur</h3>
+<label>🏭 Nom</label><input id="fNom"><label>📞 Téléphone</label><input id="fTel">
+<button class="plein" onclick="ajouterFournisseur()">Ajouter</button></div>
+<h3>Mes fournisseurs</h3>`+fs.map(f=>`<div class="carte ligne">
+<div><b class="gros">🏭 ${esc(f.nom)}</b><br><small>${esc(f.tel||'')}</small></div></div>`).join('')+
+`<h3>Dettes fournisseurs</h3>`+(dfs.filter(d=>d.montantDu>0).map(d=>
+`<div class="carte"><div class="ligne"><b class="gros">${esc(d.fournisseur)}</b>
+<b>${F(d.montantDu)}</b></div><small>À payer le ${esc(d.echeance||'')}</small><br>
+<button class="blanc" onclick="payerFournisseur('${d.id}')">Marquer payé</button></div>`).join('')
+||'<div class="carte">Aucune dette fournisseur</div>');}
+async function ajouterFournisseur(){
+await col('fournisseurs').add({nom:document.getElementById('fNom').value.trim(),
+tel:document.getElementById('fTel').value.trim(),date:Date.now()});pageFournisseurs();}
+async function payerFournisseur(id){
+await col('dettesFournisseurs').doc(id).update({montantDu:0,payeLe:Date.now()});
+await activite(moi.nom+' a payé un fournisseur');pageFournisseurs();}
 
 /* LIGNES */
 function ligneVente(v){const sup=v.statut==='supprimee';
 return `<div class="carte"><div class="ligne"><span class="${sup?'barre':''}">
-<b class="gros">🧾 ${argent(v.total)}</b><br><small>${esc(v.produit||'')}</small></span>
+<b class="gros">🧾 ${F(v.total)}</b><br><small>${esc(v.produit||'')}</small></span>
 <span class="badge bBleu">${esc(v.paiement||'')}</span></div>
-<small>Par ${esc(v.vendeur||'')} · ${dateTxt(v.date)}${v.client?' · '+esc(v.client):''}</small>
+<small>${esc(v.numero||'')} · Par ${esc(v.vendeur||'')} · ${dateTxt(v.date)}${v.client?' · '+esc(v.client):''}</small>
 ${v.motif?`<br><span class="badge bRouge">⚠️ ${esc(v.statut)}</span> <b>${esc(v.motif)}</b>
-${v.ancienTotal?`<br><small>Ancien total : ${argent(v.ancienTotal)}</small>`:''}`:''}</div>`}
+${v.ancienTotal?`<br><small>Ancien total : ${F(v.ancienTotal)}</small>`:''}`:''}</div>`}
 function ligneEntree(e){return `<div class="carte"><div class="ligne">
 <b class="gros">🚚 ${esc(e.produit)}</b>
 <span class="badge ${Number(e.ecart)===0?'bVert':'bRouge'}">Écart ${e.ecart}</span></div>
-<small>${esc(e.fournisseur||'')} · Bon ${e.qteBon} · Compté ${e.qteComptee}<br>
-Par ${esc(e.vendeur||'')} · ${dateTxt(e.date)}</small></div>`}
-function ligneDette(d){const jours=d.date?Math.floor((Date.now()-d.date)/86400000):0;
-return `<div class="carte" ${jours>=7?'style="border-color:#f0c4bf"':''}>
-<div class="ligne"><div style="display:flex;gap:11px;align-items:center">
-<div class="initiales">${esc(String(d.client||'?').slice(0,2).toUpperCase())}</div>
-<div><b class="gros">${esc(d.client)}</b><br><small>Depuis ${jours} jour(s)</small></div></div>
-<div style="text-align:right"><b class="gros">${argent(d.montantDu)}</b><br>
-${jours>=7?'<span class="badge bRouge">En retard</span>':'<span class="badge bOrange">À suivre</span>'}
-</div></div></div>`}
+<small>${esc(e.numero||'')} · ${esc(e.fournisseur||'')} · Bon ${e.qteBon} · Compté ${e.qteComptee}<br>
+Par ${esc(e.vendeur||'')} · ${dateTxt(e.date)}</small>
+${e.photoBon?`<br><img src="${e.photoBon}" style="max-width:100%;border-radius:12px;margin-top:8px">`:''}</div>`}
 function ligneCloture(c){return `<div class="carte"><div class="ligne">
 <b class="gros">💰 ${esc(c.vendeur)}</b>
-<span class="badge ${Number(c.ecart)===0?'bVert':'bRouge'}">Écart ${argent(c.ecart)}</span></div>
-<small>Attendu ${argent(c.especesAttendues)} · Compté ${argent(c.especesComptees)}<br>${dateTxt(c.date)}</small></div>`}
-function ligneActivite(a){return `<div class="carte">🛡️ ${esc(a.texte)}<br><small>${dateTxt(a.date)}</small></div>`}
-async function listeSimple(c,ligne){const s=await bRef().collection(c).get();
-const docs=s.docs.map(d=>d.data()).sort((a,b)=>(b.date||0)-(a.date||0));
-zone().innerHTML=(c==='dettes'?`<div class="grande"><small>Total des dettes</small>
-<div class="montant">${argent(docs.reduce((t,d)=>t+Number(d.montantDu||0),0))}</div>
-<small>${docs.length} client(s) concerné(s)</small></div>`:'')
-+(docs.map(ligne).join('')||'<div class="carte">Rien pour le moment</div>');}
+<span class="badge ${Number(c.ecart)===0?'bVert':'bRouge'}">Écart ${F(c.ecart)}</span></div>
+<small>Attendu ${F(c.especesAttendues)} · Compté ${F(c.especesComptees)}<br>${dateTxt(c.date)}</small></div>`}
+function ligneActivite(a){const icones={vente:'🛒',stock:'📦',dette:'📒',alerte:'⚠️',info:'🛡️'};
+const badges={vente:'bVert',stock:'bBleu',dette:'bOrange',alerte:'bRouge',info:'bGris'};
+return `<div class="carte"><div class="ligne"><span>${icones[a.type]||'🛡️'} ${esc(a.texte)}</span>
+<span class="badge ${badges[a.type]||'bGris'}">${esc(a.type||'info')}</span></div>
+<small>${dateTxt(a.date)}</small></div>`}
+async function listeSimple(c,ligne){const docs=(await tout(c)).sort((a,b)=>(b.date||0)-(a.date||0));
+zone().innerHTML=docs.map(ligne).join('')||'<div class="carte">Rien pour le moment</div>';}
 
 /* VENDEUR */
-function interfaceVendeur(){connecte(moi.nom+' · '+moi.boutiqueNom);
-app.innerHTML=entete('Bonjour, '+esc(moi.nom),'Vendeur · '+esc(moi.boutiqueNom))
+async function interfaceVendeur(){connecte(moi.nom+' · '+moi.boutiqueNom);
+const dettes=await tout('dettes');
+app.innerHTML=`<div class="enteteVerte"><div class="ligne">
+<div style="display:flex;gap:12px;align-items:center"><div class="initiales">${esc(moi.nom.slice(0,2).toUpperCase())}</div>
+<div><small>Bonjour 👋</small><br><b class="gros">${esc(moi.nom)}</b>
+<span class="badge bVert">🟢 Vendeur</span><br><small>📍 ${esc(moi.boutiqueNom)}</small></div></div>
+<div style="font-size:22px">🔔 🛡️</div></div></div>`
 +nav([['accueil','Accueil','vendeurVendre()'],['produits','Produits','vendeurVendre()'],
 'Vendre',['ventes','Ventes','vendeurMesVentes()'],['caisse','Caisse','vendeurCloture()']],
-"feuille('Que veux-tu faire ?',[['🛒 Nouvelle vente','vendeurVendre()'],['🚚 Recevoir du stock','vendeurEntree()'],['📒 Dettes clients','vendeurDettes()'],['💰 Fermer la caisse','vendeurCloture()'],['⬇️ Télécharger l\\'appli','installerAppli()'],['⏻ Déconnexion','deconnexion()']])");
+"feuille('Que veux-tu faire ?',[['🛒 Nouvelle vente','vendeurVendre()'],['🚚 Recevoir du stock','vendeurEntree()'],['📒 Dettes clients','vendeurDettes()'],['💰 Fermer la caisse','vendeurCloture()'],['⬇️ Télécharger','installerAppli()'],['⏻ Déconnexion','deconnexion()']])",
+{Ventes:dettes.filter(d=>d.montantDu>0).length});
 vendeurVendre();}
-async function vendeurVendre(){const s=await bRef().collection('produits').get();
-window._produits=s.docs.map(d=>({id:d.id,...d.data()}));
-window._panier={};window._paiement='especes';dessinerVente();}
+async function vendeurVendre(){
+window._produits=await tout('produits');window._clients=await tout('clients');
+window._panier={};window._paiement='especes';window._categorie='Tout';window._recherche='';
+dessinerVente();}
 function dessinerVente(){
+const cats=['Tout',...new Set(window._produits.map(p=>p.categorie||'Autre'))];
+const visibles=window._produits.map((p,i)=>({p,i})).filter(({p})=>
+(window._categorie==='Tout'||p.categorie===window._categorie)&&
+p.nom.toLowerCase().includes(window._recherche.toLowerCase()));
 const panier=Object.entries(window._panier).filter(([,q])=>q>0);
 const total=panier.reduce((s,[i,q])=>s+window._produits[i].prixVente*q,0);
-zone().innerHTML=`<h3>🛒 Produits</h3><div class="grille">`+
-window._produits.map((p,i)=>`<div class="produit">
+zone().innerHTML=`<input placeholder="🔍 Rechercher un produit..." value="${esc(window._recherche)}"
+oninput="window._recherche=this.value;dessinerVente();this.focus();
+this.setSelectionRange(this.value.length,this.value.length)">
+<div class="pastilles">${cats.map(c=>`<span class="pastille ${window._categorie===c?'actif':''}"
+onclick="window._categorie='${c}';dessinerVente()">${c}</span>`).join('')}</div>
+<div class="ok">🛡️ <b>Stock sécurisé · Vente tracée</b><br><small>100% anti-stock négatif</small></div>
+<div class="grille">`+visibles.map(({p,i})=>`<div class="produit">
 ${window._panier[i]?`<span class="qteBadge">x${window._panier[i]}</span>`:''}
-<div class="img">📦</div><b>${esc(p.nom)}</b><br><span class="prix">${argent(p.prixVente)}</span>
-<br><small>Stock : ${p.quantite}</small>
+<div class="img">${p.photo?`<img src="${p.photo}">`:'📦'}</div>
+<b>${esc(p.nom)}</b><br><small>${esc(p.variante||'')}</small><br>
+<span class="prix">${F(p.prixVente)}</span><br>
+<small>🟢 En stock : ${p.quantite}</small>
 <button class="plus" onclick="ajouterPanier(${i})">+</button></div>`).join('')+`</div>
-<div class="carte"><h3 style="margin-top:0">🧺 Panier</h3>
-${panier.length?panier.map(([i,q])=>`<div class="ligne">
-<span>${esc(window._produits[i].nom)} x${q}</span><span>
-<button class="blanc" onclick="changerQte(${i},-1)">−</button>
+${boutique.modeStock==='fil'?`<button class="plein blanc" onclick="produitRapide()">
+➕ Produit pas encore enregistré</button>`:''}
+<div class="carte" style="background:#f0faf3"><div class="ligne">
+<h3 style="margin:0">🧺 Panier</h3><span class="badge bVert">${panier.length} article(s)</span></div>
+${panier.length?panier.map(([i,q])=>`<div class="ligne" style="padding:8px 0">
+<span><b>${esc(window._produits[i].nom)}</b> <span style="color:#0a7a42">x${q}</span><br>
+<small>${F(window._produits[i].prixVente)} / unité</small></span><span>
+<button class="blanc" onclick="changerQte(${i},-1)">−</button> <b>${q}</b>
 <button class="blanc" onclick="changerQte(${i},1)">+</button>
-<b>${argent(window._produits[i].prixVente*q)}</b></span></div>`).join('')
+<b>${F(window._produits[i].prixVente*q)}</b></span></div>`).join('')
 :"<small>Touche le + d'un produit pour l'ajouter</small>"}
-<div class="ligne" style="margin-top:12px"><b>Total</b>
-<b style="font-size:24px;color:#0a7a42">${argent(total)}</b></div>
+<div class="ligne" style="margin-top:12px"><div><b>Total</b><br><small>TVA incluse</small></div>
+<b style="font-size:26px;color:#0a7a42">${F(total)}</b></div>
 <label>💳 Mode de paiement</label><div class="paiements">
-${[['especes','💵 Espèces'],['flooz','📱 Flooz'],['tmoney','📱 T-Money'],['dette','📒 Crédit']]
+${[['especes','💵 Espèces'],['flooz','🟡 Flooz'],['tmoney','🔵 T-Money'],['dette','📒 Crédit']]
 .map(([v,t])=>`<div class="paie ${window._paiement===v?'choisi':''}"
 onclick="window._paiement='${v}';dessinerVente()">${t}</div>`).join('')}</div>
-${window._paiement==='dette'?'<label>👤 Nom du client</label><input id="sClient">':''}
-<button class="plein" onclick="vendeurEnregistrerVente()">✅ Valider la vente</button></div>`;}
+${window._paiement==='dette'?`<label>👤 Client</label><select id="sClient">
+<option value="">Choisir le client</option>
+${window._clients.map(c=>`<option value="${c.id}">${esc(c.nom)}</option>`).join('')}</select>
+<small>Client absent ? Demande au patron de le créer, ou ajoute-le dans Dettes.</small>`:''}
+<button class="plein" onclick="enregistrerVente()">✓ Valider la vente</button></div>`;}
 function ajouterPanier(i){const q=(window._panier[i]||0)+1;
-if(q>window._produits[i].quantite)return alert('Stock insuffisant');
+if(q>window._produits[i].quantite)return alert('⛔ Stock insuffisant : anti-stock négatif');
 window._panier[i]=q;dessinerVente();}
-function changerQte(i,d){window._panier[i]=Math.max(0,(window._panier[i]||0)+d);dessinerVente();}
-async function vendeurEnregistrerVente(){
+function changerQte(i,d){const q=Math.max(0,(window._panier[i]||0)+d);
+if(q>window._produits[i].quantite)return alert('⛔ Stock insuffisant');
+window._panier[i]=q;dessinerVente();}
+async function produitRapide(){
+const nom=prompt('Nom du produit');if(!nom)return;
+const prix=Number(prompt('Prix de vente')||0);
+const qte=Number(prompt('Quantité en boutique','1')||1);
+await col('produits').add({nom:nom.trim(),categorie:'Autre',variante:'',quantite:qte,
+unite:'unités',prixVente:prix,prixAchat:0,photo:'',reference:'REF-'+Date.now().toString().slice(-6)});
+await activite(moi.nom+' a créé le produit '+nom+' au fil des ventes','stock');
+vendeurVendre();}
+async function enregistrerVente(){
 const panier=Object.entries(window._panier).filter(([,q])=>q>0);
 if(!panier.length)return alert('Le panier est vide');
-const clientEl=document.getElementById('sClient');
-const client=clientEl?clientEl.value.trim():'';
-if(window._paiement==='dette'&&!client)return alert('Écris le nom du client');
+let client=null;
+if(window._paiement==='dette'){const id=document.getElementById('sClient').value;
+client=window._clients.find(c=>c.id===id);
+if(!client)return alert('Choisis le client pour le crédit');}
 const items=panier.map(([i,q])=>({produit:window._produits[i].nom,
 produitId:window._produits[i].id,quantite:q,prix:window._produits[i].prixVente}));
 const total=items.reduce((s,x)=>s+x.prix*x.quantite,0);
+if(client&&client.limite){const ds=await tout('dettes');
+const du=ds.filter(d=>d.clientId===client.id).reduce((s,d)=>s+Number(d.montantDu||0),0);
+if(du+total>client.limite&&!confirm('⚠️ Limite du client dépassée : '+
+F(du+total)+' sur '+F(client.limite)+'. Continuer quand même ?'))return;}
 const resume=items.map(x=>x.produit+' x'+x.quantite).join(', ');
-await bRef().collection('ventes').add({produit:resume,items,total,paiement:window._paiement,
-client,vendeur:moi.nom,statut:'valide',motif:'',date:Date.now()});
-for(const x of items){const ref=bRef().collection('produits').doc(x.produitId);
-const p=(await ref.get()).data();await ref.update({quantite:p.quantite-x.quantite});}
-if(window._paiement==='dette')await bRef().collection('dettes').add({client,montantDu:total,date:Date.now()});
-await activite(moi.nom+' a vendu '+resume+' = '+argent(total)+' ('+window._paiement+')');
-confirmation('Vente enregistrée',`<div class="ok" style="text-align:center">
-<b style="font-size:28px;color:#0a7a42">${argent(total)}</b><br>${esc(resume)}</div>`,'vendeurVendre()');}
-async function vendeurMesVentes(){const s=await bRef().collection('ventes').get();
-const docs=s.docs.filter(d=>d.data().vendeur===moi.nom)
-.sort((a,b)=>(b.data().date||0)-(a.data().date||0));
-zone().innerHTML='<h3>🧾 Mes ventes</h3>'+(docs.map(d=>{const v=d.data();
-return ligneVente(v).replace(/<\/div>$/,v.statut==='supprimee'?'</div>':
-`<br><button class="bleu" onclick="vendeurModifierVente('${d.id}',${v.total})">✏️ Modifier</button>
-<button class="rouge" onclick="vendeurSupprimerVente('${d.id}')">🗑️ Supprimer</button></div>`);
-}).join('')||'<div class="carte">Aucune vente</div>');}
-async function vendeurSupprimerVente(id){
-const motif=prompt('Motif de la suppression, obligatoire, le patron le verra');
-if(!motif||!motif.trim())return alert('Sans motif, impossible de supprimer');
-const ref=bRef().collection('ventes').doc(id);const v=(await ref.get()).data();
+const num=await numero('VTE');
+const vente=await col('ventes').add({numero:num,produit:resume,items,total,
+paiement:window._paiement,client:client?client.nom:'',clientId:client?client.id:'',
+vendeur:moi.nom,statut:'valide',motif:'',date:Date.now()});
+for(const x of items){const ref=col('produits').doc(x.produitId);
+const p=(await ref.get()).data();
+await ref.update({quantite:Math.max(0,p.quantite-x.quantite)});}
+if(client)await col('dettes').add({client:client.nom,clientId:client.id,venteId:vente.id,
+numero:num,montantInitial:total,montantDu:total,date:Date.now()});
+await activite(moi.nom+' a vendu '+resume+' = '+F(total)+' ('+window._paiement+')','vente');
+confirmation('Vente enregistrée','',`<div class="ok" style="text-align:center">
+<b style="font-size:28px;color:#0a7a42">${F(total)}</b><br>${esc(resume)}</div>`,
+'vendeurVendre()',null,num);}
+async function vendeurMesVentes(){const vs=(await tout('ventes'))
+.filter(v=>v.vendeur===moi.nom).sort((a,b)=>b.date-a.date);
+zone().innerHTML='<h3>🧾 Mes ventes</h3>'+(vs.map(v=>
+ligneVente(v).replace(/<\/div>$/,v.statut==='supprimee'?'</div>':
+`<br><button class="bleu" onclick="modifierVente('${v.id}',${v.total})">✏️ Modifier</button>
+<button class="rouge" onclick="supprimerVente('${v.id}')">🗑️ Supprimer</button></div>`)
+).join('')||'<div class="carte">Aucune vente</div>');}
+async function supprimerVente(id){
+const motif=prompt('Motif obligatoire, le patron le verra');
+if(!motif||!motif.trim())return alert('Sans motif, impossible');
+const ref=col('ventes').doc(id),v=(await ref.get()).data();
 await ref.update({statut:'supprimee',motif:motif.trim(),ancienTotal:v.total});
-const items=v.items||(v.produitId?[{produitId:v.produitId,quantite:v.quantite||1}]:[]);
-for(const x of items){const pr=bRef().collection('produits').doc(x.produitId);
+for(const x of(v.items||[])){const pr=col('produits').doc(x.produitId);
 const p=(await pr.get()).data();if(p)await pr.update({quantite:p.quantite+x.quantite});}
-await activite(moi.nom+' a SUPPRIMÉ une vente de '+argent(v.total)+', motif : '+motif.trim());
+await activite(moi.nom+' a SUPPRIMÉ une vente de '+F(v.total)+', motif : '+motif.trim(),'alerte');
 vendeurMesVentes();}
-async function vendeurModifierVente(id,total){
-const nouveau=prompt('Nouveau total en francs',total);if(!nouveau)return;
-const motif=prompt('Motif de la modification, obligatoire, le patron le verra');
-if(!motif||!motif.trim())return alert('Sans motif, impossible de modifier');
-await bRef().collection('ventes').doc(id).update({total:Number(nouveau),statut:'modifiee',
+async function modifierVente(id,total){
+const nouveau=prompt('Nouveau total',total);if(!nouveau)return;
+const motif=prompt('Motif obligatoire, le patron le verra');
+if(!motif||!motif.trim())return alert('Sans motif, impossible');
+await col('ventes').doc(id).update({total:Number(nouveau),statut:'modifiee',
 motif:motif.trim(),ancienTotal:total});
-await activite(moi.nom+' a MODIFIÉ une vente : '+argent(total)+' devient '+argent(nouveau)+', motif : '+motif.trim());
+await activite(moi.nom+' a MODIFIÉ une vente : '+F(total)+' devient '+F(nouveau)+', motif : '+motif.trim(),'alerte');
 vendeurMesVentes();}
-function vendeurEntree(){zone().innerHTML=`<div class="carte"><h3 style="margin-top:0">🚚 Entrée de stock</h3>
-<label>🏭 Fournisseur</label><input id="eFourn">
-<label>📦 Produit</label><input id="eProduit">
+async function vendeurEntree(){window._photoBon='';
+const[produits,fournisseurs]=await Promise.all([tout('produits'),tout('fournisseurs')]);
+window._produitsEntree=produits;window._paieEntree='comptant';
+zone().innerHTML=`<h2>Entrée de stock</h2><p class="sous">Bon de livraison fournisseur</p>
+<div class="carte">
+<label>🏭 Fournisseur sélectionné</label><select id="eFourn">
+${fournisseurs.map(f=>`<option>${esc(f.nom)}</option>`).join('')}
+<option value="__autre">Autre fournisseur...</option></select>
+<label>📦 Produit</label><select id="eProduit" onchange="infoEntree()">
+${produits.map((p,i)=>`<option value="${i}">${esc(p.nom)} - stock actuel ${p.quantite}</option>`).join('')}</select>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-<div><label>🧾 Quantité sur le bon</label><input id="eBon" type="number"></div>
-<div><label>🔢 Quantité comptée</label><input id="eCompte" type="number"></div></div>
-<label>💰 Prix d'achat unitaire</label><input id="ePrix" type="number">
+<div><label>🧾 Quantité sur le bon</label><input id="eBon" type="number" oninput="infoEntree()"></div>
+<div><label>🔢 Quantité comptée</label><input id="eCompte" type="number" oninput="infoEntree()"></div></div>
+<label>💰 Prix d'achat unitaire</label><input id="ePrix" type="number" oninput="infoEntree()">
 <div id="eInfo" style="margin:14px 0"></div>
-<label>📷 Photo du bon de livraison</label>
-<div class="photoZone">📷<br>Photo du bon<br><small>La photo arrive dans la prochaine version</small></div>
-<button class="plein" onclick="vendeurEnregistrerEntree()">Valider l'entrée</button></div>`;
-['eBon','eCompte','ePrix'].forEach(id=>document.getElementById(id).addEventListener('input',infoEntree));}
+${zonePhoto('_photoBon','Photo du bon de livraison',true)}
+<label>💳 Mode de paiement</label><div class="paiements">
+<div class="paie choisi" onclick="window._paieEntree='comptant';
+document.querySelectorAll('.paie').forEach(x=>x.classList.remove('choisi'));this.classList.add('choisi');
+document.getElementById('eEcheanceBloc').style.display='none'">💵 Payé comptant<br><small>Paiement immédiat</small></div>
+<div class="paie" onclick="window._paieEntree='credit';
+document.querySelectorAll('.paie').forEach(x=>x.classList.remove('choisi'));this.classList.add('choisi');
+document.getElementById('eEcheanceBloc').style.display='block'">📅 À crédit fournisseur<br><small>Paiement à différer</small></div></div>
+<div id="eEcheanceBloc" style="display:none">
+<label>📅 Date à payer</label><input id="eEcheance" type="date"></div>
+<button class="plein" onclick="enregistrerEntree()">Valider l'entrée ✓</button></div>`;
+infoEntree();}
 function infoEntree(){const bon=Number(document.getElementById('eBon').value||0);
 const compte=Number(document.getElementById('eCompte').value||0);
 const prix=Number(document.getElementById('ePrix').value||0);
+const p=window._produitsEntree[document.getElementById('eProduit').value]||{};
 document.getElementById('eInfo').innerHTML=
-`<div class="ok"><div class="ligne"><span>Total d'achat</span>
-<b style="font-size:23px;color:#0a7a42">${argent(compte*prix)}</b></div></div>`+
+`<div class="ok"><div class="ligne"><div>Total d'achat<br>
+<small>${compte} ${esc(p.unite||'')} × ${F(prix)}</small></div>
+<b style="font-size:23px;color:#0a7a42">${F(compte*prix)}</b></div></div>`+
 (bon?compte===bon?'<span class="badge bVert">✓ Conforme au bon de livraison</span>'
 :`<span class="badge bRouge">⚠️ Écart de ${compte-bon} par rapport au bon</span>`:'');}
-async function vendeurEnregistrerEntree(){
+async function enregistrerEntree(){
+if(!window._photoBon)return alert('📷 La photo du bon est obligatoire');
+const p=window._produitsEntree[document.getElementById('eProduit').value];
+if(!p)return alert('Choisis le produit');
+let fournisseur=document.getElementById('eFourn').value;
+if(fournisseur==='__autre'){fournisseur=prompt('Nom du fournisseur');if(!fournisseur)return;
+await col('fournisseurs').add({nom:fournisseur,tel:'',date:Date.now()});}
 const bon=Number(document.getElementById('eBon').value||0);
 const compte=Number(document.getElementById('eCompte').value||0);
 const prix=Number(document.getElementById('ePrix').value||0);
-const produit=document.getElementById('eProduit').value.trim();
-await bRef().collection('entrees').add({produit,
-fournisseur:document.getElementById('eFourn').value.trim(),qteBon:bon,qteComptee:compte,
-ecart:compte-bon,prixAchat:prix,total:compte*prix,photoBon:'',vendeur:moi.nom,date:Date.now()});
-await activite(moi.nom+' a reçu '+produit+' : bon '+bon+', compté '+compte+', écart '+(compte-bon)+', total '+argent(compte*prix));
-confirmation('Stock mis à jour',`<div class="carte" style="margin:0">
-<div class="ligne"><b class="gros">📦 ${esc(produit)}</b><span class="badge bVert">+${compte}</span></div>
-<div class="ligne"><span>Montant</span><b>${argent(compte*prix)}</b></div></div>
-<div class="ok">🔔 Notification envoyée au patron</div>`,'vendeurVendre()',
-['Ajouter un autre produit','vendeurEntree()']);}
-async function vendeurDettes(){const s=await bRef().collection('dettes').get();
-window._dettes=s.docs.map(d=>({id:d.id,...d.data()}));
-const total=window._dettes.reduce((t,d)=>t+Number(d.montantDu||0),0);
-zone().innerHTML=`<div class="grande"><small>Total des dettes</small>
-<div class="montant">${argent(total)}</div><small>${window._dettes.length} client(s) concerné(s)</small></div>
-<div class="carte"><h3 style="margin-top:0">📒 Recevoir un paiement</h3>
-<label>👤 Client</label><select id="dChoix">${window._dettes.map((d,i)=>
-`<option value="${i}">${esc(d.client)} doit ${argent(d.montantDu)}</option>`).join('')}</select>
-<label>💰 Montant reçu</label><input id="dMontant" type="number">
-<button class="plein" onclick="vendeurPaiementDette()">✅ Enregistrer le paiement</button></div>`
-+window._dettes.map(ligneDette).join('');}
-async function vendeurPaiementDette(){
-const d=window._dettes[document.getElementById('dChoix').value];if(!d)return;
-const montant=Number(document.getElementById('dMontant').value||0);
-const reste=Math.max(0,d.montantDu-montant);
-const pct=d.montantDu?Math.round(montant/d.montantDu*100):100;
-await bRef().collection('dettes').doc(d.id).update({montantDu:reste});
-await bRef().collection('paiements').add({client:d.client,montant,resteApres:reste,recuPar:moi.nom,date:Date.now()});
-await activite(moi.nom+' a reçu '+argent(montant)+' de '+d.client+', reste '+argent(reste));
-confirmation('Paiement reçu',`<div class="ligne" style="text-align:center">
-<div style="flex:1"><small>Montant payé</small><br><b class="gros" style="color:#0a7a42">${argent(montant)}</b></div>
-<div style="flex:1"><small>Reste à payer</small><br><b class="gros">${argent(reste)}</b></div></div>
-<div class="barreProg" style="background:#e3ede5"><div style="width:${pct}%;background:#0a7a42"></div></div>
-<small>${esc(d.client)} · ${pct}% de cette dette remboursé</small>
-<div class="ok">💰 ${argent(montant)} ajoutés à la caisse, patron notifié</div>`,'vendeurDettes()');}
-async function vendeurCloture(){const s=await bRef().collection('ventes').get();
-const jour=s.docs.map(d=>d.data()).filter(v=>v.vendeur===moi.nom&&v.statut!=='supprimee'&&v.date>=debutJour());
-const esp=jour.filter(v=>v.paiement==='especes').reduce((t,v)=>t+Number(v.total||0),0);
-const momo=jour.filter(v=>['flooz','tmoney','mobile'].includes(v.paiement)).reduce((t,v)=>t+Number(v.total||0),0);
-const credits=jour.filter(v=>v.paiement==='dette').reduce((t,v)=>t+Number(v.total||0),0);
-window._attendu=esp;
-zone().innerHTML=`<div class="ligne"><h3 style="margin:0">💰 Clôture de la journée</h3>
+const echeance=document.getElementById('eEcheance')?.value||'';
+const ancien=p.quantite,nouveau=ancien+compte;
+const num=await numero('ENT');
+await col('entrees').add({numero:num,produit:p.nom,produitId:p.id,fournisseur,
+qteBon:bon,qteComptee:compte,ecart:compte-bon,prixAchat:prix,total:compte*prix,
+paiement:window._paieEntree,echeance,photoBon:window._photoBon,
+ancienStock:ancien,nouveauStock:nouveau,vendeur:moi.nom,date:Date.now()});
+await col('produits').doc(p.id).update({quantite:nouveau,prixAchat:prix||p.prixAchat});
+if(window._paieEntree==='credit')
+await col('dettesFournisseurs').add({fournisseur,montantInitial:compte*prix,
+montantDu:compte*prix,echeance,date:Date.now()});
+await activite(moi.nom+' a reçu '+p.nom+' : bon '+bon+', compté '+compte+
+', écart '+(compte-bon)+', total '+F(compte*prix),compte===bon?'stock':'alerte');
+const jours=echeance?Math.ceil((new Date(echeance)-Date.now())/86400000):null;
+confirmation('Stock mis à jour','Entrée de stock réussie',`
+<div class="carte" style="margin:0"><div class="ligne">
+<div><b class="gros">📦 ${esc(p.nom)}</b><br><small>${esc(p.variante||'')} · ${esc(p.categorie||'')}</small></div>
+<div style="text-align:right"><span class="badge bVert">+${compte}</span><br>
+<b class="gros">${ancien} → ${nouveau} ${esc(p.unite||'')}</b></div></div></div>
+<div class="carte"><div class="ligne"><span>🚚 Détails de l'entrée</span>
+<b>${compte} ${esc(p.unite||'')} reçus de ${esc(fournisseur)}</b></div>
+<div class="ligne"><span>💵 Montant</span><b>${F(compte*prix)}</b></div>
+${echeance?`<div class="ligne"><span>📅 Échéance</span>
+<span><b>À payer le ${new Date(echeance).toLocaleDateString('fr-FR')}</b>
+<span class="badge bOrange">Dans ${jours} jour(s)</span></span></div>`:''}</div>
+<div class="ok">🔔 Notification envoyée au patron · à l'instant ✓</div>`,
+'vendeurVendre()',['➕ Ajouter un autre produit','vendeurEntree()'],num);}
+async function vendeurDettes(){pageDettes();}
+async function vendeurCloture(){
+const d=await donneesJour();
+const mes=d.jour.filter(v=>v.vendeur===moi.nom);
+const mesPaiements=d.paiements.filter(p=>p.recuPar===moi.nom&&p.date>=jour());
+const espVentes=mes.filter(v=>v.paiement==='especes').reduce((s,v)=>s+Number(v.total||0),0);
+const espDettes=mesPaiements.filter(p=>p.paiement==='especes').reduce((s,p)=>s+Number(p.montant||0),0);
+const momo=mes.filter(v=>['flooz','tmoney'].includes(v.paiement)).reduce((s,v)=>s+Number(v.total||0),0)
++mesPaiements.filter(p=>['flooz','tmoney'].includes(p.paiement)).reduce((s,p)=>s+Number(p.montant||0),0);
+const credits=mes.filter(v=>v.paiement==='dette').reduce((s,v)=>s+Number(v.total||0),0);
+const fond=Number(boutique.fondCaisse||0);
+window._attendu=espVentes+espDettes+fond;
+const parVendeur={};d.jour.forEach(v=>{parVendeur[v.vendeur]=parVendeur[v.vendeur]||{n:0,t:0};
+parVendeur[v.vendeur].n++;parVendeur[v.vendeur].t+=Number(v.total||0);});
+const maxV=Math.max(...Object.values(parVendeur).map(x=>x.t),1);
+const deja=(await tout('clotures')).find(c=>c.vendeur===moi.nom&&c.date>=jour());
+zone().innerHTML=`<div class="ligne"><h2>Clôture de la journée</h2>
 <span class="badge bVert">🛡️ Anti-vol actif</span></div>
-<div class="stats">
-<div class="stat" style="background:#effaf2"><div class="libelle">💵 Espèces attendues</div><div class="chiffre">${argent(esp)}</div></div>
-<div class="stat" style="background:#eef5fc"><div class="libelle">📱 Flooz / T-Money</div><div class="chiffre">${argent(momo)}</div></div>
-<div class="stat" style="background:#fff8ec"><div class="libelle">📒 Crédits accordés</div><div class="chiffre">${argent(credits)}</div></div>
-<div class="stat"><div class="libelle">🧾 Tes ventes du jour</div><div class="chiffre">${jour.length}</div></div></div>
-<div class="carte"><label>💵 Espèces que tu as comptées</label>
-<input id="cCompte" type="number" style="font-size:20px;font-weight:800">
+<p class="sous">${new Date().toLocaleDateString('fr-FR')} · ${esc(moi.boutiqueNom)}</p>
+<div class="carte" style="background:#f0faf3"><div class="ligne">
+<div style="display:flex;gap:11px;align-items:center"><div class="initiales">${esc(moi.nom.slice(0,2).toUpperCase())}</div>
+<div><b class="gros">Bonsoir, ${esc(moi.nom)}</b><br><small>Vendeur · ${esc(moi.poste||'')}</small></div></div>
+${moi.finService?`<span class="badge bBleu">🌙 Fin de service ${esc(moi.finService)}</span>`:''}</div></div>
+<div class="carte"><div class="ligne"><span>💵 <b>Espèces attendues</b></span>
+<span class="badge bVert">En caisse</span></div>
+<div class="montant">${F(window._attendu)}</div>
+<small>Ventes ${F(espVentes)} + dettes reçues ${F(espDettes)} + fond de caisse ${F(fond)}</small></div>
+<div class="carte"><div class="ligne"><span>📱 <b>Flooz et T-Money attendus</b></span>
+<span class="badge bBleu">Mobile Money</span></div><div class="montant">${F(momo)}</div></div>
+<div class="carte"><div class="ligne"><span>📒 <b>Crédits accordés aujourd'hui</b></span>
+<span class="badge bOrange">À recouvrer</span></div><div class="montant">${F(credits)}</div></div>
+${deja?`<div class="ok">🔒 <b>Journée déjà fermée</b> à ${new Date(deja.date).toLocaleTimeString('fr-FR')}<br>
+Attendu ${F(deja.especesAttendues)} · Compté ${F(deja.especesComptees)} · Écart ${F(deja.ecart)}</div>`
+:`<div class="carte"><label>💵 Espèces comptées</label>
+<small>Compte le fond de caisse et saisis le montant réel</small>
+<input id="cCompte" type="number" style="font-size:22px;font-weight:800" oninput="infoCloture()">
 <div id="cInfo" style="margin:14px 0"></div>
-<button class="plein" onclick="vendeurEnregistrerCloture()">Fermer la journée</button>
-<small>🔒 Clôture sécurisée et horodatée · Contrôle anti-vol</small></div>`;
-document.getElementById('cCompte').addEventListener('input',e=>{
-const compte=Number(e.target.value||0);const ecart=compte-window._attendu;
-document.getElementById('cInfo').innerHTML=ecart===0
-?'<div class="ok"><b>✓ Caisse juste</b></div>'
-:`<div class="alerte"><b style="color:#c0392b">⚠️ Écart ${argent(ecart)}</b><br>
-<small>Attendu ${argent(window._attendu)} · Compté ${argent(compte)}<br>Le patron sera alerté</small></div>`;});}
-async function vendeurEnregistrerCloture(){
+<button class="plein" onclick="enregistrerCloture()">🔒 Fermer la journée ➜</button>
+<small>🛡️ Clôture sécurisée et horodatée · Contrôle anti-vol</small></div>`}
+<h3>Résumé des ventes du jour par employé</h3><div class="carte">`+
+Object.entries(parVendeur).sort((a,b)=>b[1].t-a[1].t).map(([n,x])=>
+`<div style="padding:10px 0;border-bottom:1px solid #eef3ef">
+<div class="ligne"><span style="display:flex;gap:10px;align-items:center">
+<span class="initiales">${esc(n.slice(0,2).toUpperCase())}</span>
+<span><b>${esc(n)}${n===moi.nom?' (vous)':''}</b><br><small>${x.n} vente(s)</small></span></span>
+<b>${F(x.t)}</b></div>
+<div class="barreProg" style="background:#e3ede5"><div style="width:${x.t/maxV*100}%;background:#0a7a42"></div></div></div>`).join('')
++`<div class="ligne" style="padding-top:12px"><b>Total boutique</b>
+<b>${F(d.total)} · ${d.jour.length} vente(s)</b></div></div>`;}
+function infoCloture(){const compte=Number(document.getElementById('cCompte').value||0);
+const ecart=compte-window._attendu;window._saisiA=Date.now();
+document.getElementById('cInfo').innerHTML=
+`<small>✓ Montant saisi à ${new Date().toLocaleTimeString('fr-FR')}</small>`+
+(ecart===0?'<div class="ok"><b>✓ Caisse juste</b></div>'
+:`<div class="alerte"><div class="ligne"><b style="color:#c0392b">⚠️ Écart : ${F(ecart)}</b>
+<span class="badge bRouge">Contrôle anti-vol</span></div>
+<small>Attendu ${F(window._attendu)} - Compté ${F(compte)} = ${F(ecart)}<br>
+🔔 Le patron sera alerté</small></div>`);}
+async function enregistrerCloture(){
 const compte=Number(document.getElementById('cCompte').value||0);
-const ecart=compte-window._attendu;
-await bRef().collection('clotures').add({vendeur:moi.nom,especesAttendues:window._attendu,
-especesComptees:compte,ecart,date:Date.now()});
-await activite(moi.nom+' a fermé la caisse : attendu '+argent(window._attendu)+', compté '+argent(compte)+', écart '+argent(ecart));
-confirmation('Journée fermée',`<div class="carte" style="margin:0">
-<div class="ligne"><span>Attendu</span><b>${argent(window._attendu)}</b></div>
-<div class="ligne"><span>Compté</span><b>${argent(compte)}</b></div>
-<div class="ligne"><span>Écart</span><b style="color:${ecart?'#c0392b':'#0a7a42'}">${argent(ecart)}</b></div></div>
-<div class="ok">🔔 Patron notifié</div>`,'vendeurCloture()');}
+const ecart=compte-window._attendu;const num=await numero('CLO');
+await col('clotures').add({numero:num,vendeur:moi.nom,especesAttendues:window._attendu,
+especesComptees:compte,ecart,saisiA:window._saisiA||Date.now(),date:Date.now()});
+await activite(moi.nom+' a fermé la caisse : attendu '+F(window._attendu)+
+', compté '+F(compte)+', écart '+F(ecart),ecart===0?'info':'alerte');
+confirmation('Journée fermée','Clôture sécurisée et horodatée',`
+<div class="carte" style="margin:0">
+<div class="ligne"><span>Attendu</span><b>${F(window._attendu)}</b></div>
+<div class="ligne"><span>Compté</span><b>${F(compte)}</b></div>
+<div class="ligne"><span>Écart</span>
+<b style="color:${ecart?'#c0392b':'#0a7a42'}">${F(ecart)}</b></div></div>
+<div class="ok">🔔 Patron notifié dans l'application</div>`,'vendeurCloture()',null,num);}
 pageConnexion();
 </script></body></html>
