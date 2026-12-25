@@ -2,7 +2,6 @@
 <html lang="fr"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestion</title><meta name="theme-color" content="#0b6e3f">
-<link rel="manifest" href="manifest.json">
 <style>
 :root{--vert:#0b6e3f;--vertFonce:#0a4d2c;--vertClair:#e9f4ee;--texte:#1c2b22;--gris:#7a8a80;--bord:#e6ece8;--rouge:#c0392b;--or:#d9a400}
 *{box-sizing:border-box}
@@ -104,7 +103,44 @@ nav button.plusCentre span{width:56px;height:56px;border-radius:50%;margin-top:-
 #bienvenue .contenu{animation:pop .6s ease both}
 #bienvenue h1{font-size:34px;margin:16px 0 6px;letter-spacing:-.5px}
 #bienvenue .logoIcone{width:84px;height:84px;border-radius:24px;margin:auto;background:rgba(255,255,255,.14)}
-</style></head><body>
+</style> <script>
+/* ===== LOGO + ICONES + MANIFEST INTEGRES DANS LE CODE ===== */
+function iconeGestion(taille){
+const c=document.createElement('canvas');c.width=c.height=taille;
+const x=c.getContext('2d'),u=taille/48;
+x.fillStyle='#ffffff';x.fillRect(0,0,taille,taille);
+x.beginPath();
+x.moveTo(24*u,3*u);x.lineTo(41*u,9*u);x.lineTo(41*u,24*u);
+x.bezierCurveTo(41*u,35*u,33.5*u,42*u,24*u,45*u);
+x.bezierCurveTo(14.5*u,42*u,7*u,35*u,7*u,24*u);
+x.lineTo(7*u,9*u);x.closePath();
+x.fillStyle='#0b4fd8';x.fill();
+x.fillStyle='#ffffff';
+x.font='800 '+(24*u)+'px Arial';
+x.textAlign='center';x.textBaseline='middle';
+x.fillText('G',24*u,25*u);
+return c.toDataURL('image/png');}
+const manifestGestion={
+name:'Gestion - Anti-vol pour boutiques',
+short_name:'Gestion',
+start_url:location.href,
+scope:location.href.replace(/[^/]*$/,''),
+display:'standalone',
+orientation:'portrait',
+background_color:'#0b4fd8',
+theme_color:'#0b4fd8',
+icons:[
+{src:iconeGestion(192),sizes:'192x192',type:'image/png',purpose:'any maskable'},
+{src:iconeGestion(512),sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
+const lienManifest=document.createElement('link');
+lienManifest.rel='manifest';
+lienManifest.href=URL.createObjectURL(
+new Blob([JSON.stringify(manifestGestion)],{type:'application/json'}));
+document.head.appendChild(lienManifest);
+const lienIcone=document.createElement('link');
+lienIcone.rel='icon';lienIcone.href=iconeGestion(192);
+document.head.appendChild(lienIcone);
+</script></head><body>
 
 <div id="bienvenue"><div class="contenu">
 <div class="logoIcone" id="bvLogo"></div>
