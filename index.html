@@ -1,155 +1,132 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Gestion. — Contrôle et Gestion</title>
-  <meta name="theme-color" content="#4f46e5">
-  <style>
-    :root{
-      --bg:#f4f5fb;--card:#ffffff;--ink:#12182b;--muted:#68738f;--line:#e6e9f4;
-      --p1:#4f46e5;--p2:#7c3aed;--pSoft:#eef2ff;--ok:#0b8a52;--okSoft:#e7f6ee;
-      --warn:#d97706;--warnSoft:#fffbeb;--bad:#d92d20;--badSoft:#fef2f2;
-      --grad:linear-gradient(145deg,#3b28cc 0%,#5b21b6 55%,#7c3aed 100%);
-      --r:18px;--shadow:0 6px 22px rgba(36,24,99,.07);
-    }
-    *{box-sizing:border-box}
-    body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
-    @keyframes monter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-    @keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gestion — Gestion de boutique</title>
+<meta name="theme-color" content="#5b21b6">
+<style>
+:root{
+  --p1:#4f46e5;--p2:#7c3aed;--pSoft:#f3f0ff;--ink:#16192c;--muted:#6c758d;
+  --line:#e8eaf4;--bg:#f6f6fb;--ok:#0f9d58;--okSoft:#e8f6ee;--warn:#d97706;--warnSoft:#fff7e6;
+  --bad:#d92d20;--badSoft:#fdecec;--grad:linear-gradient(155deg,#4338ca 0%,#6d28d9 60%,#7e22ce 100%);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.top{background:var(--grad);color:#fff;padding:14px 16px 26px;border-radius:0 0 26px 26px;position:sticky;top:0;z-index:20}
+.topRow{display:flex;align-items:center;gap:10px}
+.brand{font-weight:800;font-size:19px;line-height:1.05}
+.brand small{display:block;font-size:11px;font-weight:500;opacity:.85}
+.topActions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.icoBtn{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.avatar{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.26);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
+.hello h1{margin:14px 0 2px;font-size:24px;font-weight:800}
+.helloRow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;opacity:.92}
+.pill{background:rgba(255,255,255,.18);padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
 
-    /* Header immersif type capture */
-    .heroHead{background:var(--grad);color:#fff;padding:14px 16px 22px;border-radius:0 0 28px 28px;position:sticky;top:0;z-index:20;box-shadow:0 10px 28px rgba(59,40,204,.22)}
-    .topRow{display:flex;align-items:center;gap:10px}
-    .brandTitle{font-weight:800;font-size:19px;letter-spacing:-.4px;line-height:1.1}
-    .brandSub{font-size:11px;opacity:.85}
-    .pillLoc{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.16);padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;margin-top:10px}
-    .iconBtn{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
-    .avatar{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.25);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+main{max-width:760px;margin:0 auto;padding:0 14px 110px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin:11px 0;box-shadow:0 3px 14px rgba(34,24,84,.05)}
+.mainCard{margin-top:-18px;position:relative;z-index:21}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.muted{color:var(--muted);font-size:12px}
+.big{font-size:31px;font-weight:900;letter-spacing:-.7px;margin:4px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:11px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 3px 14px rgba(34,24,84,.04)}
+.bar{height:5px;border-radius:99px;background:#eceff8;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;border-radius:99px}
 
-    main{max-width:780px;margin:0 auto;padding:14px 14px 118px}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0;box-shadow:var(--shadow);animation:monter .3s ease both}
-    .heroCard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:-18px 0 14px;box-shadow:0 14px 32px rgba(36,24,99,.11);position:relative;z-index:21}
-    .bigNum{font-size:32px;font-weight:900;letter-spacing:-.8px;color:var(--ink);margin:4px 0}
-    .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-    .fluxCard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow)}
-    .bar{height:6px;border-radius:999px;background:#edf0fa;overflow:hidden;margin-top:8px}
-    .bar>i{display:block;height:100%;border-radius:999px;transition:width .5s ease}
+label{display:block;font-size:12px;font-weight:700;color:#475069;margin:11px 0 5px}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:13px;font-size:15px;background:#fff;color:var(--ink);outline:none;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--p1)}
+button{border:0;border-radius:13px;padding:12px 15px;font-size:14px;font-weight:800;cursor:pointer;background:var(--grad);color:#fff}
+button.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+button.green{background:var(--ok);color:#fff}
+button.danger{background:var(--badSoft);color:var(--bad);border:1px solid #f7c7c3}
+button.full{width:100%;padding:14px}
 
-    label{display:block;font-size:12px;font-weight:700;color:#465271;margin:12px 0 5px}
-    input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;font-size:15px;background:#fff;color:var(--ink);outline:none;font-family:inherit}
-    input:focus,select:focus,textarea:focus{border-color:var(--p1);box-shadow:0 0 0 3px var(--pSoft)}
-    button{border:0;border-radius:14px;padding:12px 15px;font-size:14px;font-weight:800;cursor:pointer;background:var(--grad);color:#fff;transition:transform .12s}
-    button:active{transform:scale(.97)}
-    button.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-    button.green{background:var(--ok);color:#fff}
-    button.dangerSoft{background:var(--badSoft);color:var(--bad);border:1px solid #fecaca}
-    button.full{width:100%;padding:14px;font-size:15px}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800}
+.bOk{background:var(--okSoft);color:var(--ok)}.bWarn{background:var(--warnSoft);color:var(--warn)}.bBad{background:var(--badSoft);color:var(--bad)}.bP{background:var(--pSoft);color:var(--p1)}
 
-    .badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}
-    .bOk{background:var(--okSoft);color:var(--ok)}
-    .bWarn{background:var(--warnSoft);color:var(--warn)}
-    .bBad{background:var(--badSoft);color:var(--bad)}
-    .bIndigo{background:var(--pSoft);color:var(--p1)}
+.installBar{display:none;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1.5px solid #d5ceff;border-radius:16px;padding:12px 14px;margin:12px 0;box-shadow:0 4px 16px rgba(67,56,202,.08)}
+.installBar.show{display:flex}
 
-    .installBanner{background:#fff;border:1.5px solid #c7d2fe;border-radius:18px;padding:13px 14px;margin:12px 0;display:none;align-items:center;justify-content:space-between;gap:10px;box-shadow:var(--shadow)}
-    .installBanner.show{display:flex}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:4px 0 8px}
+.chip{flex:none;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:700;color:#475069;cursor:pointer}
+.chip.on{background:var(--grad);color:#fff;border-color:transparent}
 
-    .chips{display:flex;gap:7px;overflow-x:auto;padding:4px 0 8px}
-    .chip{flex:none;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#465271;font-size:12px;font-weight:700;cursor:pointer}
-    .chip.on{background:var(--grad);color:#fff;border-color:transparent}
+.prodGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px;position:relative}
+.thumb{height:74px;border-radius:12px;background:var(--pSoft);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:8px;font-size:28px}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.addBtn{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;padding:0;font-size:20px}
 
-    .prodGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .prodCard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px;position:relative;box-shadow:var(--shadow)}
-    .prodThumb{height:78px;border-radius:12px;background:var(--pSoft);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:8px;font-size:28px}
-    .prodThumb img{width:100%;height:100%;object-fit:cover}
-    .plusBtn{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;padding:0;font-size:20px;display:flex;align-items:center;justify-content:center}
+.cartBox{position:sticky;top:92px;z-index:15;background:var(--grad);color:#fff;border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 10px 24px rgba(67,56,202,.25)}
+.payGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}
+.pay{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:11px;padding:9px;text-align:center;font-size:13px;font-weight:800;cursor:pointer}
+.pay.on{background:#fff;color:var(--p1)}
 
-    .stickyCart{position:sticky;top:92px;z-index:15;background:var(--grad);color:#fff;border-radius:20px;padding:14px;margin:10px 0;box-shadow:0 14px 28px rgba(59,40,204,.28)}
-    .payGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-    .payOpt{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.25);border-radius:12px;padding:10px;text-align:center;font-weight:800;font-size:13px;cursor:pointer}
-    .payOpt.on{background:#fff;color:var(--p1);border-color:#fff}
-
-    nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:7px 6px calc(7px + env(safe-area-inset-bottom));z-index:25}
-    nav button{flex:1;background:none;color:#7884a3;font-size:11px;font-weight:700;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:12px}
-    nav button.on{color:var(--p1);background:var(--pSoft)}
-    nav button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2}
-
-    .sheet{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:flex-end;z-index:40}
-    .sheet.open{display:flex}
-    .sheetBox{width:100%;max-width:780px;margin:0 auto;background:#fff;border-radius:24px 24px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto;animation:monter .25s ease}
-    .waBox{background:#e8f6e1;border-radius:14px;padding:13px;white-space:pre-wrap;font-size:13px;line-height:1.5;color:#14361d}
-    .muted{color:var(--muted);font-size:12px}
-    .okPop{width:76px;height:76px;border-radius:50%;background:var(--okSoft);color:var(--ok);font-size:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;animation:pop .4s ease}
-  </style>
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;padding:7px 6px calc(7px + env(safe-area-inset-bottom));z-index:25}
+nav button{flex:1;background:none;color:#7e879e;font-size:11px;font-weight:700;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:12px}
+nav button.on{color:var(--p1);background:var(--pSoft)}
+nav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+.wa{background:#e7f6df;border-radius:13px;padding:12px;white-space:pre-wrap;font-size:13px;line-height:1.45}
+</style>
 </head>
 <body>
 
-<header class="heroHead">
+<header class="top">
   <div class="topRow">
-    <div id="brandLogo"></div>
-    <div style="flex:1;min-width:0">
-      <div class="brandTitle">Gestion.</div>
-      <div class="brandSub" id="brandSub">Gestion de boutique</div>
+    <div id="logoBox"></div>
+    <div class="brand">Gestion<small>Gestion de boutique</small></div>
+    <div class="topActions">
+      <button class="icoBtn" id="btnInstallTop" style="display:none" title="Télécharger">⬇️</button>
+      <button class="icoBtn" id="btnExit" style="display:none" title="Déconnexion">⏻</button>
+      <div class="avatar" id="avatar">G</div>
     </div>
-    <button class="iconBtn" id="btnInstallTop" style="display:none" title="Installer">⬇️</button>
-    <button class="iconBtn" id="btnLogout" style="display:none" title="Déconnexion">⏻</button>
-    <div class="avatar" id="avatar">G</div>
   </div>
-  <div class="row" style="margin-top:8px">
-    <div class="pillLoc" id="locBadge">📍 Lomé, Togo</div>
-    <span class="pillLoc" id="sessionRole" style="display:none"></span>
+  <div class="hello">
+    <h1 id="helloTitle">Bonsoir</h1>
+    <div class="helloRow">
+      <span id="helloSub">Voici l'essentiel de votre boutique aujourd'hui.</span>
+      <span class="pill" id="locPill">📍 Lomé, Togo</span>
+    </div>
   </div>
 </header>
 
 <main>
-  <div class="installBanner" id="installBanner">
+  <div class="installBar" id="installBar">
     <div>
-      <b style="font-size:14px">📲 Installer Gestion.</b>
-      <div class="muted" id="installHint">Accès rapide sur l'écran d'accueil en 1 clic.</div>
+      <b style="font-size:14px">📲 Télécharger Gestion</b>
+      <div class="muted" id="installTxt">Installe l'application en un toucher.</div>
     </div>
-    <button id="btnInstallAction">Télécharger</button>
+    <button id="btnInstall">Télécharger</button>
   </div>
   <div id="app"></div>
 </main>
 
-<nav id="bottomNav" style="display:none"></nav>
-
-<div class="sheet" id="sheet">
-  <div class="sheetBox" id="sheetBox"></div>
-</div>
+<nav id="nav" style="display:none"></nav>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const ADMIN_UID = "vrN0Cq74YuYmrtbtFfks3VdYoNk1";
 
-const firebaseConfig = {
+firebase.initializeApp({
   apiKey: "AIzaSyD8tlfUccKrsu0O5a502_ZmEJMlRPcXxI0",
   authDomain: "gestion-aa07d.firebaseapp.com",
   projectId: "gestion-aa07d",
   storageBucket: "gestion-aa07d.firebasestorage.app",
   messagingSenderId: "977602852892",
   appId: "1:977602852892:web:cc0e0cb49f0fdda16a07d9"
-};
-
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
+});
 const db = firebase.firestore();
 
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
-  '&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'
-}[c]));
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const F = (n) => Number(n || 0).toLocaleString('fr-FR') + ' FCFA';
-const fmtDate = (t) => t ? new Date(t).toLocaleString('fr-FR') : '';
-const startOfDay = (offset = 0) => {
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  return d.getTime() - offset * 86400000;
-};
+const fmt = (t) => t ? new Date(t).toLocaleString('fr-FR') : '';
+const jour = (d = 0) => { const x = new Date(); x.setHours(0,0,0,0); return x.getTime() - d * 86400000; };
+const salutation = () => { const h = new Date().getHours(); return h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir'; };
 
 function shieldSVG(size = 40) {
   return `<svg viewBox="0 0 48 48" width="${size}" height="${size}">
@@ -157,884 +134,412 @@ function shieldSVG(size = 40) {
     <text x="24" y="32" font-size="23" font-weight="900" fill="#5b21b6" text-anchor="middle" font-family="Arial">G</text>
   </svg>`;
 }
-document.getElementById('brandLogo').innerHTML = shieldSVG(40);
+document.getElementById('logoBox').innerHTML = shieldSVG(40);
 
-/* PWA INSTALL : visible jusqu'à installation sur l'appareil courant */
-const INSTALLED_KEY = 'gestion_installed_v1';
+/* TÉLÉCHARGEMENT PWA PAR APPAREIL */
+const INST_KEY = 'gestion_install_done';
 let deferredPrompt = null;
-
-function isStandaloneDevice() {
-  return window.matchMedia('(display-mode: standalone)').matches
-    || window.navigator.standalone === true
-    || localStorage.getItem(INSTALLED_KEY) === '1';
-}
-function syncInstallUI() {
-  const hide = isStandaloneDevice();
-  document.getElementById('installBanner').classList.toggle('show', !hide);
+const isInstalled = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || localStorage.getItem(INST_KEY) === '1';
+function syncInstall() {
+  const hide = isInstalled();
+  document.getElementById('installBar').classList.toggle('show', !hide);
   document.getElementById('btnInstallTop').style.display = hide ? 'none' : 'flex';
-  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  document.getElementById('installHint').textContent = isIOS
-    ? "Safari : Partager → Sur l'écran d'accueil."
-    : "Accès rapide sur l'écran d'accueil en 1 clic.";
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+    document.getElementById('installTxt').textContent = "Safari : Partager → Sur l'écran d'accueil.";
+  }
 }
-async function triggerInstall() {
-  if (isStandaloneDevice()) return syncInstallUI();
+async function doInstall() {
+  if (isInstalled()) return syncInstall();
   if (deferredPrompt) {
     deferredPrompt.prompt();
-    const res = await deferredPrompt.userChoice;
-    if (res.outcome === 'accepted') {
-      localStorage.setItem(INSTALLED_KEY, '1');
-      syncInstallUI();
-    }
+    const c = await deferredPrompt.userChoice;
+    if (c.outcome === 'accepted') { localStorage.setItem(INST_KEY, '1'); syncInstall(); }
     deferredPrompt = null;
     return;
   }
-  alert("Ouvre le menu du navigateur (⋮ ou Partager) puis choisis « Installer l'application » / « Sur l'écran d'accueil ».");
+  alert("Ouvre le menu du navigateur (⋮) puis : Installer l'application.");
 }
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  syncInstallUI();
-});
-window.addEventListener('appinstalled', () => {
-  localStorage.setItem(INSTALLED_KEY, '1');
-  syncInstallUI();
-});
-document.getElementById('btnInstallTop').onclick = triggerInstall;
-document.getElementById('btnInstallAction').onclick = triggerInstall;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; syncInstall(); });
+addEventListener('appinstalled', () => { localStorage.setItem(INST_KEY, '1'); syncInstall(); });
+document.getElementById('btnInstall').onclick = doInstall;
+document.getElementById('btnInstallTop').onclick = doInstall;
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
-syncInstallUI();
+syncInstall();
 
-/* ETAT GLOBAL */
-let state = {
-  role: null, // 'admin' | 'patron' | 'vendeur'
-  user: null,
-  boutiqueId: null,
-  boutique: {},
-  profile: {},
-  produits: [],
-  clients: [],
-  cart: {},
-  payMode: 'especes',
-  cat: 'Tout',
-  search: '',
-  lastCloture: null
-};
+/* ÉTAT & HELPERS FIRESTORE (COLLECTIONS META AI) */
+let moi = null, boutiqueId = null, boutique = {};
+let _produits = [], _clients = [], _panier = {}, _paiement = 'especes', _cat = 'Tout', _rech = '', _clot = null;
+const app = document.getElementById('app');
+const nav = document.getElementById('nav');
+const bRef = () => db.collection('boutiques').doc(boutiqueId);
+const col = (c) => bRef().collection(c);
+const tout = async (c) => (await col(c).get()).docs.map((d) => ({ id: d.id, ...d.data() }));
+const activite = async (texte, type = 'info') => { if (boutiqueId) await col('activites').add({ texte, type, date: Date.now() }); };
 
-const appEl = document.getElementById('app');
-const navEl = document.getElementById('bottomNav');
-const sheetEl = document.getElementById('sheet');
-const sheetBox = document.getElementById('sheetBox');
-sheetEl.onclick = (e) => { if (e.target === sheetEl) closeSheet(); };
-function openSheet(html) { sheetBox.innerHTML = html; sheetEl.classList.add('open'); }
-function closeSheet() { sheetEl.classList.remove('open'); }
-
-const bRef = () => db.collection('boutiques').doc(state.boutiqueId);
-const colRef = (name) => bRef().collection(name);
-async function getCol(name) {
-  const s = await colRef(name).get();
-  return s.docs.map((d) => ({ id: d.id, ...d.data() }));
-}
-async function logActivity(texte, type = 'info') {
-  if (!state.boutiqueId) return;
-  await colRef('activites').add({ texte, type, par: state.profile.nom || 'Système', date: Date.now() });
-}
-async function nextCode(prefix) {
-  const ref = bRef();
-  let n = 1;
-  await db.runTransaction(async (tx) => {
-    const snap = await tx.get(ref);
-    const data = snap.exists ? snap.data() : {};
-    n = (data['seq_' + prefix] || 0) + 1;
-    tx.set(ref, { ['seq_' + prefix]: n }, { merge: true });
-  });
-  return `${prefix}-${new Date().getFullYear()}-${String(n).padStart(4, '0')}`;
-}
-
-function readCompressedPhoto(file, maxW = 680, quality = 0.72) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    const url = URL.createObjectURL(file);
-    img.onload = () => {
-      const ratio = Math.min(1, maxW / img.width);
-      const c = document.createElement('canvas');
-      c.width = Math.round(img.width * ratio);
-      c.height = Math.round(img.height * ratio);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url);
-      resolve(c.toDataURL('image/jpeg', quality));
-    };
-    img.onerror = reject;
-    img.src = url;
-  });
-}
-
-function setHeaderSession(label, initials, loc) {
+function setHeader(titre, sous, pill, initials, showExit) {
+  document.getElementById('helloTitle').textContent = titre;
+  document.getElementById('helloSub').textContent = sous;
+  document.getElementById('locPill').textContent = '📍 ' + (pill || 'Lomé, Togo');
   document.getElementById('avatar').textContent = (initials || 'G').slice(0, 2).toUpperCase();
-  document.getElementById('locBadge').textContent = '📍 ' + (loc || 'Lomé, Togo');
-  const badge = document.getElementById('sessionRole');
-  if (label) {
-    badge.textContent = label;
-    badge.style.display = 'inline-flex';
-    document.getElementById('btnLogout').style.display = 'flex';
-  } else {
-    badge.style.display = 'none';
-    document.getElementById('btnLogout').style.display = 'none';
-  }
+  document.getElementById('btnExit').style.display = showExit ? 'flex' : 'none';
 }
+document.getElementById('btnExit').onclick = () => location.reload();
 
-document.getElementById('btnLogout').onclick = async () => {
-  state = { ...state, role: null, boutiqueId: null, boutique: {}, profile: {}, cart: {} };
-  navEl.style.display = 'none';
-  await auth.signOut().catch(() => {});
-  renderLogin();
+const ICONS = {
+  accueil: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+  ventes: '<circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11h11.2l2-8H6.5"/>',
+  stock: '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M12 13v8"/>',
+  secu: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  caisse: '<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M3 11h18"/>'
 };
-
-function renderNav(tabs, activeKey) {
-  navEl.style.display = 'flex';
-  navEl.innerHTML = tabs.map((t) => `
-    <button class="${t.key === activeKey ? 'on' : ''}" onclick="${t.action}">
-      <svg viewBox="0 0 24 24">${t.svg}</svg>
-      <span>${esc(t.label)}</span>
+function setNav(items, activeIdx) {
+  nav.style.display = 'flex';
+  nav.innerHTML = items.map((it, i) => `
+    <button class="${i === activeIdx ? 'on' : ''}" onclick="${it[2]}">
+      <svg viewBox="0 0 24 24">${ICONES[it[0]] || ICONS.accueil}</svg>
+      <span>${esc(it[1])}</span>
     </button>
   `).join('');
 }
 
-const ICONS = {
-  home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
-  cart: '<circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11h11.2l2-8H6.5"/>',
-  box: '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M12 13v8"/>',
-  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
-  stats: '<path d="M4 20V11M10 20V5M16 20v-7M22 20H2"/>',
-  moon: '<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>'
-};
+async function numero(prefixe) {
+  const ref = bRef();
+  let n = 1;
+  await db.runTransaction(async (t) => {
+    const d = await t.get(ref);
+    n = (d.data()['compteur_' + prefixe] || 0) + 1;
+    t.update(ref, { ['compteur_' + prefixe]: n });
+  });
+  return `${prefixe}-${new Date().getFullYear()}-${String(n).padStart(4, '0')}`;
+}
 
-/* CONNEXION (Firebase Auth Admin UID + Accès Boutique / PIN) */
-function renderLogin(err = '') {
-  navEl.style.display = 'none';
-  setHeaderSession('', 'G', 'Lomé, Togo');
-  appEl.innerHTML = `
-    <div class="heroCard">
-      <h2 style="margin:0 0 4px">Connexion Gestion.</h2>
-      <div class="muted">Accès sécurisé Admin, Patron ou Vendeur</div>
-      <div class="chips" style="margin-top:12px">
-        <span class="chip on" id="tabShop" onclick="switchLoginTab('shop')">🏪 Boutique (PIN)</span>
-        <span class="chip" id="tabAdmin" onclick="switchLoginTab('admin')">🛡️ Super Admin</span>
-      </div>
-      <div id="loginForm"></div>
-      ${err ? `<div class="card" style="background:var(--badSoft);border-color:#fecaca;color:var(--bad);font-weight:700">${esc(err)}</div>` : ''}
+function lirePhoto(file) {
+  return new Promise((res) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const c = document.createElement('canvas'), r = Math.min(1, 650 / img.width);
+      c.width = img.width * r; c.height = img.height * r;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u);
+      res(c.toDataURL('image/jpeg', 0.72));
+    };
+    img.src = u;
+  });
+}
+
+/* PAGE DE CONNEXION UNIQUE (NOM + PIN, COMME META AI) */
+function pageConnexion(msg = '') {
+  nav.style.display = 'none';
+  setHeader(salutation(), "Entrez votre nom et votre PIN pour continuer.", "Lomé, Togo", "G", false);
+  app.innerHTML = `
+    <div class="card mainCard">
+      <label>👤 Nom</label><input id="nom" placeholder="Votre nom">
+      <label>🔑 Code PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="4 chiffres">
+      <button class="full" style="margin-top:14px" onclick="connexion()">Entrer ➜</button>
+      ${msg ? `<p style="color:var(--bad);font-weight:700;text-align:center;margin:10px 0 0">${esc(msg)}</p>` : ''}
     </div>
   `;
-  switchLoginTab('shop');
 }
-
-function switchLoginTab(tab) {
-  document.getElementById('tabShop').classList.toggle('on', tab === 'shop');
-  document.getElementById('tabAdmin').classList.toggle('on', tab === 'admin');
-  const box = document.getElementById('loginForm');
-  if (tab === 'admin') {
-    box.innerHTML = `
-      <label>Email Administrateur</label>
-      <input id="admEmail" type="email" placeholder="admin@exemple.com">
-      <label>Mot de passe</label>
-      <input id="admPass" type="password" placeholder="••••••••">
-      <button class="full" onclick="loginAdmin()">Entrer en mode Admin →</button>
-    `;
-  } else {
-    box.innerHTML = `
-      <label>ID de la boutique (fourni par l'Admin)</label>
-      <input id="shopId" placeholder="ex: bout_lome_01">
-      <label>Nom d'utilisateur</label>
-      <input id="shopUser" placeholder="ex: Koffi Mensah">
-      <label>Code PIN</label>
-      <input id="shopPin" type="password" inputmode="numeric" placeholder="1234">
-      <button class="full" onclick="loginShop()">Se connecter →</button>
-    `;
-  }
-}
-
-async function loginAdmin() {
-  try {
-    const email = document.getElementById('admEmail').value.trim();
-    const pass = document.getElementById('admPass').value;
-    const cred = await auth.signInWithEmailAndPassword(email, pass);
-    if (cred.user.uid !== ADMIN_UID) {
-      await auth.signOut();
-      return renderLogin("Ce compte n'est pas autorisé comme Super Admin.");
+async function chercher(c, nom, pin) {
+  const s = await db.collectionGroup(c).get();
+  for (const d of s.docs) {
+    const x = d.data();
+    if (String(x.nom || '').trim().toLowerCase() === nom && String(x.pin || '') === pin) {
+      return { id: d.id, ...x, ref: d.ref };
     }
-    state.role = 'admin';
-    state.user = cred.user;
-    state.profile = { nom: 'Super Admin' };
-    setHeaderSession('Admin', 'AD', 'Togo · Multi-sites');
-    renderAdminHome();
-  } catch (e) {
-    renderLogin(e.message || 'Connexion Admin impossible');
   }
+  return null;
 }
-
-async function loginShop() {
-  const boutiqueId = document.getElementById('shopId').value.trim();
-  const nomInput = document.getElementById('shopUser').value.trim().toLowerCase();
-  const pinInput = document.getElementById('shopPin').value.trim();
-  if (!boutiqueId || !nomInput || !pinInput) return renderLogin('Remplis ID boutique, nom et PIN.');
-
+async function connexion() {
+  const nom = document.getElementById('nom').value.trim().toLowerCase();
+  const pin = document.getElementById('pin').value.trim();
+  if (!nom || !pin) return pageConnexion('Écris ton nom et ton PIN');
   try {
-    const bSnap = await db.collection('boutiques').doc(boutiqueId).get();
-    if (!bSnap.exists) return renderLogin('Boutique introuvable.');
-    const bData = bSnap.data();
-    if (bData.statut !== 'actif') return renderLogin("Boutique suspendue ou expirée. Contacte l'Admin.");
-
-    let matched = null;
-    for (const sub of ['patrons', 'vendeurs']) {
-      const snap = await bSnap.ref.collection(sub).get();
-      for (const d of snap.docs) {
-        const u = d.data();
-        if (String(u.nom || '').trim().toLowerCase() === nomInput && String(u.pin || '') === pinInput) {
-          matched = { id: d.id, role: sub === 'patrons' ? 'patron' : 'vendeur', ...u };
-          break;
-        }
+    let u = await chercher('admins', nom, pin);
+    if (u) {
+      moi = { ...u, role: 'admin', adminUid: ADMIN_UID };
+      return interfaceAdmin();
+    }
+    for (const role of ['patrons', 'vendeurs']) {
+      u = await chercher(role, nom, pin);
+      if (u) {
+        if (u.actif === false) return pageConnexion('Compte désactivé.');
+        boutiqueId = u.ref.parent.parent.id;
+        boutique = (await bRef().get()).data() || {};
+        if (boutique.statut !== 'actif') return pageConnexion("Boutique coupée. Contacte l'admin.");
+        moi = { ...u, role: role === 'patrons' ? 'patron' : 'vendeur', boutiqueNom: boutique.nom };
+        return role === 'patrons' ? patronAccueil() : vendeurVendre();
       }
-      if (matched) break;
     }
-    if (!matched) return renderLogin('Nom ou PIN incorrect.');
-    if (matched.actif === false) return renderLogin('Compte désactivé par le patron.');
-
-    state.boutiqueId = boutiqueId;
-    state.boutique = bData;
-    state.profile = matched;
-    state.role = matched.role;
-    setHeaderSession(`${matched.role === 'patron' ? 'Patron' : 'Vendeur'} · ${bData.nom}`, matched.nom, bData.ville || 'Lomé, Togo');
-
-    if (matched.role === 'patron') renderPatronHome();
-    else renderVendorPOS();
+    pageConnexion('Nom ou PIN incorrect');
   } catch (e) {
-    renderLogin('Erreur Firestore : ' + (e.message || e));
+    pageConnexion('Erreur : ' + e.message);
   }
 }
 
-/* SUPER ADMIN */
-function adminTabs(active) {
-  renderNav([
-    { key:'home', label:'Boutiques', svg:ICONS.box, action:'renderAdminHome()' },
-    { key:'create', label:'Créer', svg:ICONS.shield, action:'renderAdminCreate()' },
-    { key:'night', label:'Global', svg:ICONS.stats, action:'renderAdminHome()' }
-  ], active);
-}
-
-async function renderAdminHome() {
-  adminTabs('home');
-  appEl.innerHTML = '<div class="card">Chargement des boutiques...</div>';
+/* ADMIN */
+async function interfaceAdmin(active = 0) {
+  setHeader(salutation() + ', ' + moi.nom, "Contrôle de toutes les boutiques", "Admin · Togo", moi.nom, true);
+  setNav([['accueil','Boutiques','interfaceAdmin(0)'],['stock','Créer','adminCreer()']], active);
+  app.innerHTML = '<div class="card mainCard">Chargement...</div>';
   const snap = await db.collection('boutiques').get();
-  let totalDay = 0, activeCount = 0, cards = '';
-  const today = startOfDay(0);
-
+  let total = 0, actives = 0, cartes = '';
   for (const d of snap.docs) {
     const b = d.data();
-    if (b.statut === 'actif') activeCount++;
-    const vSnap = await d.ref.collection('ventes').where('date', '>=', today).get();
-    const daySum = vSnap.docs.map((x) => x.data())
-      .filter((v) => v.statut !== 'supprimee')
-      .reduce((s, v) => s + Number(v.total || 0), 0);
-    totalDay += daySum;
-    cards += `
+    if (b.statut === 'actif') actives++;
+    const v = await d.ref.collection('ventes').get();
+    const tj = v.docs.map((x) => x.data()).filter((x) => x.statut !== 'supprimee' && x.date >= jour()).reduce((s, x) => s + Number(x.total || 0), 0);
+    total += tj;
+    cartes += `
       <div class="card">
         <div class="row">
-          <div>
-            <b style="font-size:16px">🏪 ${esc(b.nom)}</b>
-            <div class="muted">ID : <code>${esc(d.id)}</code> · ${esc(b.ville || 'Lomé')}</div>
-          </div>
+          <div><b>🏪 ${esc(b.nom)}</b><div class="muted">${esc(b.ville || '')} · Abo : ${esc(b.abonnement || '-')}</div></div>
           <span class="badge ${b.statut === 'actif' ? 'bOk' : 'bBad'}">${b.statut === 'actif' ? 'Active' : 'Coupée'}</span>
         </div>
-        <div class="row" style="margin-top:10px">
-          <div><div class="muted">Ventes du jour</div><b>${F(daySum)}</b></div>
-          <div><div class="muted">Abonnement</div><b>${esc(b.abonnement || '-')}</b></div>
-        </div>
-        <div class="row" style="margin-top:10px;flex-wrap:wrap">
-          <button class="ghost" onclick="toggleShopStatus('${d.id}','${b.statut}')">${b.statut === 'actif' ? 'Couper' : 'Activer'}</button>
-          <button class="ghost" onclick="renewShop('${d.id}')">Renouveler</button>
-          <button class="dangerSoft" onclick="deleteShop('${d.id}')">Supprimer</button>
+        <div class="row" style="margin-top:10px"><b>${F(tj)}</b>
+          <div class="row" style="gap:6px">
+            <button class="ghost" onclick="adminToggle('${d.id}','${b.statut}')">${b.statut === 'actif' ? 'Couper' : 'Activer'}</button>
+            <button class="danger" onclick="adminSuppr('${d.id}')">Supprimer</button>
+          </div>
         </div>
       </div>
     `;
   }
-
-  appEl.innerHTML = `
-    <div class="heroCard">
-      <div class="muted">Chiffre d'affaires total (Aujourd'hui)</div>
-      <div class="bigNum">${F(totalDay)}</div>
-      <div class="row"><span class="badge bIndigo">${snap.size} boutiques</span><span class="badge bOk">${activeCount} actives</span></div>
+  app.innerHTML = `
+    <div class="card mainCard">
+      <div class="muted">Ventes du jour · Toutes boutiques</div>
+      <div class="big">${F(total)}</div>
+      <div class="row"><span class="badge bP">${snap.size} boutiques</span><span class="badge bOk">${actives} actives</span></div>
     </div>
-    ${cards || '<div class="card">Aucune boutique créée.</div>'}
+    ${cartes || '<div class="card">Aucune boutique</div>'}
   `;
 }
-
-function renderAdminCreate() {
-  adminTabs('create');
-  appEl.innerHTML = `
-    <div class="card">
-      <h3 style="margin:0 0 8px">➕ Créer une boutique & son patron</h3>
-      <label>Nom de la boutique</label><input id="nbNom" placeholder="Gestion - Lomé Grand Marché">
-      <label>Ville</label><input id="nbVille" value="Lomé, Togo">
-      <label>Fin d'abonnement</label><input id="nbAbo" placeholder="31/12/2027">
-      <label>Nom du patron</label><input id="npNom" placeholder="Maman Améyo">
-      <label>PIN du patron (4 chiffres)</label><input id="npPin" inputmode="numeric" placeholder="1234">
-      <button class="full" onclick="createShopAction()">Créer la boutique</button>
+function adminCreer() {
+  setNav([['accueil','Boutiques','interfaceAdmin(0)'],['stock','Créer','adminCreer()']], 1);
+  app.innerHTML = `
+    <div class="card mainCard">
+      <h3 style="margin:0 0 6px">➕ Nouvelle boutique</h3>
+      <label>Nom</label><input id="bNom"><label>Ville</label><input id="bVille" value="Lomé">
+      <label>Nom du patron</label><input id="pNom"><label>PIN du patron</label><input id="pPin" inputmode="numeric">
+      <label>Fin abonnement</label><input id="bAbo" placeholder="31/12/2027">
+      <button class="full" style="margin-top:12px" onclick="adminEnregistrer()">Créer</button>
     </div>
   `;
 }
-
-async function createShopAction() {
-  const nom = document.getElementById('nbNom').value.trim();
-  const ville = document.getElementById('nbVille').value.trim() || 'Lomé, Togo';
-  const abo = document.getElementById('nbAbo').value.trim();
-  const pNom = document.getElementById('npNom').value.trim();
-  const pPin = document.getElementById('npPin').value.trim();
-  if (!nom || !pNom || !pPin) return alert('Complète tous les champs.');
-
-  const docRef = await db.collection('boutiques').add({
-    nom, ville, abonnement: abo, statut: 'actif',
-    objectif: 0, fondCaisse: 0, seq_VTE: 0, seq_ENT: 0, seq_PAI: 0, seq_CLO: 0,
-    createdAt: Date.now()
+async function adminEnregistrer() {
+  const pNom = document.getElementById('pNom').value.trim();
+  const pPin = document.getElementById('pPin').value.trim();
+  const bNom = document.getElementById('bNom').value.trim();
+  if (!bNom || !pNom || !pPin) return alert('Champs requis');
+  const b = await db.collection('boutiques').add({
+    nom: bNom, ville: document.getElementById('bVille').value.trim(),
+    statut: 'actif', abonnement: document.getElementById('bAbo').value.trim(),
+    objectif: 0, fondCaisse: 0, onboarding: true
   });
-  await docRef.collection('patrons').add({ nom: pNom, pin: pPin, actif: true, createdAt: Date.now() });
-  await docRef.collection('activites').add({ texte: `Boutique créée · Patron : ${pNom}`, type: 'info', date: Date.now() });
-  alert(`Boutique créée !\nID à donner au patron : ${docRef.id}`);
-  renderAdminHome();
+  await b.collection('patrons').add({ nom: pNom, pin: pPin, role: 'patron', actif: true });
+  await b.collection('activites').add({ texte: 'Boutique créée, patron : ' + pNom, type: 'info', date: Date.now() });
+  interfaceAdmin(0);
 }
+async function adminToggle(id, s) { await db.collection('boutiques').doc(id).update({ statut: s === 'actif' ? 'coupe' : 'actif' }); interfaceAdmin(0); }
+async function adminSuppr(id) { if (!confirm('Supprimer cette boutique ?')) return; await db.collection('boutiques').doc(id).delete(); interfaceAdmin(0); }
 
-async function toggleShopStatus(id, current) {
-  await db.collection('boutiques').doc(id).update({ statut: current === 'actif' ? 'coupe' : 'actif' });
-  renderAdminHome();
-}
-async function renewShop(id) {
-  const abo = prompt('Nouvelle date de fin (ex: 30/06/2027)');
-  if (!abo) return;
-  await db.collection('boutiques').doc(id).update({ abonnement: abo, statut: 'actif' });
-  renderAdminHome();
-}
-async function deleteShop(id) {
-  const confirmId = prompt(`Tape exactement l'ID pour supprimer définitivement : ${id}`);
-  if (confirmId !== id) return;
-  await db.collection('boutiques').doc(id).delete();
-  renderAdminHome();
-}
+/* PATRON (DESIGN FIDÈLE À LA CAPTURE) */
+async function patronAccueil(active = 0) {
+  setHeader(salutation() + ', Patron', "Voici l'essentiel de votre boutique aujourd'hui.", boutique.ville || 'Lomé, Togo', moi.nom, true);
+  setNav([['accueil','Accueil','patronAccueil(0)'],['ventes','Ventes','patronSoir()'],['stock','Stock','patronStock()'],['secu','Sécurité','patronSecu()']], active);
+  const [ventes, dettes, produits] = await Promise.all([tout('ventes'), tout('dettes'), tout('produits')]);
+  const vJ = ventes.filter((v) => v.statut !== 'supprimee' && v.date >= jour());
+  const vH = ventes.filter((v) => v.statut !== 'supprimee' && v.date >= jour(1) && v.date < jour());
+  const total = vJ.reduce((s, v) => s + Number(v.total || 0), 0);
+  const totalH = vH.reduce((s, v) => s + Number(v.total || 0), 0);
+  const evol = totalH ? Math.round((total - totalH) / totalH * 100) : 0;
+  const esp = vJ.filter((v) => v.paiement === 'especes').reduce((s, v) => s + Number(v.total || 0), 0);
+  const momo = vJ.filter((v) => ['flooz','tmoney'].includes(v.paiement)).reduce((s, v) => s + Number(v.total || 0), 0);
+  const dettesActives = dettes.filter((d) => Number(d.montantDu || 0) > 0);
+  const dettesTotal = dettesActives.reduce((s, d) => s + Number(d.montantDu || 0), 0);
+  const nbClients = new Set(dettesActives.map((d) => d.client)).size;
 
-/* PATRON */
-function patronTabs(active) {
-  renderNav([
-    { key:'home', label:'Accueil', svg:ICONS.home, action:'renderPatronHome()' },
-    { key:'stats', label:'Stats', svg:ICONS.stats, action:'renderStats(30)' },
-    { key:'stock', label:'Stock', svg:ICONS.box, action:'renderStock()' },
-    { key:'sec', label:'Sécurité', svg:ICONS.shield, action:'renderSecurity()' }
-  ], active);
-}
-
-async function renderPatronHome() {
-  patronTabs('home');
-  const [ventes, dettes, produits, activites] = await Promise.all([
-    getCol('ventes'), getCol('dettes'), getCol('produits'), getCol('activites')
-  ]);
-  const today = startOfDay(0), yesterday = startOfDay(1);
-  const vToday = ventes.filter((v) => v.statut !== 'supprimee' && v.date >= today);
-  const vYest = ventes.filter((v) => v.statut !== 'supprimee' && v.date >= yesterday && v.date < today);
-
-  const total = vToday.reduce((s, v) => s + Number(v.total || 0), 0);
-  const totalY = vYest.reduce((s, v) => s + Number(v.total || 0), 0);
-  const delta = totalY ? Math.round(((total - totalY) / totalY) * 100) : 0;
-  const avg = vToday.length ? Math.round(total / vToday.length) : 0;
-
-  const cash = vToday.filter((v) => v.paiement === 'especes').reduce((s, v) => s + Number(v.total || 0), 0);
-  const momo = vToday.filter((v) => ['flooz', 'tmoney'].includes(v.paiement)).reduce((s, v) => s + Number(v.total || 0), 0);
-  const debtSum = dettes.reduce((s, d) => s + Number(d.montantDu || 0), 0);
-  const debtClients = new Set(dettes.filter((d) => Number(d.montantDu || 0) > 0).map((d) => d.client)).size;
-
-  // Courbe d'aire horaire 08h - 20h
-  const hours = [8, 10, 12, 14, 16, 18, 20];
-  const pts = hours.map((h) => {
-    const start = new Date(); start.setHours(h - 2, 0, 0, 0);
-    const end = new Date(); end.setHours(h, 0, 0, 0);
-    return vToday.filter((v) => v.date >= start.getTime() && v.date < end.getTime())
-      .reduce((s, v) => s + Number(v.total || 0), 0);
+  const heures = [8,10,12,14,16,18,20];
+  const vals = heures.map((h) => {
+    const a = new Date(); a.setHours(h-2,0,0,0);
+    const b = new Date(); b.setHours(h,0,0,0);
+    return vJ.filter((v) => v.date >= a.getTime() && v.date < b.getTime()).reduce((s, v) => s + Number(v.total || 0), 0);
   });
-  const maxP = Math.max(...pts, 1);
-  const W = 560, H = 140;
-  const coords = pts.map((val, i) => {
-    const x = (i / (pts.length - 1)) * (W - 24) + 12;
-    const y = H - 24 - (val / maxP) * (H - 44);
-    return [x, y];
-  });
-  const linePath = coords.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
-  const areaPath = `${linePath} L${coords[coords.length - 1][0]},${H - 22} L${coords[0][0]},${H - 22} Z`;
+  const maxV = Math.max(...vals, 1), W = 540, H = 135;
+  const pts = vals.map((v, i) => [14 + i * (W - 28) / (vals.length - 1), H - 24 - (v / maxV) * (H - 44)]);
+  const line = pts.map((p, i) => `${i?'L':'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+  const area = `${line} L${pts[pts.length-1][0]},${H-22} L${pts[0][0]},${H-22} Z`;
+  const bas = produits.filter((p) => Number(p.quantite || 0) <= Number(p.seuilAlerte ?? 10)).slice(0, 3);
 
-  const lowStock = produits
-    .filter((p) => Number(p.quantite || 0) <= Number(p.seuilAlerte ?? 10))
-    .slice(0, 4);
-
-  appEl.innerHTML = `
-    <div class="heroCard">
-      <div class="row">
-        <span class="muted">Ventes d'aujourd'hui</span>
-        <span class="badge ${delta >= 0 ? 'bOk' : 'bBad'}">${delta >= 0 ? '↑ +' : '↓ '}${delta}% vs hier</span>
-      </div>
-      <div class="bigNum">${F(total)}</div>
-      <div class="muted">${vToday.length} ventes · Ticket moyen : ${F(avg)}</div>
-      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:10px">
-        <defs>
-          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#7c3aed" stop-opacity=".35"/>
-            <stop offset="100%" stop-color="#7c3aed" stop-opacity=".02"/>
-          </linearGradient>
-        </defs>
-        <path d="${areaPath}" fill="url(#areaGrad)"/>
-        <path d="${linePath}" fill="none" stroke="#6d28d9" stroke-width="3.5" stroke-linecap="round"/>
-        ${hours.map((h, i) => `<text x="${coords[i][0]}" y="${H - 4}" font-size="12" fill="#68738f" text-anchor="middle">${String(h).padStart(2,'0')}h</text>`).join('')}
+  app.innerHTML = `
+    <div class="card mainCard">
+      <div class="row"><span class="muted">Ventes d'aujourd'hui</span><span class="badge ${evol>=0?'bOk':'bBad'}">↑ ${evol>=0?'+':''}${evol}% vs hier</span></div>
+      <div class="big">${F(total)}</div>
+      <div class="muted">${vJ.length} ventes · Ticket moyen : ${F(vJ.length ? total / vJ.length : 0)}</div>
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:8px">
+        <defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity=".32"/><stop offset="100%" stop-color="#7c3aed" stop-opacity=".02"/></linearGradient></defs>
+        <path d="${area}" fill="url(#gArea)"/>
+        <path d="${line}" fill="none" stroke="#6d28d9" stroke-width="3" stroke-linecap="round"/>
+        ${heures.map((h, i) => `<text x="${pts[i][0]}" y="${H-5}" font-size="11" fill="#6c758d" text-anchor="middle">${String(h).padStart(2,'0')}h</text>`).join('')}
       </svg>
     </div>
-
     <div class="grid3">
-      <div class="fluxCard">
-        <span class="badge bOk">💵 Espèces</span>
-        <div style="font-weight:900;font-size:15px;margin-top:8px">${F(cash)}</div>
-        <div class="bar"><i style="width:${total ? Math.min(100, cash/total*100) : 0}%;background:var(--ok)"></i></div>
-      </div>
-      <div class="fluxCard">
-        <span class="badge bIndigo">📱 MoMo</span>
-        <div style="font-weight:900;font-size:15px;margin-top:8px">${F(momo)}</div>
-        <div class="bar"><i style="width:${total ? Math.min(100, momo/total*100) : 0}%;background:var(--p1)"></i></div>
-      </div>
-      <div class="fluxCard" onclick="renderDebts()" style="cursor:pointer">
-        <span class="badge bBad">📒 Dettes</span>
-        <div style="font-weight:900;font-size:15px;margin-top:8px">${F(debtSum)}</div>
-        <div class="muted" style="margin-top:4px">${debtClients} clients</div>
-      </div>
+      <div class="mini"><span class="badge bOk">💵 Espèces</span><div style="font-weight:900;margin-top:7px">${F(esp)}</div><div class="bar"><i style="width:${total?Math.min(100,esp/total*100):0}%;background:var(--ok)"></i></div></div>
+      <div class="mini"><span class="badge bP">📱 MoMo</span><div style="font-weight:900;margin-top:7px">${F(momo)}</div><div class="bar"><i style="width:${total?Math.min(100,momo/total*100):0}%;background:var(--p1)"></i></div></div>
+      <div class="mini" onclick="patronDettes()" style="cursor:pointer"><span class="badge bBad">📒 Dettes</span><div style="font-weight:900;margin-top:7px">${F(dettesTotal)}</div><div class="muted" style="margin-top:4px">${nbClients} clients</div></div>
     </div>
-
     <div class="card">
-      <div class="row" style="margin-bottom:8px">
-        <div><b>⚠️ Produits presque finis</b><div class="muted">Plus que quelques unités en stock</div></div>
-        <a href="#" onclick="renderStock();return false" style="color:var(--p1);font-weight:800;font-size:13px;text-decoration:none">Tout voir ›</a>
-      </div>
-      ${lowStock.length ? lowStock.map((p) => {
-        const seuil = Number(p.seuilAlerte ?? 10);
-        const pct = Math.min(100, Math.round((Number(p.quantite || 0) / Math.max(seuil, 1)) * 100));
-        return `
-          <div class="row" style="padding:9px 0;border-top:1px solid var(--line)">
-            <div style="display:flex;align-items:center;gap:10px">
-              <div class="prodThumb" style="width:46px;height:46px;margin:0;font-size:20px">${p.photo ? `<img src="${p.photo}">` : '📦'}</div>
-              <div><b>${esc(p.nom)}</b><div class="bar" style="width:120px"><i style="width:${pct}%;background:${pct <= 40 ? 'var(--bad)' : 'var(--warn)'}"></i></div></div>
-            </div>
-            <div style="text-align:right">
-              <b style="color:var(--bad)">Plus que ${Number(p.quantite || 0)}</b>
-              <div class="muted">Seuil : ${seuil}</div>
-            </div>
-          </div>
-        `;
-      }).join('') : '<div class="muted">Aucun produit sous le seuil.</div>'}
-    </div>
-
-    <div class="grid2">
-      <button class="ghost" onclick="renderEveningSummary()">🌙 Résumé du soir</button>
-      <button class="ghost" onclick="renderStaff()">👥 Vendeurs & Réglages</button>
-    </div>
-
-    <div class="card">
-      <b>🟢 Activité récente</b>
-      ${activites.sort((a,b) => b.date - a.date).slice(0, 5).map((a) => `
-        <div class="row" style="padding:8px 0;border-top:1px solid var(--line)">
-          <span style="font-size:13px">${esc(a.texte)}</span>
-          <span class="muted">${new Date(a.date).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</span>
-        </div>
-      `).join('') || '<div class="muted" style="margin-top:6px">Aucune activité.</div>'}
+      <div class="row" style="margin-bottom:6px"><div><b>⚠️ Produits presque finis</b><div class="muted">Plus que quelques unités en stock</div></div><a href="#" onclick="patronStock();return false" style="color:var(--p1);font-weight:800;font-size:13px;text-decoration:none">Tout voir ›</a></div>
+      ${bas.map((p) => {
+        const s = Number(p.seuilAlerte ?? 10), q = Number(p.quantite || 0), pct = Math.min(100, Math.round(q / Math.max(s,1) * 100));
+        return `<div class="row" style="padding:9px 0;border-top:1px solid var(--line)">
+          <div style="display:flex;align-items:center;gap:10px"><div class="thumb" style="width:44px;height:44px;margin:0;font-size:18px">${p.photo?`<img src="${p.photo}">`:'📦'}</div><div><b>${esc(p.nom)}</b><div class="bar" style="width:110px"><i style="width:${pct}%;background:${pct<=40?'var(--bad)':'var(--warn)'}"></i></div></div></div>
+          <div style="text-align:right"><b style="color:var(--bad)">Plus que ${q}</b><div class="muted">Seuil : ${s}</div></div>
+        </div>`;
+      }).join('') || '<div class="muted">Aucun produit sous le seuil.</div>'}
     </div>
   `;
 }
 
-async function renderStock() {
-  if (state.role === 'patron') patronTabs('stock');
-  const produits = await getCol('produits');
-  appEl.innerHTML = `
-    <div class="row" style="margin-bottom:8px">
-      <h2 style="margin:0">Stock (${produits.length})</h2>
-      <button onclick="openNewProductSheet()">+ Nouveau produit</button>
-    </div>
-    <div class="prodGrid">
-      ${produits.map((p) => {
-        const seuil = Number(p.seuilAlerte ?? 10);
-        const q = Number(p.quantite || 0);
-        const bad = q <= seuil;
-        return `
-          <div class="prodCard">
-            <div class="prodThumb">${p.photo ? `<img src="${p.photo}">` : '📦'}</div>
-            <b>${esc(p.nom)}</b>
-            <div style="color:var(--p1);font-weight:800;margin:3px 0">${F(p.prixVente)}</div>
-            <div class="muted">Stock : ${q} · Seuil : ${seuil}</div>
-            <span class="badge ${bad ? 'bBad' : 'bOk'}" style="margin-top:6px">${bad ? 'Stock bas' : 'En sécurité'}</span>
-          </div>
-        `;
-      }).join('')}
-    </div>
-  `;
+async function patronStock() {
+  setNav([['accueil','Accueil','patronAccueil(0)'],['ventes','Ventes','patronSoir()'],['stock','Stock','patronStock()'],['secu','Sécurité','patronSecu()']], 2);
+  const ps = await tout('produits');
+  app.innerHTML = `<div class="row mainCard" style="margin-bottom:8px"><h3 style="margin:0">Stock (${ps.length})</h3><button onclick="nouveauProduit()">+ Produit</button></div><div class="prodGrid">` +
+    ps.map((p) => `<div class="prod"><div class="thumb">${p.photo?`<img src="${p.photo}">`:'📦'}</div><b>${esc(p.nom)}</b><div style="color:var(--p1);font-weight:800">${F(p.prixVente)}</div><div class="muted">Stock : ${p.quantite} · Seuil : ${p.seuilAlerte ?? 10}</div></div>`).join('') + '</div>';
 }
-
-function openNewProductSheet() {
-  let photoData = '';
-  openSheet(`
-    <h3 style="margin:0 0 8px">➕ Nouveau produit</h3>
-    <label>Nom</label><input id="npName" placeholder="Riz parfumé 5kg">
-    <label>Catégorie</label>
-    <select id="npCat"><option>Alimentation</option><option>Boissons</option><option>Quincaillerie</option><option>Autre</option></select>
-    <div class="grid2">
-      <div><label>Quantité</label><input id="npQty" type="number" value="10"></div>
-      <div><label>Seuil alerte</label><input id="npAlert" type="number" value="5"></div>
-    </div>
-    <div class="grid2">
-      <div><label>Prix vente</label><input id="npSell" type="number"></div>
-      <div><label>Prix achat</label><input id="npBuy" type="number"></div>
-    </div>
-    <label>Photo</label><input id="npFile" type="file" accept="image/*">
-    <button class="full" id="npSave">Enregistrer</button>
-  `);
-  document.getElementById('npFile').onchange = async (e) => {
-    if (e.target.files[0]) photoData = await readCompressedPhoto(e.target.files[0]);
-  };
-  document.getElementById('npSave').onclick = async () => {
-    const nom = document.getElementById('npName').value.trim();
-    if (!nom) return alert('Nom requis.');
-    await colRef('produits').add({
-      nom,
-      categorie: document.getElementById('npCat').value,
-      quantite: Number(document.getElementById('npQty').value || 0),
-      seuilAlerte: Number(document.getElementById('npAlert').value || 5),
-      prixVente: Number(document.getElementById('npSell').value || 0),
-      prixAchat: Number(document.getElementById('npBuy').value || 0),
-      photo: photoData
-    });
-    await logActivity(`Produit ajouté : ${nom}`, 'stock');
-    closeSheet();
-    renderStock();
+function nouveauProduit() {
+  let photo = '';
+  app.innerHTML = `<div class="card mainCard"><h3>➕ Nouveau produit</h3>
+    <label>Nom</label><input id="prNom"><label>Catégorie</label><select id="prCat"><option>Alimentation</option><option>Boissons</option><option>Quincaillerie</option><option>Autre</option></select>
+    <div class="grid2"><div><label>Quantité</label><input id="prQte" type="number" value="10"></div><div><label>Seuil alerte</label><input id="prSeuil" type="number" value="8"></div></div>
+    <div class="grid2"><div><label>Prix vente</label><input id="prVente" type="number"></div><div><label>Prix achat</label><input id="prAchat" type="number"></div></div>
+    <label>Photo</label><input id="prPhoto" type="file" accept="image/*">
+    <button class="full" style="margin-top:12px" id="prSave">Enregistrer</button></div>`;
+  document.getElementById('prPhoto').onchange = async (e) => { if (e.target.files[0]) photo = await lirePhoto(e.target.files[0]); };
+  document.getElementById('prSave').onclick = async () => {
+    const nom = document.getElementById('prNom').value.trim();
+    if (!nom) return alert('Nom requis');
+    await col('produits').add({ nom, categorie: document.getElementById('prCat').value, quantite: Number(document.getElementById('prQte').value||0), seuilAlerte: Number(document.getElementById('prSeuil').value||8), prixVente: Number(document.getElementById('prVente').value||0), prixAchat: Number(document.getElementById('prAchat').value||0), photo });
+    await activite('Produit ajouté : ' + nom, 'stock');
+    patronStock();
   };
 }
-
-async function renderStats(period = 30) {
-  patronTabs('stats');
-  const [ventes, produits] = await Promise.all([getCol('ventes'), getCol('produits')]);
-  const since = startOfDay(period);
-  const vs = ventes.filter((v) => v.statut !== 'supprimee' && v.date >= since);
-  const total = vs.reduce((s, v) => s + Number(v.total || 0), 0);
-  const avg = vs.length ? Math.round(total / vs.length) : 0;
-  const soldByName = {};
-  vs.forEach((v) => (v.items || []).forEach((i) => {
-    soldByName[i.produit] = (soldByName[i.produit] || 0) + Number(i.quantite || 0);
-  }));
-  const ranked = produits.map((p) => ({ ...p, sold: soldByName[p.nom] || 0 })).sort((a, b) => b.sold - a.sold);
-
-  appEl.innerHTML = `
-    <div class="chips">
-      ${[7, 30, 90].map((d) => `<span class="chip ${period === d ? 'on' : ''}" onclick="renderStats(${d})">${d} jours</span>`).join('')}
-    </div>
-    <div class="heroCard">
-      <div class="muted">Chiffre d'affaires (${period} jours)</div>
-      <div class="bigNum">${F(total)}</div>
-      <div class="muted">${vs.length} ventes · Panier moyen : ${F(avg)}</div>
-    </div>
-    <div class="card">
-      <b>🏆 Décisions produits</b>
-      ${ranked.slice(0, 8).map((p) => {
-        const decision = p.sold === 0 && p.quantite > 0 ? ['À brader', 'bBad'] : p.sold >= 10 ? ['À garder', 'bOk'] : ['À surveiller', 'bWarn'];
-        return `
-          <div class="row" style="padding:10px 0;border-top:1px solid var(--line)">
-            <div><b>${esc(p.nom)}</b><div class="muted">${p.sold} vendus · Stock ${p.quantite}</div></div>
-            <span class="badge ${decision[1]}">${decision[0]}</span>
-          </div>
-        `;
-      }).join('') || '<div class="muted">Aucune donnée.</div>'}
-    </div>
-  `;
-}
-
-async function renderSecurity() {
-  patronTabs('sec');
-  const [activites, clotures] = await Promise.all([getCol('activites'), getCol('clotures')]);
-  const ecarts = clotures.filter((c) => Number(c.ecart || 0) !== 0);
-  appEl.innerHTML = `
-    <div class="heroCard">
-      <div class="row"><b>Boutique sous contrôle</b><span class="badge bOk">Sécurisé</span></div>
-      <div class="muted" style="margin-top:6px">${ecarts.length} clôture(s) avec écart enregistrée(s).</div>
-    </div>
-    <div class="card">
-      <b>📜 Journal d'audit</b>
-      ${activites.sort((a,b) => b.date - a.date).slice(0, 25).map((a) => `
-        <div class="row" style="padding:9px 0;border-top:1px solid var(--line)">
-          <div><span class="badge ${a.type === 'alerte' ? 'bBad' : 'bIndigo'}">${esc(a.type || 'info')}</span> <span style="font-size:13px">${esc(a.texte)}</span></div>
-          <span class="muted">${fmtDate(a.date)}</span>
-        </div>
-      `).join('')}
-    </div>
-  `;
-}
-
-async function renderEveningSummary() {
-  patronTabs('home');
-  const [ventes, dettes, produits] = await Promise.all([getCol('ventes'), getCol('dettes'), getCol('produits')]);
-  const today = startOfDay(0);
-  const vToday = ventes.filter((v) => v.statut !== 'supprimee' && v.date >= today);
-  const total = vToday.reduce((s, v) => s + Number(v.total || 0), 0);
-  const cash = vToday.filter((v) => v.paiement === 'especes').reduce((s, v) => s + Number(v.total || 0), 0);
-  const momo = vToday.filter((v) => ['flooz', 'tmoney'].includes(v.paiement)).reduce((s, v) => s + Number(v.total || 0), 0);
-  const credit = vToday.filter((v) => v.paiement === 'dette').reduce((s, v) => s + Number(v.total || 0), 0);
-  const text = `Gestion - ${state.boutique.nom}\nRésumé du ${new Date().toLocaleDateString('fr-FR')}\nTotal : ${F(total)}\nEspèces : ${F(cash)}\nMoMo : ${F(momo)}\nCrédits : ${F(credit)}`;
-
-  appEl.innerHTML = `
-    <div class="heroCard">
-      <div class="muted">Résumé du soir</div>
-      <div class="bigNum">${F(total)}</div>
-      <div class="muted">Espèces ${F(cash)} · MoMo ${F(momo)} · Crédit ${F(credit)}</div>
-    </div>
-    <div class="card">
-      <div class="waBox">${esc(text)}</div>
-      <button class="green full" style="margin-top:10px" onclick="window.open('https://wa.me/?text='+encodeURIComponent(${JSON.stringify(text)}))">💬 Partager sur WhatsApp</button>
-    </div>
-  `;
-}
-
-async function renderStaff() {
-  patronTabs('home');
-  const vendeurs = await getCol('vendeurs');
-  appEl.innerHTML = `
-    <div class="card">
-      <h3 style="margin:0 0 8px">⚙️ Réglages boutique</h3>
-      <label>Objectif journalier (FCFA)</label><input id="setObj" type="number" value="${state.boutique.objectif || 0}">
-      <label>Fond de caisse matin (FCFA)</label><input id="setFond" type="number" value="${state.boutique.fondCaisse || 0}">
-      <button class="full" onclick="saveShopSettings()">Enregistrer réglages</button>
-    </div>
-    <div class="card">
-      <h3 style="margin:0 0 8px">👥 Ajouter un vendeur</h3>
-      <label>Nom</label><input id="nvNom"><label>PIN</label><input id="nvPin" inputmode="numeric">
-      <button class="full" onclick="addVendor()">Ajouter</button>
-    </div>
-    ${vendeurs.map((v) => `<div class="card row"><b>${esc(v.nom)}</b><span class="badge bOk">Actif</span></div>`).join('')}
-  `;
-}
-async function saveShopSettings() {
-  state.boutique.objectif = Number(document.getElementById('setObj').value || 0);
-  state.boutique.fondCaisse = Number(document.getElementById('setFond').value || 0);
-  await bRef().update({ objectif: state.boutique.objectif, fondCaisse: state.boutique.fondCaisse });
-  alert('Réglages enregistrés.');
-}
-async function addVendor() {
-  const nom = document.getElementById('nvNom').value.trim();
-  const pin = document.getElementById('nvPin').value.trim();
-  if (!nom || !pin) return;
-  await colRef('vendeurs').add({ nom, pin, actif: true });
-  await logActivity(`Vendeur ajouté : ${nom}`, 'info');
-  renderStaff();
-}
-
-/* VENDEUR POS */
-function vendorTabs(active) {
-  renderNav([
-    { key:'pos', label:'Ventes', svg:ICONS.cart, action:'renderVendorPOS()' },
-    { key:'stock', label:'Stock', svg:ICONS.box, action:'renderStock()' },
-    { key:'debts', label:'Dettes', svg:ICONS.shield, action:'renderDebts()' },
-    { key:'close', label:'Clôture', svg:ICONS.moon, action:'renderClosing()' }
-  ], active);
-}
-
-async function renderVendorPOS() {
-  vendorTabs('pos');
-  const [produits, clients] = await Promise.all([getCol('produits'), getCol('clients')]);
-  state.produits = produits;
-  state.clients = clients;
-  drawPOS();
-}
-
-function drawPOS() {
-  const cats = ['Tout', ...new Set(state.produits.map((p) => p.categorie || 'Autre'))];
-  const visible = state.produits.filter((p) =>
-    (state.cat === 'Tout' || (p.categorie || 'Autre') === state.cat) &&
-    p.nom.toLowerCase().includes(state.search.toLowerCase())
-  );
-  const entries = Object.entries(state.cart).filter(([, q]) => q > 0);
-  const total = entries.reduce((s, [id, q]) => {
-    const p = state.produits.find((x) => x.id === id);
-    return s + (p ? Number(p.prixVente || 0) * q : 0);
-  }, 0);
-
-  appEl.innerHTML = `
-    ${entries.length ? `
-      <div class="stickyCart">
-        <div class="row"><b>🧺 Panier (${entries.reduce((s,[,q])=>s+q,0)})</b><b style="font-size:20px">${F(total)}</b></div>
-        <div class="payGrid">
-          ${[['especes','💵 Espèces'],['flooz','🟡 Flooz'],['tmoney','🔵 T-Money'],['dette','📒 Crédit']].map(([k,lbl]) =>
-            `<div class="payOpt ${state.payMode === k ? 'on' : ''}" onclick="state.payMode='${k}';drawPOS()">${lbl}</div>`
-          ).join('')}
-        </div>
-        ${state.payMode === 'dette' ? `<select id="clientSelect" style="margin-bottom:8px"><option value="">Choisir un client</option>${state.clients.map((c) => `<option value="${esc(c.id)}">${esc(c.nom)}</option>`).join('')}</select>` : ''}
-        <button class="green full" onclick="checkoutSale()">✓ Valider la vente · ${F(total)}</button>
-      </div>
-    ` : ''}
-    <input placeholder="Rechercher un produit..." value="${esc(state.search)}" oninput="state.search=this.value;drawPOS()">
-    <div class="chips">${cats.map((c) => `<span class="chip ${state.cat === c ? 'on' : ''}" onclick="state.cat='${esc(c)}';drawPOS()">${esc(c)}</span>`).join('')}</div>
-    <div class="prodGrid">
-      ${visible.map((p) => `
-        <div class="prodCard">
-          <div class="prodThumb">${p.photo ? `<img src="${p.photo}">` : '📦'}</div>
-          <b>${esc(p.nom)}</b>
-          <div style="color:var(--p1);font-weight:800">${F(p.prixVente)}</div>
-          <div class="muted">Stock : ${Number(p.quantite || 0)}</div>
-          <button class="plusBtn" onclick="addCart('${esc(p.id)}')">+</button>
-        </div>
-      `).join('')}
-    </div>
-  `;
-}
-
-function addCart(id) {
-  const p = state.produits.find((x) => x.id === id);
-  if (!p) return;
-  const next = (state.cart[id] || 0) + 1;
-  if (next > Number(p.quantite || 0)) return alert('Stock insuffisant.');
-  state.cart[id] = next;
-  drawPOS();
-}
-
-async function checkoutSale() {
-  const entries = Object.entries(state.cart).filter(([, q]) => q > 0);
-  if (!entries.length) return;
-  let client = null;
-  if (state.payMode === 'dette') {
-    const cid = document.getElementById('clientSelect')?.value;
-    client = state.clients.find((c) => c.id === cid);
-    if (!client) return alert('Choisis un client pour le crédit.');
-  }
-
-  const code = await nextCode('VTE');
-  let total = 0;
-  const items = [];
-
-  await db.runTransaction(async (tx) => {
-    const reads = [];
-    for (const [pid, qty] of entries) {
-      const ref = colRef('produits').doc(pid);
-      const snap = await tx.get(ref);
-      if (!snap.exists) throw new Error('Produit introuvable.');
-      const data = snap.data();
-      if (Number(data.quantite || 0) < qty) throw new Error(`Stock insuffisant pour ${data.nom}.`);
-      reads.push({ ref, data, qty });
-      total += Number(data.prixVente || 0) * qty;
-      items.push({ produitId: pid, produit: data.nom, quantite: qty, prix: Number(data.prixVente || 0) });
-    }
-    for (const r of reads) {
-      tx.update(r.ref, { quantite: Number(r.data.quantite || 0) - r.qty });
-    }
-    const saleRef = colRef('ventes').doc();
-    tx.set(saleRef, {
-      numero: code, items, total, paiement: state.payMode,
-      client: client ? client.nom : '', clientId: client ? client.id : '',
-      vendeur: state.profile.nom, statut: 'valide', date: Date.now()
-    });
-    if (client) {
-      const debtRef = colRef('dettes').doc();
-      tx.set(debtRef, {
-        client: client.nom, clientId: client.id, numero: code,
-        montantInitial: total, montantDu: total, date: Date.now()
-      });
-    }
-  });
-
-  state.cart = {};
-  await logActivity(`${state.profile.nom} a encaissé ${F(total)} (${state.payMode}) · ${code}`, 'vente');
-  appEl.innerHTML = `<div class="card" style="text-align:center"><div class="okPop">✓</div><h2>Vente enregistrée</h2><div class="bigNum">${F(total)}</div><div class="muted">${code}</div><button class="full" onclick="renderVendorPOS()">Nouvelle vente</button></div>`;
-}
-
-async function renderDebts() {
-  if (state.role === 'patron') patronTabs('home');
-  else vendorTabs('debts');
-  const [dettes, clients] = await Promise.all([getCol('dettes'), getCol('clients')]);
+async function patronDettes() {
+  const [dettes, clients] = await Promise.all([tout('dettes'), tout('clients')]);
   const map = {};
-  dettes.filter((d) => Number(d.montantDu || 0) > 0).forEach((d) => {
+  dettes.filter((d) => Number(d.montantDu||0) > 0).forEach((d) => {
     const k = d.clientId || d.client;
     map[k] = map[k] || { client: d.client, clientId: d.clientId, total: 0, oldest: d.date };
-    map[k].total += Number(d.montantDu || 0);
+    map[k].total += Number(d.montantDu||0);
     map[k].oldest = Math.min(map[k].oldest, d.date);
   });
-  const list = Object.values(map);
-  const sum = list.reduce((s, x) => s + x.total, 0);
+  app.innerHTML = `<div class="card mainCard"><b>📒 Dettes clients</b></div>` + Object.values(map).map((d) => {
+    const c = clients.find((x) => x.id === d.clientId) || {};
+    const tel = String(c.tel||'').replace(/\D/g,'');
+    const j = Math.floor((Date.now()-d.oldest)/86400000);
+    const msg = encodeURIComponent(`Bonjour ${d.client}, dette de ${F(d.total)} chez ${boutique.nom}.`);
+    return `<div class="card"><div class="row"><b>${esc(d.client)}</b><span class="badge ${j>=7?'bBad':'bWarn'}">${j} j</span></div><div style="font-weight:900;margin:6px 0">${F(d.total)}</div><button class="green full" onclick="${tel?`window.open('https://wa.me/${tel}?text=${msg}')`:`alert('Pas de numéro')`}">💬 Relancer WhatsApp</button></div>`;
+  }).join('');
+}
+async function patronSoir() {
+  setNav([['accueil','Accueil','patronAccueil(0)'],['ventes','Ventes','patronSoir()'],['stock','Stock','patronStock()'],['secu','Sécurité','patronSecu()']], 1);
+  const vJ = (await tout('ventes')).filter((v) => v.statut !== 'supprimee' && v.date >= jour());
+  const total = vJ.reduce((s, v) => s + Number(v.total||0), 0);
+  const txt = `Gestion - ${boutique.nom}\nRésumé du ${new Date().toLocaleDateString('fr-FR')}\nVentes : ${F(total)} (${vJ.length})`;
+  app.innerHTML = `<div class="card mainCard"><div class="muted">Résumé du soir</div><div class="big">${F(total)}</div><div class="wa">${esc(txt)}</div><button class="green full" style="margin-top:10px" onclick="window.open('https://wa.me/?text='+encodeURIComponent(${JSON.stringify(txt)}))">💬 Partager WhatsApp</button></div>`;
+}
+async function patronSecu() {
+  setNav([['accueil','Accueil','patronAccueil(0)'],['ventes','Ventes','patronSoir()'],['stock','Stock','patronStock()'],['secu','Sécurité','patronSecu()']], 3);
+  const acts = (await tout('activites')).sort((a,b) => b.date - a.date).slice(0, 20);
+  app.innerHTML = `<div class="card mainCard"><b>🛡️ Journal d'activités</b></div>` + acts.map((a) => `<div class="card"><div class="row"><span style="font-size:13px">${esc(a.texte)}</span><span class="badge ${a.type==='alerte'?'bBad':'bP'}">${esc(a.type||'info')}</span></div><div class="muted">${fmt(a.date)}</div></div>`).join('');
+}
 
-  appEl.innerHTML = `
-    <div class="heroCard"><div class="muted">Total dettes clients</div><div class="bigNum">${F(sum)}</div></div>
-    ${list.map((d) => {
-      const c = clients.find((x) => x.id === d.clientId) || {};
-      const tel = String(c.tel || '').replace(/\D/g, '');
-      const days = Math.floor((Date.now() - d.oldest) / 86400000);
-      const msg = encodeURIComponent(`Bonjour ${d.client}, dette de ${F(d.total)} chez ${state.boutique.nom}. Merci de passer régler.`);
-      return `
-        <div class="card">
-          <div class="row"><b>${esc(d.client)}</b><span class="badge ${days >= 7 ? 'bBad' : 'bWarn'}">${days} j</span></div>
-          <div style="font-size:20px;font-weight:900;margin:6px 0">${F(d.total)}</div>
-          <button class="green full" onclick="${tel ? `window.open('https://wa.me/${tel}?text=${msg}')` : `alert('Numéro absent')`}">💬 Relancer via WhatsApp</button>
-        </div>
-      `;
-    }).join('') || '<div class="card">Aucune dette active.</div>'}
+/* VENDEUR */
+async function vendeurVendre() {
+  setHeader(salutation() + ', ' + moi.nom, "Caisse & encaissement rapide", boutique.ville || 'Lomé, Togo', moi.nom, true);
+  setNav([['ventes','Ventes','vendeurVendre()'],['stock','Stock','vendeurStock()'],['caisse','Clôture','vendeurCloture()']], 0);
+  [_produits, _clients] = await Promise.all([tout('produits'), tout('clients')]);
+  drawVente();
+}
+function drawVente() {
+  const cats = ['Tout', ...new Set(_produits.map((p) => p.categorie || 'Autre'))];
+  const vis = _produits.filter((p) => (_cat === 'Tout' || (p.categorie||'Autre') === _cat) && p.nom.toLowerCase().includes(_rech.toLowerCase()));
+  const entries = Object.entries(_panier).filter(([,q]) => q > 0);
+  const total = entries.reduce((s,[id,q]) => { const p = _produits.find((x)=>x.id===id); return s + (p ? Number(p.prixVente||0)*q : 0); }, 0);
+  app.innerHTML = `
+    ${entries.length ? `<div class="cartBox"><div class="row"><b>🧺 Panier (${entries.reduce((s,[,q])=>s+q,0)})</b><b>${F(total)}</b></div>
+      <div class="payGrid">${[['especes','💵 Espèces'],['flooz','🟡 Flooz'],['tmoney','🔵 T-Money'],['dette','📒 Crédit']].map(([k,l])=>`<div class="pay ${_paiement===k?'on':''}" onclick="_paiement='${k}';drawVente()">${l}</div>`).join('')}</div>
+      ${_paiement==='dette'?`<select id="sClient" style="margin-bottom:8px"><option value="">Choisir client</option>${_clients.map((c)=>`<option value="${esc(c.id)}">${esc(c.nom)}</option>`).join('')}</select>`:''}
+      <button class="green full" onclick="validerVente()">✓ Valider · ${F(total)}</button></div>` : ''}
+    <div class="card mainCard" style="padding:10px"><input placeholder="🔍 Rechercher..." value="${esc(_rech)}" oninput="_rech=this.value;drawVente()"></div>
+    <div class="chips">${cats.map((c)=>`<span class="chip ${_cat===c?'on':''}" onclick="_cat='${esc(c)}';drawVente()">${esc(c)}</span>`).join('')}</div>
+    <div class="prodGrid">${vis.map((p)=>`<div class="prod"><div class="thumb">${p.photo?`<img src="${p.photo}">`:'📦'}</div><b>${esc(p.nom)}</b><div style="color:var(--p1);font-weight:800">${F(p.prixVente)}</div><div class="muted">Stock : ${p.quantite}</div><button class="addBtn" onclick="addPanier('${esc(p.id)}')">+</button></div>`).join('')}</div>
   `;
 }
-
-async function renderClosing() {
-  vendorTabs('close');
-  const ventes = await getCol('ventes');
-  const today = startOfDay(0);
-  const mine = ventes.filter((v) => v.statut !== 'supprimee' && v.date >= today && v.vendeur === state.profile.nom);
-  const cashExpected = mine.filter((v) => v.paiement === 'especes').reduce((s, v) => s + Number(v.total || 0), 0) + Number(state.boutique.fondCaisse || 0);
-  const momoExpected = mine.filter((v) => ['flooz', 'tmoney'].includes(v.paiement)).reduce((s, v) => s + Number(v.total || 0), 0);
-  state.lastCloture = { cashExpected, momoExpected, totalVentes: mine.reduce((s, v) => s + Number(v.total || 0), 0), nbVentes: mine.length };
-
-  appEl.innerHTML = `
-    <div class="heroCard">
-      <div class="muted">Espèces attendues (incl. fond)</div>
-      <div class="bigNum">${F(cashExpected)}</div>
-      <div class="muted">MoMo attendu : ${F(momoExpected)}</div>
-    </div>
-    <div class="card">
-      <label>Espèces comptées</label>
-      <input id="countedCash" type="number" oninput="checkDiff()">
-      <div id="diffBox" style="margin:10px 0"></div>
-      <label>Justification (obligatoire si écart)</label>
-      <textarea id="justif" rows="3"></textarea>
-      <button class="full" onclick="submitClosing()">Valider et clôturer</button>
-    </div>
-  `;
+function addPanier(id) {
+  const p = _produits.find((x) => x.id === id);
+  const q = (_panier[id] || 0) + 1;
+  if (!p || q > Number(p.quantite || 0)) return alert('Stock insuffisant');
+  _panier[id] = q; drawVente();
 }
-
-function checkDiff() {
-  const counted = Number(document.getElementById('countedCash').value || 0);
-  const diff = counted - state.lastCloture.cashExpected;
-  document.getElementById('diffBox').innerHTML = diff === 0
-    ? '<span class="badge bOk">✓ Caisse juste (0 FCFA)</span>'
-    : `<span class="badge bBad">⚠️ Écart : ${F(diff)}</span>`;
-}
-
-async function submitClosing() {
-  const raw = document.getElementById('countedCash').value;
-  if (raw === '') return alert('Saisis les espèces comptées.');
-  const counted = Number(raw);
-  const diff = counted - state.lastCloture.cashExpected;
-  const justif = document.getElementById('justif').value.trim();
-  if (diff !== 0 && !justif) return alert('Justification obligatoire en cas d’écart.');
-
-  const code = await nextCode('CLO');
-  await colRef('clotures').add({
-    numero: code, vendeur: state.profile.nom,
-    especesAttendues: state.lastCloture.cashExpected,
-    especesComptees: counted, ecart: diff, justification: justif,
-    totalVentes: state.lastCloture.totalVentes, nbVentes: state.lastCloture.nbVentes,
-    date: Date.now()
+async function validerVente() {
+  const entries = Object.entries(_panier).filter(([,q]) => q > 0);
+  if (!entries.length) return;
+  let client = null;
+  if (_paiement === 'dette') {
+    const cid = document.getElementById('sClient')?.value;
+    client = _clients.find((c) => c.id === cid);
+    if (!client) return alert('Choisis le client');
+  }
+  const num = await numero('VTE');
+  let total = 0;
+  await db.runTransaction(async (t) => {
+    const reads = [];
+    for (const [pid, q] of entries) {
+      const ref = col('produits').doc(pid), snap = await t.get(ref);
+      const d = snap.data();
+      if (!d || Number(d.quantite||0) < q) throw new Error('Stock insuffisant');
+      total += Number(d.prixVente||0) * q;
+      reads.push({ ref, qte: Number(d.quantite||0) - q });
+    }
+    reads.forEach((r) => t.update(r.ref, { quantite: r.qte }));
+    const vRef = col('ventes').doc();
+    t.set(vRef, { numero: num, total, paiement: _paiement, client: client?client.nom:'', clientId: client?client.id:'', vendeur: moi.nom, statut: 'valide', date: Date.now() });
+    if (client) t.set(col('dettes').doc(), { client: client.nom, clientId: client.id, numero: num, montantInitial: total, montantDu: total, date: Date.now() });
   });
-  await logActivity(`Clôture ${code} par ${state.profile.nom} · écart ${F(diff)}`, diff === 0 ? 'info' : 'alerte');
-  alert(`Clôture ${code} enregistrée.`);
-  renderVendorPOS();
+  _panier = {};
+  await activite(moi.nom + ' a vendu ' + F(total) + ' (' + _paiement + ')', 'vente');
+  alert('Vente enregistrée · ' + num);
+  vendeurVendre();
+}
+async function vendeurStock() {
+  setNav([['ventes','Ventes','vendeurVendre()'],['stock','Stock','vendeurStock()'],['caisse','Clôture','vendeurCloture()']], 1);
+  const ps = await tout('produits');
+  app.innerHTML = `<div class="prodGrid mainCard">` + ps.map((p) => `<div class="prod"><div class="thumb">${p.photo?`<img src="${p.photo}">`:'📦'}</div><b>${esc(p.nom)}</b><div class="muted">Stock : ${p.quantite}</div></div>`).join('') + '</div>';
+}
+async function vendeurCloture() {
+  setNav([['ventes','Ventes','vendeurVendre()'],['stock','Stock','vendeurStock()'],['caisse','Clôture','vendeurCloture()']], 2);
+  const mes = (await tout('ventes')).filter((v) => v.statut !== 'supprimee' && v.date >= jour() && v.vendeur === moi.nom);
+  const attendu = mes.filter((v) => v.paiement === 'especes').reduce((s, v) => s + Number(v.total||0), 0) + Number(boutique.fondCaisse||0);
+  _clot = { attendu, totalVentes: mes.reduce((s,v)=>s+Number(v.total||0),0), nbVentes: mes.length };
+  app.innerHTML = `<div class="card mainCard"><div class="muted">Espèces attendues</div><div class="big">${F(attendu)}</div>
+    <label>Espèces comptées</label><input id="cCpt" type="number">
+    <label>Justification (si écart)</label><textarea id="cJust" rows="2"></textarea>
+    <button class="full" style="margin-top:12px" onclick="validerCloture()">Fermer la caisse</button></div>`;
+}
+async function validerCloture() {
+  const raw = document.getElementById('cCpt').value;
+  if (raw === '') return alert('Saisis le montant');
+  const cpt = Number(raw), ecart = cpt - _clot.attendu, just = document.getElementById('cJust').value.trim();
+  if (ecart !== 0 && !just) return alert('Justification obligatoire');
+  const num = await numero('CLO');
+  await col('clotures').add({ numero: num, vendeur: moi.nom, especesAttendues: _clot.attendu, especesComptees: cpt, ecart, justification: just, totalVentes: _clot.totalVentes, nbVentes: _clot.nbVentes, date: Date.now() });
+  await activite(moi.nom + ' clôture ' + num + ' · écart ' + F(ecart), ecart === 0 ? 'info' : 'alerte');
+  alert('Clôture enregistrée · ' + num);
+  vendeurVendre();
 }
 
-renderLogin();
+pageConnexion();
 </script>
 </body>
 </html>
