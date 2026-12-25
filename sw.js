@@ -1,33 +1,40 @@
-const CACHE_NAME = 'gestion-v2';
-const ASSETS = ['./', './index.html'];
+var CACHE = 'gestion-togo-v1';
+var FICHIERS = ['./', './index.html'];
 
-self.addEventListener('install', (e) => {
+self.addEventListener('install', function(e) {
   e.waitUntil(
-    caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE).then(function(cache) {
+      return cache.addAll(FICHIERS);
+    }).then(function() { return self.skipWaiting(); })
   );
 });
 
-self.addEventListener('activate', (e) => {
+self.addEventListener('activate', function(e) {
   e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys().then(function(noms) {
+      return Promise.all(noms.map(function(nom) {
+        if (nom !== CACHE) return caches.delete(nom);
+      }));
+    }).then(function() { return self.clients.claim(); })
   );
 });
 
-self.addEventListener('fetch', (e) => {
+self.addEventListener('fetch', function(e) {
   if (e.request.method !== 'GET') return;
-  const u = new URL(e.request.url);
-  if (u.origin !== location.origin) return;
+  if (e.request.url.indexOf('firestore.googleapis.com') > -1) return;
+  if (e.request.url.indexOf('googleapis.com') > -1) return;
+
   e.respondWith(
-    caches.match(e.request).then((cached) =>
-      fetch(e.request).then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
-        }
-        return res;
-      }).catch(() => cached) || cached
-    )
+    fetch(e.request).then(function(reponse) {
+      var copie = reponse.clone();
+      caches.open(CACHE).then(function(cache) {
+        cache.put(e.request, copie);
+      });
+      return reponse;
+    }).catch(function() {
+      return caches.match(e.request).then(function(cache) {
+        return cache || caches.match('./index.html');
+      });
+    })
   );
 });
