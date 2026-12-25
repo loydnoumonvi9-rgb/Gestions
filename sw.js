@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gestion-v1';
+const CACHE_NAME = 'gestion-v2';
 const ASSETS = ['./', './index.html'];
 
 self.addEventListener('install', (e) => {
