@@ -8,29 +8,18 @@
   <title>Gestion — Contrôle et Gestion</title>
   <style>
     :root {
-      --bg: #f3f8f5;
-      --surface: #ffffff;
-      --surface-soft: #eaf5ef;
-      --border: #d7e6de;
-      --text: #10231c;
-      --muted: #5a6d65;
-      --green: #0f9d58;
-      --green-dark: #0a7a43;
-      --blue: #1a73e8;
-      --amber: #d97706;
-      --danger: #dc2626;
-      --radius: 16px;
+      --bg: #f3f8f5; --surface: #ffffff; --surface-soft: #eaf5ef; --border: #d7e6de;
+      --text: #10231c; --muted: #5a6d65; --green: #0f9d58; --green-dark: #0a7a43;
+      --blue: #1a73e8; --amber: #d97706; --danger: #dc2626; --radius: 16px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: linear-gradient(180deg, #e7f5ee 0%, var(--bg) 35%, #f8fbf9 100%);
-      color: var(--text);
-      min-height: 100vh;
+      color: var(--text); min-height: 100vh;
     }
     .hidden { display: none !important; }
-    .container { max-width: 520px; margin: 0 auto; padding: 14px 14px 96px; }
+    .container { max-width: 520px; margin: 0 auto; padding: 12px 14px 96px; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
@@ -51,16 +40,14 @@
     .logo-g {
       width: 40px; height: 40px; border-radius: 12px;
       background: linear-gradient(135deg, var(--green), #057a55);
-      color: #fff; font-weight: 900; font-size: 22px;
-      display: grid; place-items: center; flex-shrink: 0;
+      color: #fff; font-weight: 900; font-size: 22px; display: grid; place-items: center;
     }
     .title { font-weight: 800; font-size: 16px; line-height: 1.1; }
     .subtitle { font-size: 12px; color: var(--muted); }
 
     button {
-      border: 0; border-radius: 12px; padding: 11px 14px;
-      font-weight: 700; font-size: 14px; cursor: pointer;
-      background: var(--green); color: #fff;
+      border: 0; border-radius: 12px; padding: 11px 14px; font-weight: 700; font-size: 14px;
+      cursor: pointer; background: var(--green); color: #fff;
     }
     button:hover { background: var(--green-dark); }
     button.secondary { background: #fff; color: var(--text); border: 1px solid var(--border); }
@@ -69,8 +56,8 @@
     button.sm { padding: 7px 10px; font-size: 12px; border-radius: 10px; }
 
     .pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px;
+      border-radius: 999px; font-size: 11px; font-weight: 700;
       background: var(--surface-soft); color: var(--green-dark);
     }
     .pill.warn { background: #fef3c7; color: #92400e; }
@@ -87,7 +74,7 @@
       color: #fff; border-radius: 18px; padding: 14px; margin-bottom: 12px;
     }
     .avatar {
-      width: 40px; height: 40px; border-radius: 999px;
+      width: 42px; height: 42px; border-radius: 999px;
       background: #dcfce7; color: var(--green-dark); font-weight: 900;
       display: grid; place-items: center; flex-shrink: 0;
     }
@@ -124,19 +111,20 @@
 
     .item-card { border: 1px solid var(--border); border-radius: 14px; padding: 11px; background: #fff; margin-bottom: 8px; }
     .item-card.late { border-color: #fca5a5; background: #fff8f8; }
-    .confirm-badge { width: 62px; height: 62px; border-radius: 999px; margin: 0 auto 10px; background: #dcfce7; color: var(--green); display: grid; place-items: center; font-size: 30px; font-weight: 900; }
+    .confirm-badge { width: 64px; height: 64px; border-radius: 999px; margin: 0 auto 10px; background: #dcfce7; color: var(--green); display: grid; place-items: center; font-size: 32px; font-weight: 900; }
     .wa-box { background: #e7f8ee; border: 1px solid #86efac; border-radius: 12px; padding: 10px; font-size: 13px; margin-top: 10px; }
 
+    /* Menus du bas avec icônes textuelles (fidèles aux captures) */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
       background: #fff; border-top: 1px solid var(--border);
       display: flex; justify-content: space-around; padding: 6px 4px;
     }
     .nav-btn {
-      background: transparent; color: var(--muted); font-size: 11px; padding: 6px 8px;
-      display: flex; flex-direction: column; align-items: center; gap: 3px; border-radius: 10px;
+      background: transparent; color: var(--muted); font-size: 11px; padding: 6px 6px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; border-radius: 10px;
     }
-    .nav-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .nav-ico { font-size: 14px; line-height: 1; font-weight: 800; }
     .nav-btn.active { color: var(--green); background: #eefaf3; }
 
     .toast {
@@ -144,10 +132,7 @@
       background: #10231c; color: #fff; padding: 10px 16px; border-radius: 999px;
       font-size: 13px; font-weight: 700; z-index: 60;
     }
-    @media print {
-      .topbar, .bottom-nav, #toast, .no-print { display: none !important; }
-      body { background: #fff; }
-    }
+    @media print { .topbar, .bottom-nav, #toast, .no-print { display: none !important; } body { background: #fff; } }
   </style>
 </head>
 <body>
@@ -162,6 +147,7 @@
         </div>
       </div>
       <div class="row">
+        <span id="liveAlertBadge" class="pill err hidden">0</span>
         <button id="installAppBtn" type="button" class="sm grad hidden">Installer</button>
         <button id="logoutBtn" type="button" class="sm secondary hidden">Quitter</button>
       </div>
@@ -169,14 +155,7 @@
   </header>
 
   <main class="container">
-    <div id="iosInstallHint" class="card hidden no-print" style="background:#eefaf3;border-color:#86efac;">
-      <div class="between">
-        <span style="font-size:12px;font-weight:700;">iPhone / Safari : Partager → Sur l'écran d'accueil</span>
-        <button type="button" class="sm secondary" id="closeIosHint">OK</button>
-      </div>
-    </div>
-
-    <!-- CONNEXION UNIQUE -->
+    <!-- CONNEXION -->
     <section id="authView" class="card" style="margin-top:16px;">
       <h2 style="margin:0 0 4px;">Connexion</h2>
       <div class="subtitle" style="margin-bottom:12px;">Redirection automatique selon votre rôle</div>
@@ -204,16 +183,15 @@
       <div class="card"><h3 style="margin:0 0 8px;">Boutiques</h3><div id="saShopsList"></div></div>
     </section>
 
-    <!-- ================= VUE VENDEUR (MANAGER) ================= -->
+    <!-- ================= VENDEUR (Captures 3 & 9) ================= -->
     <section id="managerView" class="hidden">
-      <!-- Caisse Vendeur -->
-      <div id="mgrPosTab">
+      <div id="mgrHomeTab">
         <div class="hero-green between">
           <div class="row">
-            <div class="avatar" id="mgrAvatar">V</div>
+            <div class="avatar" id="mgrAvatar">A</div>
             <div>
               <div style="font-size:11px;opacity:.9;">Bonjour 👋</div>
-              <div id="mgrName" style="font-weight:800;font-size:17px;">Vendeur</div>
+              <div id="mgrName" style="font-weight:800;font-size:17px;">Aïcha</div>
               <div id="mgrShop" style="font-size:12px;opacity:.9;">Boutique</div>
             </div>
           </div>
@@ -246,21 +224,22 @@
           </div>
           <button id="validateSaleBtn" style="width:100%;">Valider la vente ✓</button>
         </div>
-
-        <div class="card">
-          <div class="between" style="margin-bottom:6px;"><strong>Ventes du jour</strong><span class="pill warn">Demande annulation</span></div>
-          <div id="mgrSalesList"></div>
-        </div>
       </div>
 
-      <!-- Clôture Vendeur -->
+      <div id="mgrProductsTab" class="hidden">
+        <div class="card"><h3 style="margin:0 0 8px;">Stock disponible (lecture seule)</h3><div id="mgrStockList"></div></div>
+      </div>
+
+      <div id="mgrSalesTab" class="hidden">
+        <div class="card"><h3 style="margin:0 0 8px;">Mes ventes du jour</h3><div id="mgrSalesList"></div></div>
+      </div>
+
       <div id="mgrCloseTab" class="hidden">
         <form id="mgrCloseForm" class="card">
-          <h3 style="margin:0 0 8px;">Clôture de la journée</h3>
-          <div class="between subtitle" style="margin-bottom:8px;">
-            <span id="mgrExpCash">Espèces attendues : 0 F</span>
-            <span id="mgrExpMomo">MoMo : 0 F</span>
-          </div>
+          <h3 style="margin:0 0 6px;">Clôture de la journée</h3>
+          <div class="item-card between"><span class="subtitle">Espèces attendues</span><strong id="mgrExpCash">0 FCFA</strong></div>
+          <div class="item-card between"><span class="subtitle">Flooz & T-Money attendus</span><strong id="mgrExpMomo">0 FCFA</strong></div>
+          <div class="item-card between"><span class="subtitle">Crédits accordés</span><strong id="mgrExpCredit">0 FCFA</strong></div>
           <label>Espèces comptées (FCFA)</label>
           <input id="mgrCountedCash" type="number" required style="margin-bottom:8px;" />
           <label>Photo tiroir-caisse (compressée auto)</label>
@@ -271,9 +250,8 @@
       </div>
     </section>
 
-    <!-- ================= VUE PATRON (OWNER) ================= -->
+    <!-- ================= PATRON (Captures 1, 2, 4, 5, 6, 10) ================= -->
     <section id="ownerView" class="hidden">
-      <!-- Accueil Patron -->
       <div id="ownHomeTab">
         <div class="hero-green between">
           <div class="row">
@@ -306,23 +284,26 @@
           <div class="kpi-box"><div class="subtitle">Dettes</div><strong id="ownDebtExp">0 F</strong></div>
         </div>
 
-        <div class="card">
-          <h3 style="margin:0 0 8px;">Demandes d'annulation</h3>
-          <div id="ownCancelList"></div>
-        </div>
+        <div class="card"><h3 style="margin:0 0 8px;">Demandes d'annulation</h3><div id="ownCancelList"></div></div>
+        <div class="card"><div class="between" style="margin-bottom:8px;"><strong>Activité en direct</strong><span class="pill">Alerte vente</span></div><div id="ownFeedList"></div></div>
+        <div class="card"><div class="between"><strong>Ventes par heure</strong><span class="subtitle">Aujourd'hui</span></div><div id="ownHourBars" class="bars"></div></div>
+      </div>
 
+      <div id="ownSalesTab" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 8px;">Activité en direct</h3>
-          <div id="ownFeedList"></div>
-        </div>
-
-        <div class="card">
-          <div class="between"><strong>Ventes par heure</strong><span class="subtitle">Aujourd'hui</span></div>
-          <div id="ownHourBars" class="bars"></div>
+          <div class="between" style="margin-bottom:8px;"><strong>Résumé du soir</strong><span class="pill">Aujourd'hui</span></div>
+          <div id="evStaffList"></div>
+          <div class="subtitle" style="margin:10px 0 6px;"><strong>Produits presque finis</strong></div>
+          <div id="evLowStock"></div>
+          <div class="subtitle" style="margin:10px 0 4px;"><strong>Ventes de la semaine</strong></div>
+          <div id="evWeekBars" class="bars"></div>
+          <div class="row no-print" style="margin-top:12px;">
+            <button type="button" id="exportPdfBtn" style="flex:1;">Exporter PDF</button>
+            <button type="button" class="secondary" id="shareWaBtn" style="flex:1;">Partager WhatsApp</button>
+          </div>
         </div>
       </div>
 
-      <!-- Stock Patron (Onboarding + Ajout 3 étapes + Entrée Stock + Confirmation) -->
       <div id="ownStockTab" class="hidden">
         <div class="chips">
           <button class="chip active" data-st="stIn">Entrée Stock</button>
@@ -334,7 +315,6 @@
           <form id="stockInForm" class="card">
             <h3 style="margin:0 0 8px;">Entrée de stock (Bon de livraison)</h3>
             <label>Fournisseur</label><input id="supName" required placeholder="Société Faso Ciment SARL" style="margin-bottom:8px;" />
-            <label>Contact</label><input id="supPhone" placeholder="+228 90 00 00 00" style="margin-bottom:8px;" />
             <label>Produit</label><select id="supProdSelect" style="margin-bottom:8px;"></select>
             <div class="grid-2" style="margin-bottom:8px;">
               <div><label>Qté bon</label><input id="supQtyDoc" type="number" min="1" required /></div>
@@ -408,24 +388,12 @@
         </div>
       </div>
 
-      <!-- Résumé du soir Patron -->
-      <div id="ownEveningTab" class="hidden">
-        <div class="card">
-          <div class="between" style="margin-bottom:8px;"><strong>Résumé du soir</strong><span class="pill">Aujourd'hui</span></div>
-          <div id="evStaffList"></div>
-          <div class="subtitle" style="margin:10px 0 6px;"><strong>Produits presque finis</strong></div>
-          <div id="evLowStock"></div>
-          <div class="subtitle" style="margin:10px 0 4px;"><strong>Ventes de la semaine</strong></div>
-          <div id="evWeekBars" class="bars"></div>
-          <div class="row no-print" style="margin-top:12px;">
-            <button type="button" id="exportPdfBtn" style="flex:1;">Exporter PDF</button>
-            <button type="button" class="secondary" id="shareWaBtn" style="flex:1;">Partager WhatsApp</button>
-          </div>
-        </div>
+      <div id="ownSecurityTab" class="hidden">
+        <div class="card"><h3 style="margin:0 0 8px;">Journal anti-fraude & clôtures</h3><div id="ownClosuresList"></div></div>
       </div>
     </section>
 
-    <!-- ================= DETTES PARTAGÉES (PATRON & VENDEUR) ================= -->
+    <!-- DETTES PARTAGÉES (Captures 7 & 8) -->
     <section id="debtsView" class="hidden">
       <div class="hero-green">
         <div style="font-size:11px;opacity:.9;">TOTAL DES DETTES</div>
@@ -461,33 +429,22 @@
     </section>
   </main>
 
-  <!-- MENU BAS VENDEUR -->
+  <!-- MENU DU BAS VENDEUR (Capture 3 + Clôture Capture 9) -->
   <nav id="mgrNav" class="bottom-nav hidden no-print">
-    <button class="nav-btn active" data-mgr="mgrPosTab">
-      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>Caisse
-    </button>
-    <button class="nav-btn" data-mgr="debtsView">
-      <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/></svg>Dettes
-    </button>
-    <button class="nav-btn" data-mgr="mgrCloseTab">
-      <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Clôture
-    </button>
+    <button class="nav-btn active" data-mgr="mgrHomeTab"><span class="nav-ico">⌂</span>Accueil</button>
+    <button class="nav-btn" data-mgr="mgrProductsTab"><span class="nav-ico">⊞</span>Produits</button>
+    <button class="nav-btn" data-mgr="mgrSalesTab"><span class="nav-ico">▮</span>Ventes</button>
+    <button class="nav-btn" data-mgr="debtsView"><span class="nav-ico">💳</span>Dettes</button>
+    <button class="nav-btn" data-mgr="mgrCloseTab"><span class="nav-ico">🔒</span>Clôture</button>
   </nav>
 
-  <!-- MENU BAS PATRON -->
+  <!-- MENU DU BAS PATRON (Captures 4 & 10) -->
   <nav id="ownNav" class="bottom-nav hidden no-print">
-    <button class="nav-btn active" data-own="ownHomeTab">
-      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Accueil
-    </button>
-    <button class="nav-btn" data-own="ownStockTab">
-      <svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>Stock
-    </button>
-    <button class="nav-btn" data-own="debtsView">
-      <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/></svg>Dettes
-    </button>
-    <button class="nav-btn" data-own="ownEveningTab">
-      <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>Soir
-    </button>
+    <button class="nav-btn active" data-own="ownHomeTab"><span class="nav-ico">⌂</span>Accueil</button>
+    <button class="nav-btn" data-own="ownSalesTab"><span class="nav-ico">▮</span>Ventes</button>
+    <button class="nav-btn" data-own="ownStockTab"><span class="nav-ico">📦</span>Stock</button>
+    <button class="nav-btn" data-own="debtsView"><span class="nav-ico">💳</span>Dettes</button>
+    <button class="nav-btn" data-own="ownSecurityTab"><span class="nav-ico">🛡</span>Sécurité</button>
   </nav>
 
   <div id="toast" class="toast hidden"></div>
@@ -498,21 +455,15 @@
     const installBtn = document.getElementById("installAppBtn");
     const INST_KEY = "gestion_pwa_installed_v1";
     const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-    const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
-    function hideInstall() { localStorage.setItem(INST_KEY, "1"); installBtn.classList.add("hidden"); iosInstallHint.classList.add("hidden"); }
+    function hideInstall() { localStorage.setItem(INST_KEY, "1"); installBtn.classList.add("hidden"); }
     if (isStandalone() || localStorage.getItem(INST_KEY) === "1") hideInstall();
-    else if (isIos()) iosInstallHint.classList.remove("hidden");
-    closeIosHint.onclick = () => iosInstallHint.classList.add("hidden");
-
     window.addEventListener("beforeinstallprompt", (e) => {
       if (isStandalone() || localStorage.getItem(INST_KEY) === "1") return;
       e.preventDefault(); deferredPrompt = e; installBtn.classList.remove("hidden");
     });
     installBtn.onclick = async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      deferredPrompt = null;
+      if (!deferredPrompt) return; deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice; deferredPrompt = null;
       if (outcome === "accepted") hideInstall();
     };
     window.addEventListener("appinstalled", hideInstall);
@@ -544,12 +495,12 @@
 
     let profile = null, shopId = null, products = [], sales = [], movements = [], closures = [], cart = [];
     let selectedCat = "all", selectedPay = "cash", debtFilter = "all", debtPay = "cash", activeDebt = null, pPhoto = null, onbMode = "on_sale";
-    let unsubs = [];
+    let unsubs = [], lastSalesCount = null;
 
     const fmt = n => `${Number(n || 0).toLocaleString("fr-FR")} FCFA`;
     const todayKey = () => new Date().toISOString().slice(0, 10);
-    const toast = (m) => { toastEl.textContent = m; toastEl.classList.remove("hidden"); clearTimeout(window._t); window._t = setTimeout(() => toastEl.classList.add("hidden"), 2600); };
     const toastEl = document.getElementById("toast");
+    const toast = (m) => { toastEl.textContent = m; toastEl.classList.remove("hidden"); clearTimeout(window._t); window._t = setTimeout(() => toastEl.classList.add("hidden"), 2800); };
 
     function compress(file, maxW = 600, q = 0.5) {
       return new Promise((res) => {
@@ -582,9 +533,9 @@
     logoutBtn.onclick = () => signOut(auth);
 
     onAuthStateChanged(auth, async (user) => {
-      unsubs.forEach(u => u()); unsubs = [];
+      unsubs.forEach(u => u()); unsubs = []; lastSalesCount = null;
       hideAllViews();
-      if (!user) { logoutBtn.classList.add("hidden"); authView.classList.remove("hidden"); return; }
+      if (!user) { logoutBtn.classList.add("hidden"); liveAlertBadge.classList.add("hidden"); authView.classList.remove("hidden"); return; }
 
       const uSnap = await getDoc(doc(db, "users", user.uid));
       if (!uSnap.exists() || uSnap.data().status === "blocked") { toast("Compte inactif."); await signOut(auth); return; }
@@ -596,7 +547,7 @@
         unsubs.push(onSnapshot(query(collection(db, "shops"), orderBy("createdAt", "desc")), (s) => {
           saShopsList.innerHTML = s.docs.map(d => {
             const x = d.data();
-            return `<div class="item-card between"><div><strong>${x.name}</strong><div class="subtitle">${fmt(x.monthlyFee)}/mois • ${d.id}</div></div><button class="sm ${x.active ? "danger" : ""}" data-t="${d.id}" data-a="${x.active}">${x.active ? "Suspendre" : "Activer"}</button></div>`;
+            return `<div class="item-card between"><div><strong>${x.name}</strong><div class="subtitle">${fmt(x.monthlyFee)}/mois</div></div><button class="sm ${x.active ? "danger" : ""}" data-t="${d.id}" data-a="${x.active}">${x.active ? "Suspendre" : "Activer"}</button></div>`;
           }).join("");
           saShopsList.querySelectorAll("[data-t]").forEach(b => b.onclick = () => updateDoc(doc(db, "shops", b.dataset.t), { active: b.dataset.a !== "true" }));
         }));
@@ -612,31 +563,40 @@
         products = s.docs.map(d => ({ id: d.id, ...d.data() }));
         prodCountPill.textContent = `${products.length} / 30`;
         supProdSelect.innerHTML = products.map(p => `<option value="${p.id}">${p.name} (${p.stock})</option>`).join("");
+        mgrStockList.innerHTML = products.map(p => `<div class="item-card between"><strong>${p.name}</strong><span class="pill ${p.stock <= 0 ? "err" : ""}">Stock: ${p.stock}</span></div>`).join("");
         renderPos(); renderOwner();
       }));
+
       unsubs.push(onSnapshot(query(collection(db, `shops/${shopId}/sales`), orderBy("createdAt", "desc")), (s) => {
-        sales = s.docs.map(d => ({ id: d.id, ...d.data() }));
+        const nextSales = s.docs.map(d => ({ id: d.id, ...d.data() }));
+        // Règle principale : alerter le Patron à chaque nouvelle vente du vendeur
+        if (profile.role === "owner" && lastSalesCount !== null && nextSales.length > lastSalesCount) {
+          const newest = nextSales[0];
+          if (newest && newest.type !== "debt_payment") {
+            toast(`Alerte vente : ${fmt(newest.total)} par ${newest.sellerName || "Vendeur"}`);
+            if (navigator.vibrate) navigator.vibrate(180);
+          }
+        }
+        lastSalesCount = nextSales.length;
+        sales = nextSales;
         renderMgrSales(); renderOwner(); renderDebts();
       }));
+
       unsubs.push(onSnapshot(query(collection(db, `shops/${shopId}/stock_movements`), orderBy("createdAt", "desc")), (s) => {
-        movements = s.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderOwner();
+        movements = s.docs.map(d => ({ id: d.id, ...d.data() })); renderOwner();
       }));
       unsubs.push(onSnapshot(query(collection(db, `shops/${shopId}/daily_closures`), orderBy("createdAt", "desc")), (s) => {
-        closures = s.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderOwner();
+        closures = s.docs.map(d => ({ id: d.id, ...d.data() })); renderOwner();
       }));
 
       if (profile.role === "owner") {
         ownShopName.textContent = profile.shopName;
-        ownerView.classList.remove("hidden"); ownNav.classList.remove("hidden");
-        showOwnerTab("ownHomeTab");
+        ownerView.classList.remove("hidden"); ownNav.classList.remove("hidden"); showOwnerTab("ownHomeTab");
       } else {
         mgrName.textContent = profile.name || profile.email;
-        mgrAvatar.textContent = (profile.name || "V")[0].toUpperCase();
+        mgrAvatar.textContent = (profile.name || "A")[0].toUpperCase();
         mgrShop.textContent = profile.shopName;
-        managerView.classList.remove("hidden"); mgrNav.classList.remove("hidden");
-        showMgrTab("mgrPosTab");
+        managerView.classList.remove("hidden"); mgrNav.classList.remove("hidden"); showMgrTab("mgrHomeTab");
       }
     });
 
@@ -648,16 +608,15 @@
       await signOut(secAuth); e.target.reset(); toast("Boutique & Patron créés.");
     };
 
-    // Navigation stricte
     function showMgrTab(tab) {
-      ["mgrPosTab", "mgrCloseTab"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== tab));
+      ["mgrHomeTab", "mgrProductsTab", "mgrSalesTab", "mgrCloseTab"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== tab));
       debtsView.classList.toggle("hidden", tab !== "debtsView");
       mgrNav.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.mgr === tab));
     }
     mgrNav.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => showMgrTab(b.dataset.mgr));
 
     function showOwnerTab(tab) {
-      ["ownHomeTab", "ownStockTab", "ownEveningTab"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== tab));
+      ["ownHomeTab", "ownSalesTab", "ownStockTab", "ownSecurityTab"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== tab));
       debtsView.classList.toggle("hidden", tab !== "debtsView");
       ownNav.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.own === tab));
     }
@@ -716,7 +675,7 @@
             status: "completed", dateKey: todayKey(), sellerUid: profile.uid, sellerName: profile.name || profile.email, createdAt: serverTimestamp()
           });
         });
-        cart = []; creditName.value = ""; creditPhone.value = ""; renderCart(); toast("Vente validée !");
+        cart = []; creditName.value = ""; creditPhone.value = ""; renderCart(); toast("Vente validée & Patron alerté !");
       } catch (e) { toast(e.message); }
     };
 
@@ -728,7 +687,7 @@
           ${s.status === "completed" ? `<button class="sm secondary" data-req="${s.id}">Demander annulation</button>` : ""}
         </div>`).join("") || `<div class="subtitle">Aucune vente.</div>`;
       mgrSalesList.querySelectorAll("[data-req]").forEach(b => b.onclick = async () => {
-        const reason = prompt("Motif obligatoire de l'annulation :");
+        const reason = prompt("Motif obligatoire :");
         if (!reason || !reason.trim()) return toast("Motif requis.");
         await updateDoc(doc(db, `shops/${shopId}/sales`, b.dataset.req), { status: "cancel_requested", cancelReason: reason.trim() });
         toast("Demande envoyée au Patron.");
@@ -737,19 +696,17 @@
 
     mgrCloseForm.onsubmit = async (e) => {
       e.preventDefault();
-      const today = sales.filter(s => s.dateKey === todayKey() && s.status === "completed" && s.payMethod === "cash");
-      const exp = today.reduce((a, s) => a + Number(s.total || 0), 0);
-      const cnt = Number(mgrCountedCash.value);
-      const gap = cnt - exp;
+      const today = sales.filter(s => s.dateKey === todayKey() && s.status === "completed");
+      const exp = today.filter(s => s.payMethod === "cash").reduce((a, s) => a + Number(s.total || 0), 0);
+      const cnt = Number(mgrCountedCash.value); const gap = cnt - exp;
       const photoBase64 = await compress(mgrClosePhoto.files[0]);
       await addDoc(collection(db, `shops/${shopId}/daily_closures`), { dateKey: todayKey(), expectedCash: exp, countedCash: cnt, gap, photoBase64, closedBy: profile.name || profile.email, createdAt: serverTimestamp() });
       mgrCloseBanner.classList.remove("hidden"); mgrCloseBanner.textContent = `Journée verrouillée • Écart : ${fmt(gap)}`;
     };
 
-    // Stock Patron sous-onglets
+    // Stock Patron
     document.querySelectorAll("[data-st]").forEach(c => c.onclick = () => {
-      document.querySelectorAll("[data-st]").forEach(x => x.classList.remove("active"));
-      c.classList.add("active");
+      document.querySelectorAll("[data-st]").forEach(x => x.classList.remove("active")); c.classList.add("active");
       ["stIn", "stAdd", "stOnb"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== c.dataset.st));
     });
     pPhoto.onchange = async (e) => { pPhoto = await compress(e.target.files[0]); };
@@ -784,29 +741,35 @@
     stockMoreBtn.onclick = () => { stockInForm.reset(); stockConfirmCard.classList.add("hidden"); stockInForm.classList.remove("hidden"); };
     stockDoneBtn.onclick = () => { stockMoreBtn.click(); showOwnerTab("ownHomeTab"); };
 
-    // Patron Dashboard & Annulations & Soir
-    ownVerifyGapBtn.onclick = () => showOwnerTab("ownEveningTab");
+    // Patron Dashboard & Sécurité
+    ownVerifyGapBtn.onclick = () => showOwnerTab("ownSecurityTab");
     function renderOwner() {
       const today = sales.filter(s => s.dateKey === todayKey() && s.status !== "cancelled");
       const total = today.reduce((a, s) => a + Number(s.total || 0), 0);
       const cash = today.filter(s => s.payMethod === "cash").reduce((a, s) => a + Number(s.total || 0), 0);
       const momo = today.filter(s => s.payMethod === "flooz" || s.payMethod === "tmoney").reduce((a, s) => a + Number(s.total || 0), 0);
+      const credit = today.filter(s => s.payMethod === "credit").reduce((a, s) => a + Number(s.total || 0), 0);
       const debts = sales.filter(s => s.payMethod === "credit" && Number(s.creditCustomer?.remaining || 0) > 0).reduce((a, s) => a + Number(s.creditCustomer.remaining || 0), 0);
 
       ownTodaySales.textContent = fmt(total);
       ownSalesMeta.textContent = `${today.length} ventes • Objectif 150 000 FCFA`;
       ownGoalBar.style.width = `${Math.min(100, Math.round((total / 150000) * 100))}%`;
       ownCashExp.textContent = fmt(cash); ownMomoExp.textContent = fmt(momo); ownDebtExp.textContent = fmt(debts);
-      mgrExpCash.textContent = `Espèces attendues : ${fmt(cash)}`; mgrExpMomo.textContent = `MoMo : ${fmt(momo)}`;
+      mgrExpCash.textContent = fmt(cash); mgrExpMomo.textContent = fmt(momo); mgrExpCredit.textContent = fmt(credit);
 
+      const pending = sales.filter(s => s.status === "cancel_requested");
       const lastCl = closures[0];
-      if (lastCl && Number(lastCl.gap) !== 0) {
+      const hasGap = lastCl && Number(lastCl.gap) !== 0;
+      const alertCount = pending.length + (hasGap ? 1 : 0);
+      liveAlertBadge.textContent = alertCount;
+      liveAlertBadge.classList.toggle("hidden", alertCount === 0);
+
+      if (hasGap) {
         ownGapAlert.classList.remove("hidden");
         ownGapTitle.textContent = `Écart ${fmt(lastCl.gap)} (${lastCl.closedBy || "Vendeur"})`;
         ownGapSub.textContent = `Clôture du ${lastCl.dateKey}`;
       } else ownGapAlert.classList.add("hidden");
 
-      const pending = sales.filter(s => s.status === "cancel_requested");
       ownCancelList.innerHTML = pending.map(s => `<div class="item-card between"><div><strong>${fmt(s.total)}</strong><div class="subtitle">${s.cancelReason || "-"}</div></div><div class="row"><button class="sm danger" data-ok="${s.id}">Valider</button><button class="sm secondary" data-no="${s.id}">Refuser</button></div></div>`).join("") || `<div class="subtitle">Aucune demande.</div>`;
       ownCancelList.querySelectorAll("[data-ok]").forEach(b => b.onclick = async () => {
         const s = sales.find(x => x.id === b.dataset.ok);
@@ -818,7 +781,7 @@
       });
       ownCancelList.querySelectorAll("[data-no]").forEach(b => b.onclick = () => updateDoc(doc(db, `shops/${shopId}/sales`, b.dataset.no), { status: "completed" }));
 
-      ownFeedList.innerHTML = [...today.slice(0, 4).map(s => `<div class="item-card">Vente ${fmt(s.total)} par ${s.sellerName || "Vendeur"}</div>`), ...movements.slice(0, 3).map(m => `<div class="item-card">Entrée +${m.qty} ${m.productName}</div>`)].join("") || `<div class="subtitle">Aucune activité.</div>`;
+      ownFeedList.innerHTML = [...today.slice(0, 5).map(s => `<div class="item-card between"><span>Vente ${fmt(s.total)} • ${s.sellerName || "Vendeur"}</span><span class="pill">${s.payMethod}</span></div>`), ...movements.slice(0, 3).map(m => `<div class="item-card">Entrée +${m.qty} ${m.productName}</div>`)].join("") || `<div class="subtitle">Aucune activité.</div>`;
 
       const hrs = [8, 10, 12, 14, 16, 18];
       const hVals = hrs.map(h => today.filter(s => ((s.createdAt?.toDate ? s.createdAt.toDate().getHours() : 12) >= h - 1 && (s.createdAt?.toDate ? s.createdAt.toDate().getHours() : 12) <= h + 1)).reduce((a, s) => a + Number(s.total || 0), 0));
@@ -838,9 +801,11 @@
       const wVals = days.map((_, i) => sales.filter(s => s.status !== "cancelled" && ((s.createdAt?.toDate ? s.createdAt.toDate().getDay() + 6 : 0) % 7) === i).reduce((a, s) => a + Number(s.total || 0), 0));
       const maxW = Math.max(1, ...wVals);
       evWeekBars.innerHTML = days.map((d, i) => `<div class="bar-col"><div class="bar blue" style="height:${Math.round((wVals[i] / maxW) * 62)}px;"></div><span class="subtitle">${d}</span></div>`).join("");
+
+      ownClosuresList.innerHTML = closures.map(c => `<div class="item-card between"><div><strong>${c.dateKey} • ${c.closedBy}</strong><div class="subtitle">Attendu ${fmt(c.expectedCash)} / Compté ${fmt(c.countedCash)}</div></div><span class="pill ${Number(c.gap) < 0 ? "err" : ""}">Écart ${fmt(c.gap)}</span></div>`).join("") || `<div class="subtitle">Aucune clôture.</div>`;
     }
 
-    // Dettes
+    // Dettes partagées
     debtFilterChips.querySelectorAll(".chip").forEach(c => c.onclick = () => { debtFilterChips.querySelectorAll(".chip").forEach(x => x.classList.remove("active")); c.classList.add("active"); debtFilter = c.dataset.df; renderDebts(); });
     function renderDebts() {
       const list = sales.filter(s => s.payMethod === "credit" && Number(s.creditCustomer?.remaining || 0) > 0);
