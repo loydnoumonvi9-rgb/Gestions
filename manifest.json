@@ -1,0 +1,25 @@
+{
+  "name": "Gestion — Contrôle et Gestion",
+  "short_name": "Gestion",
+  "description": "Application anti-vol, stocks, dettes et clôture de caisse pour boutiques.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4faf7",
+  "theme_color": "#0f9d58",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%230f9d58'/%3E%3Ctext x='96' y='132' font-family='system-ui,Segoe UI,Arial,sans-serif' font-size='112' font-weight='800' text-anchor='middle' fill='%23ffffff'%3EG%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%230f9d58'/%3E%3Ctext x='256' y='352' font-family='system-ui,Segoe UI,Arial,sans-serif' font-size='300' font-weight='800' text-anchor='middle' fill='%23ffffff'%3EG%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
