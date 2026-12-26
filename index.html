@@ -8,440 +8,482 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Gestion">
-<link rel="manifest" href='data:application/manifest+json,{"name":"Gestion","short_name":"Gestion","description":"Contrôle et Gestion","lang":"fr","start_url":".","scope":".","display":"standalone","background_color":"%23eef6f8","theme_color":"%230aa79a","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%230aa79a%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2758%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Arial%27 font-weight=%27bold%27%3EG%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml","purpose":"any"}]}'>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Gestion","short_name":"Gestion","description":"Contrôle et Gestion","lang":"fr","start_url":".","scope":".","display":"standalone","background_color":"%23eef6f8","theme_color":"%230aa79a","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 rx=%27110%27 fill=%27%230aa79a%27/%3E%3Ctext x=%27256%27 y=%27340%27 font-size=%27260%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Arial%27 font-weight=%27bold%27%3EG%3C/text%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml","purpose":"any"}]}'>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230aa79a'/%3E%3Ctext x='256' y='340' font-size='260' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EG%3C/text%3E%3C/svg%3E">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--turq:#0aa79a;--bleu:#2563eb;--nuit:#12304f;--fond:#eef6f8;--texte:#16283c;--gris:#7a8a9c;--bord:#e2edf2}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--fond);color:var(--texte);padding-bottom:170px}
-header{position:sticky;top:0;z-index:20;background:#fff;padding:12px 16px;display:flex;align-items:center;gap:11px;box-shadow:0 2px 14px rgba(18,48,79,.08)}
-.logoIcone{width:46px;height:46px;border-radius:14px;background:linear-gradient(140deg,#0aa79a,#2563eb);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none;color:#fff;font-weight:900}
-.logo{font-size:20px;font-weight:900;color:var(--nuit);line-height:1.05}
-header small{color:var(--gris);font-size:12px}
-#qui{margin-left:auto;background:#e6f7f5;color:#078374;padding:7px 12px;border-radius:99px;font-size:13px;font-weight:800;white-space:nowrap}
-.iconeHaut{width:42px;height:42px;border-radius:50%;background:#f2f7fa;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none;cursor:pointer;position:relative}
-.point{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:#f43f5e;border:2px solid #fff}
-main{max-width:560px;margin:auto;padding:18px 16px}
-@keyframes monter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-#zone>*{animation:monter .45s cubic-bezier(.22,.9,.3,1) both}
-#zone>*:nth-child(2){animation-delay:.05s}#zone>*:nth-child(3){animation-delay:.1s}#zone>*:nth-child(4){animation-delay:.15s}#zone>*:nth-child(5){animation-delay:.2s}
-h2{font-size:27px;margin:4px 0;color:var(--nuit)}h3{font-size:18px;margin:22px 0 10px;color:var(--nuit)}
+:root{--turq:#0aa79a;--turq2:#07877c;--nuit:#10243e;--fond:#eef6f8;--gris:#6b7c8d}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body{margin:0;background:var(--fond);color:var(--nuit);padding-bottom:110px}
+header{background:linear-gradient(135deg,var(--turq),var(--turq2));color:#fff;padding:16px 18px;
+display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;
+border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(10,167,154,.3)}
+header h1{margin:0;font-size:24px;letter-spacing:.3px}
+header small{opacity:.9}
+#qui{background:rgba(255,255,255,.22);padding:7px 13px;border-radius:20px;font-size:14px;font-weight:600}
+#cloche{position:relative;background:rgba(255,255,255,.22);border-radius:50%;width:42px;height:42px;
+display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer}
+#pastille{position:absolute;top:-3px;right:-3px;background:#ef4444;color:#fff;font-size:11px;font-weight:700;
+min-width:19px;height:19px;border-radius:10px;display:none;align-items:center;justify-content:center;padding:0 4px}
+main{max-width:640px;margin:auto;padding:16px}
+h2{margin:8px 0 2px;font-size:25px}h3{margin:18px 0 8px}
 .sous{color:var(--gris);margin:0 0 14px}
-.carte{background:#fff;border:1px solid var(--bord);border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 4px 18px rgba(18,48,79,.05)}
-.grande{border-radius:28px;padding:22px;margin:14px 0;color:#fff;background:linear-gradient(140deg,#0aa79a,#1b9bb5 45%,#2563eb);box-shadow:0 16px 34px rgba(10,167,154,.35)}
-.grande small{color:#d7f5f1}
-.montant{font-size:40px;font-weight:900;margin:4px 0;letter-spacing:-.5px}
+.carte{background:#fff;border-radius:18px;padding:16px;margin:11px 0;box-shadow:0 3px 14px rgba(16,36,62,.07)}
+.grande{background:linear-gradient(140deg,#0bb5a6,#067a6f);color:#fff;border-radius:22px;padding:20px;
+margin:12px 0;box-shadow:0 12px 28px rgba(10,167,154,.35)}
+.montant{font-size:37px;font-weight:800;margin:6px 0;letter-spacing:.3px}
 .ligne{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.barreObjectif{height:9px;background:rgba(255,255,255,.28);border-radius:99px;overflow:hidden;margin:8px 0 5px}
-.barreObjectif div{height:100%;border-radius:99px;background:#fff;transition:width .8s}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:12px 0}
-.stats3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
-.stat{background:#fff;border:1px solid var(--bord);border-radius:20px;padding:14px;box-shadow:0 4px 16px rgba(18,48,79,.05)}
-.stat .rond{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:8px}
-.libelle{color:var(--gris);font-size:13px;font-weight:700}
-.chiffre{font-size:17px;font-weight:900;color:var(--nuit);margin:3px 0}
-small{color:var(--gris)}
-button{border:0;border-radius:16px;padding:14px 16px;font-size:16px;font-weight:800;background:linear-gradient(140deg,var(--turq),var(--bleu));color:#fff;cursor:pointer;font-family:inherit;transition:transform .12s}
-button:active{transform:scale(.96)}
-button.plein{width:100%;margin:10px 0;box-shadow:0 9px 22px rgba(10,167,154,.3)}
-button.blanc{background:#fff;color:var(--nuit);border:1px solid var(--bord);box-shadow:0 3px 12px rgba(18,48,79,.05);text-align:left}
-button.verre{background:rgba(255,255,255,.2);color:#fff;flex:1;padding:12px}
-button.verrePlein{background:#fff;color:#078374;flex:1;padding:12px}
-button.vert{background:linear-gradient(140deg,#15803d,#22c55e)}
-button.rouge{background:linear-gradient(140deg,#dc2626,#f43f5e)}
-button.petit{padding:9px 13px;font-size:14px;border-radius:12px}
-input,select{width:100%;padding:14px;border:1.5px solid var(--bord);border-radius:15px;font-size:16px;margin:6px 0 12px;background:#fff;font-family:inherit;outline:none}
-input:focus,select:focus{border-color:var(--turq);box-shadow:0 0 0 4px #d9f4f1}
-label{font-weight:700;font-size:14px;color:var(--nuit)}
-.pin{text-align:center;letter-spacing:6px;font-size:20px}
-.badge{display:inline-block;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap}
-.bVert{background:#dcfce7;color:#15803d}.bRouge{background:#fee2e2;color:#dc2626}
-.bOrange{background:#fef3c7;color:#b45309}.bBleu{background:#dbeafe;color:#1d4ed8}.bTurq{background:#ccfbf1;color:#078374}
-.barreProg{height:8px;background:#eef3f6;border-radius:99px;overflow:hidden;margin:9px 0 5px}
-.barreProg div{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--turq),var(--bleu))}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.97);border-top:1px solid var(--bord);display:flex;padding:9px 10px calc(9px + env(safe-area-inset-bottom))}
-nav button{flex:1;background:none;color:#93a5b8;border-radius:20px;padding:7px 2px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:none}
-nav button i{font-style:normal;font-size:21px}
-nav button.actif{color:var(--turq);background:#e6f7f5}
-.pastilles{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
-.pastille{flex:none;padding:9px 15px;border-radius:99px;border:1.5px solid var(--bord);background:#fff;font-weight:700;color:#4c627a;cursor:pointer}
-.pastille.actif{background:var(--turq);border-color:var(--turq);color:#fff}
-.produit{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--bord);border-radius:20px;padding:12px;margin:10px 0}
-.produit .img{width:58px;height:58px;border-radius:16px;background:#e6f7f5;display:flex;align-items:center;justify-content:center;font-size:27px;overflow:hidden;flex:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stats3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.stat{background:#fff;border-radius:18px;padding:15px 12px;box-shadow:0 3px 14px rgba(16,36,62,.07)}
+.rond{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:21px}
+.libelle{color:var(--gris);font-size:13px;margin-top:8px}
+.chiffre{font-size:18px;font-weight:800;margin:2px 0}
+small{color:var(--gris)}.grande small{color:rgba(255,255,255,.85)}
+button{background:var(--turq);color:#fff;border:0;border-radius:15px;padding:15px 18px;
+font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(10,167,154,.3)}
+button:active{transform:scale(.98)}
+.plein{width:100%;margin:8px 0}
+.blanc{background:#fff;color:var(--nuit);box-shadow:0 3px 12px rgba(16,36,62,.1)}
+.vert{background:#16a34a;box-shadow:0 6px 16px rgba(22,163,74,.3)}
+.rouge{background:#ef4444;box-shadow:0 6px 16px rgba(239,68,68,.3)}
+.orange{background:#f59e0b;box-shadow:0 6px 16px rgba(245,158,11,.3)}
+.petit{padding:9px 14px;font-size:14px;border-radius:12px}
+.verrePlein{flex:1;background:#fff;color:var(--turq2);box-shadow:none}
+.verre{flex:1;background:rgba(255,255,255,.2);color:#fff;box-shadow:none;border:1.5px solid rgba(255,255,255,.5)}
+input,select,textarea{width:100%;padding:15px;border:2px solid #e2ecf0;border-radius:15px;
+font-size:16px;margin:5px 0 12px;background:#fff;color:var(--nuit)}
+input:focus{outline:none;border-color:var(--turq)}
+label{font-weight:600;font-size:14px}
+.badge{padding:5px 11px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
+.bVert{background:#dcfce7;color:#15803d}.bOrange{background:#fef3c7;color:#b45309}
+.bRouge{background:#fee2e2;color:#dc2626}.bTurq{background:#e6f7f5;color:var(--turq2)}
+.bGris{background:#eef2f5;color:var(--gris)}
+.initiales{width:48px;height:48px;border-radius:50%;background:#e6f7f5;color:var(--turq2);
+display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;flex:none}
+.barreObjectif{background:rgba(255,255,255,.25);height:10px;border-radius:6px;margin:7px 0 4px;overflow:hidden}
+.barreObjectif div{background:#fff;height:100%;border-radius:6px;transition:width .6s}
+.barreProg{background:#eef2f5;height:9px;border-radius:6px;margin-top:8px;overflow:hidden}
+.barreProg div{background:var(--turq);height:100%;border-radius:6px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;
+padding:9px 4px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -4px 22px rgba(16,36,62,.1);z-index:50}
+nav div{text-align:center;color:var(--gris);font-size:12px;font-weight:600;cursor:pointer;padding:5px 10px;border-radius:14px}
+nav div span{display:block;font-size:23px}
+nav div.actif{color:var(--turq2);background:#e6f7f5}
+#panierHaut{position:fixed;bottom:92px;left:16px;right:16px;max-width:608px;margin:auto;background:var(--nuit);
+color:#fff;border-radius:18px;padding:17px 20px;display:none;justify-content:space-between;
+font-weight:800;font-size:17px;cursor:pointer;z-index:49;box-shadow:0 12px 28px rgba(16,36,62,.35)}
+#barreInstall{position:fixed;bottom:0;left:0;right:0;background:var(--nuit);color:#fff;z-index:60;
+display:none;align-items:center;gap:12px;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+#barreInstall b{flex:1;font-size:15px}
+#barreInstall button{padding:12px 18px}
+#toast{position:fixed;bottom:170px;left:50%;transform:translateX(-50%);background:var(--nuit);color:#fff;
+padding:14px 22px;border-radius:16px;font-weight:600;display:none;z-index:200;max-width:90%;text-align:center}
+#modal{position:fixed;inset:0;background:rgba(16,36,62,.55);display:none;z-index:100;
+align-items:flex-end;justify-content:center}
+#modalBoite{background:#fff;width:100%;max-width:640px;border-radius:26px 26px 0 0;padding:22px;
+max-height:92vh;overflow:auto;animation:monter .25s}
+@keyframes monter{from{transform:translateY(50px);opacity:0}}
+.pastilles{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.pastille{background:#fff;padding:10px 17px;border-radius:22px;font-weight:700;white-space:nowrap;
+cursor:pointer;box-shadow:0 2px 9px rgba(16,36,62,.08)}
+.pastille.actif{background:var(--turq);color:#fff}
+.produit{background:#fff;border-radius:18px;padding:13px;margin:10px 0;display:flex;gap:13px;
+align-items:center;box-shadow:0 3px 14px rgba(16,36,62,.07)}
+.produit .img{width:58px;height:58px;border-radius:15px;background:#e6f7f5;flex:none;
+display:flex;align-items:center;justify-content:center;font-size:27px;overflow:hidden}
 .produit .img img{width:100%;height:100%;object-fit:cover}
-.prix{color:#078374;font-weight:900}
-.qte{display:flex;align-items:center;gap:9px}.qte button{width:36px;height:36px;padding:0;border-radius:12px;font-size:19px}
-#panierHaut{position:fixed;left:14px;right:14px;bottom:96px;z-index:19;max-width:532px;margin:auto;background:linear-gradient(140deg,#0aa79a,#2563eb);color:#fff;border-radius:20px;padding:15px 18px;display:none;justify-content:space-between;align-items:center;font-weight:900;box-shadow:0 14px 30px rgba(10,167,154,.42);cursor:pointer}
-#barreInstall{position:fixed;left:14px;right:14px;bottom:14px;z-index:30;max-width:532px;margin:auto;background:var(--nuit);color:#fff;border-radius:20px;padding:13px 15px;display:none;align-items:center;gap:12px;box-shadow:0 16px 34px rgba(18,48,79,.4)}
-#barreInstall button{flex:none;padding:11px 15px}
-.paies{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:10px 0}
-.paie{padding:14px 6px;border:2px solid var(--bord);border-radius:16px;background:#fff;text-align:center;font-weight:800;cursor:pointer}
+.prix{color:var(--turq2);font-weight:800}
+.qte{display:flex;align-items:center;gap:9px}
+.qte button{width:40px;height:40px;padding:0;border-radius:13px;font-size:20px}
+.paies{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:6px 0 12px}
+.paie{background:#f4f8fa;border:2.5px solid transparent;border-radius:16px;padding:15px 5px;
+text-align:center;font-weight:700;cursor:pointer;font-size:15px}
 .paie.choisi{border-color:var(--turq);background:#e6f7f5}
-.durees{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:6px 0 12px}
-.duree{padding:13px 4px;border:2px solid var(--bord);border-radius:15px;background:#fff;text-align:center;font-weight:800;cursor:pointer}
-.duree.choisi{border-color:var(--turq);background:#e6f7f5;color:#078374}
-.initiales{width:48px;height:48px;border-radius:50%;background:#e6f7f5;color:#078374;display:flex;align-items:center;justify-content:center;font-weight:900;flex:none;overflow:hidden;font-size:19px}
-.initiales img{width:100%;height:100%;object-fit:cover}
-.graph{display:flex;align-items:flex-end;gap:5px;height:110px;margin-top:14px}
-.graph div{flex:1;background:linear-gradient(#2dd4bf,#2563eb);border-radius:7px 7px 3px 3px;min-height:4px}
-#toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--nuit);color:#fff;padding:13px 20px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:all .3s;z-index:60;max-width:90%;text-align:center}
-#toast.visible{opacity:1;transform:translate(-50%,0)}
-#fondModal{position:fixed;inset:0;background:rgba(10,35,55,.5);z-index:50;display:none;align-items:flex-end}
-#modal{background:#fff;width:100%;max-width:560px;margin:auto;border-radius:28px 28px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:monter .35s both}
-.photoZone{border:2px dashed #5eead4;background:#f0fdfa;color:#078374;border-radius:18px;padding:18px;text-align:center;font-weight:800;cursor:pointer;margin:6px 0 12px}
-#bienvenue{border-radius:30px;background:linear-gradient(155deg,#0aa79a,#1b9bb5 45%,#2563eb);color:#fff;padding:28px 22px;box-shadow:0 18px 40px rgba(10,167,154,.35)}
-#bienvenue h2{color:#fff;font-size:34px}#bienvenue p{color:#d7f5f1;margin:4px 0}
-.vide{text-align:center;padding:34px 16px;color:var(--gris)}.vide div{font-size:46px;margin-bottom:8px}
+.photoZone{border:2.5px dashed #c8dde3;border-radius:16px;padding:20px;text-align:center;
+color:var(--gris);margin-bottom:13px;cursor:pointer;background:#fbfdfe}
+.vide{text-align:center;color:var(--gris);padding:38px 18px}
+.vide div{font-size:52px;margin-bottom:8px}
+.graph{display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:14px}
+.graph div{flex:1;background:linear-gradient(180deg,#0bb5a6,#067a6f);border-radius:5px 5px 0 0;min-height:4px}
+#bienvenue{text-align:center;padding:26px 0 8px}
+#bienvenue h2{font-size:34px;margin:4px 0 0}
+#bienvenue p{color:var(--gris);margin:2px 0 0;font-size:16px}
 </style>
 </head>
 <body>
 <header>
-<div class="logoIcone">G</div>
-<div><div class="logo">Gestion</div><small id="sousTitre">Contrôle et Gestion</small></div>
+<div><h1>Gestion</h1><small id="sousTitre">Contrôle et Gestion</small></div>
+<div style="display:flex;gap:10px;align-items:center">
 <div id="qui" style="display:none"></div>
-<div class="iconeHaut" id="cloche" style="display:none" onclick="pageAlertes()">🔔<span class="point" id="pointCloche" style="display:none"></span></div>
+<div id="cloche" style="display:none" onclick="pageAlertes()">🔔<div id="pastille"></div></div>
+</div>
 </header>
 <main id="zone"></main>
 <div id="panierHaut" onclick="voirPanier()"></div>
-<div id="barreInstall"><div style="flex:1"><b>📲 Gestion</b><br><small style="color:#cbd5e1">Télécharge l'application sur ton téléphone</small></div><button onclick="installerApp()">Télécharger</button></div>
 <nav id="nav" style="display:none"></nav>
+<div id="barreInstall"><span style="font-size:26px">📲</span>
+<b>Télécharger l'application Gestion</b>
+<button onclick="installerApp()">Télécharger</button></div>
+<div id="modal" onclick="if(event.target==this)fermerModal()"><div id="modalBoite"></div></div>
 <div id="toast"></div>
-<div id="fondModal" onclick="if(event.target==this)fermerModal()"><div id="modal"></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-var firebaseConfig={apiKey:"AIzaSyD8tlfUccKrsu0O5a502_ZmEJMlRPcXxI0",authDomain:"gestion-aa07d.firebaseapp.com",projectId:"gestion-aa07d",storageBucket:"gestion-aa07d.firebasestorage.app",messagingSenderId:"977602852892",appId:"1:977602852892:web:cc0e0cb49f0fdda16a07d9"};
-var ADMIN_UID="vrN0Cq74YuYmrtbtFfks3VdYoNk1";
-firebase.initializeApp(firebaseConfig);
+firebase.initializeApp({apiKey:"AIzaSyB0vIh7d6Q7dCxkQ8j0sMvK3nR5tYwZ1aB",authDomain:"gestion-app.firebaseapp.com",projectId:"gestion-app"});
 var db=firebase.firestore();
-var boutique=null,moi=null,role=null,pageActuelle='accueil';
-var panier={},paiement='especes',categorie='Tout',recherche='',produitsCache=[];
-var boutiquesCache=[],filtreBoutiques='Tout',rechercheB='',dureeChoisie=1,photoBoutique='';
+var role=null,moi=null,boutique=null,pageActuelle='accueil';
+var panier={},paiement='especes',recherche='',categorie='Tout',produitsCache=[];
 function $(id){return document.getElementById(id);}
 function zone(){return $('zone');}
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function F(n){return Math.round(Number(n||0)).toLocaleString('fr-FR')+' FCFA';}
-function bas(s){return String(s||'').trim().toLowerCase();}
-function jourStr(t){var d=new Date(t||Date.now());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function heure(t){return new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});}
-function dateLisible(t){return new Date(t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});}
-function dateCourte(t){return t?new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'}):'—';}
-function ilYA(t){var m=Math.floor((Date.now()-t)/60000);if(m<1)return "à l'instant";if(m<60)return 'il y a '+m+' min';var h=Math.floor(m/60);if(h<24)return 'il y a '+h+' h';return 'il y a '+Math.floor(h/24)+' j';}
-function salutation(){var h=new Date().getHours();return h<12?'Bonjour':(h<18?'Bon après-midi':'Bonsoir');}
-var toastTimer;
-function toast(m){var t=$('toast');t.textContent=m;t.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('visible');},3000);}
-function ouvrirModal(h){$('modal').innerHTML=h;$('fondModal').style.display='flex';}
-function fermerModal(){$('fondModal').style.display='none';}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function bas(s){return String(s||'').trim().toLowerCase()
+.normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function F(n){return Math.round(Number(n||0)).toLocaleString('fr-FR').replace(/\u202f/g,' ')+' F';}
+function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';
+clearTimeout(t._x);t._x=setTimeout(function(){t.style.display='none';},3200);}
+function ouvrirModal(h){$('modalBoite').innerHTML=h;$('modal').style.display='flex';}
+function fermerModal(){$('modal').style.display='none';}
+function jourStr(t){var d=new Date(t);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();}
+function heure(t){var d=new Date(t);
+return ('0'+d.getHours()).slice(-2)+'h'+('0'+d.getMinutes()).slice(-2);}
+function dateCourte(t){if(!t)return '—';var d=new Date(t);
+return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear();}
+function dateLisible(t){return new Date(t).toLocaleDateString('fr-FR',
+{weekday:'long',day:'numeric',month:'long'});}
+function ilYA(t){var s=(Date.now()-t)/1000;
+if(s<90)return 'à l\'instant';if(s<3600)return 'il y a '+Math.floor(s/60)+' min';
+if(s<86400)return 'il y a '+Math.floor(s/3600)+' h';
+return 'le '+dateCourte(t);}
+function salutation(){var h=new Date().getHours();
+return h<12?'Bonjour':(h<18?'Bon après-midi':'Bonsoir');}
 function ref(coll){return db.collection('boutiques').doc(boutique.id).collection(coll);}
-async function tout(coll){var s=await ref(coll).get();return s.docs.map(function(d){var o=d.data();o.id=d.id;return o;});}
-async function activite(texte,icone,montant){try{await ref('activites').add({texte:texte,icone:icone||'•',montant:montant||0,par:moi.nom,date:Date.now()});}catch(e){}}
-async function donneesJour(decalage){
-var cible=jourStr(Date.now()-(decalage||0)*86400000);
-var r=await Promise.all([tout('produits'),tout('ventes'),tout('dettes'),tout('clotures')]);
-var jour=r[1].filter(function(v){return jourStr(v.date)==cible;});
+async function tout(coll){var s=await ref(coll).get();
+return s.docs.map(function(d){var o=d.data();o.id=d.id;return o;});}
+async function activite(texte,icone,montant){
+try{await ref('activites').add({texte:texte,icone:icone,montant:montant||0,par:moi.nom,date:Date.now()});}catch(e){}}
+async function donneesJour(ilYaJours){
+var cible=jourStr(Date.now()-ilYaJours*86400000);
+var ventes=await tout('ventes'),produits=await tout('produits');
+var dettes=await tout('dettes'),clotures=await tout('clotures');
+var jour=ventes.filter(function(v){return jourStr(v.date)==cible;});
 var total=0,especes=0,momo=0;
-jour.forEach(function(v){total+=Number(v.total||0);if(v.paiement=='momo')momo+=Number(v.total||0);else if(v.paiement=='especes')especes+=Number(v.total||0);});
-return{produits:r[0],ventes:r[1],jour:jour,dettes:r[2],clotures:r[3],total:total,especes:especes,momo:momo};}
-/* ===== TELECHARGEMENT AU PREMIER CLIC ===== */
+jour.forEach(function(v){total+=Number(v.total||0);
+if(v.paiement=='momo')momo+=Number(v.total||0);
+else if(v.paiement!='dette')especes+=Number(v.total||0);});
+return{ventes:ventes,produits:produits,dettes:dettes,clotures:clotures,
+jour:jour,total:total,especes:especes,momo:momo};}
+/* ===== INSTALLATION ===== */
 var inviteInstall=null;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();inviteInstall=e;afficherBarreInstall();});
-window.addEventListener('appinstalled',function(){inviteInstall=null;$('barreInstall').style.display='none';toast('🎉 Gestion est installée sur ton téléphone');});
-function dejaInstallee(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;}
-function afficherBarreInstall(){if(!dejaInstallee())$('barreInstall').style.display='flex';}
+window.addEventListener('beforeinstallprompt',function(e){
+e.preventDefault();inviteInstall=e;afficherBarreInstall();});
+function dejaInstallee(){return window.matchMedia('(display-mode: standalone)').matches
+||window.navigator.standalone===true;}
+function afficherBarreInstall(){
+$('barreInstall').style.display=dejaInstallee()?'none':'flex';
+document.body.style.paddingBottom=dejaInstallee()?'110px':'185px';}
 async function installerApp(){
-if(dejaInstallee()){toast("✅ L'application est déjà installée");return;}
-if(inviteInstall){inviteInstall.prompt();var c=await inviteInstall.userChoice;if(c.outcome=='accepted')toast('📲 Installation en cours...');inviteInstall=null;$('barreInstall').style.display='none';return;}
-ouvrirModal('<h3 style="margin-top:0">📲 Télécharger Gestion</h3>'
-+'<p>Sur <b>Android (Chrome)</b> : touche les <b>⋮</b> en haut à droite, puis <b>« Installer l\'application »</b>.</p>'
-+'<p>Sur <b>iPhone (Safari)</b> : touche <b>Partager</b> en bas, puis <b>« Sur l\'écran d\'accueil »</b>.</p>'
+if(dejaInstallee()){toast('✅ Application déjà installée');return;}
+if(inviteInstall){inviteInstall.prompt();
+var r=await inviteInstall.userChoice;inviteInstall=null;
+if(r.outcome=='accepted'){toast('✅ Installation en cours...');afficherBarreInstall();}
+else toast('Installation annulée, tu peux réessayer');return;}
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ouvrirModal('<h3 style="margin-top:0">📲 Télécharger l\'application</h3>'
++(ios?'<p>1. Touche le bouton <b>Partager</b> ⬆️ en bas de Safari<br><br>'
++'2. Touche <b>« Sur l\'écran d\'accueil »</b><br><br>3. Touche <b>Ajouter</b></p>'
+:'<p>1. Touche les <b>3 points ⋮</b> en haut de Chrome<br><br>'
++'2. Touche <b>« Installer l\'application »</b> ou <b>« Ajouter à l\'écran d\'accueil »</b><br><br>'
++'3. Confirme avec <b>Installer</b></p>')
 +'<button class="plein" onclick="fermerModal()">J\'ai compris</button>');}
-/* ===== UNE SEULE PAGE, 3 LOGINS ===== */
+/* ===== CONNEXION : NOM + PIN, L'APPLI RECONNAIT ===== */
 function pageConnexion(){
-$('nav').style.display='none';$('qui').style.display='none';$('cloche').style.display='none';$('panierHaut').style.display='none';
+$('nav').style.display='none';$('qui').style.display='none';
+$('cloche').style.display='none';$('panierHaut').style.display='none';
 $('sousTitre').textContent='Contrôle et Gestion';
-zone().innerHTML='<div id="bienvenue"><div style="font-size:52px">🛡️</div><h2>Gestion</h2><p>Contrôle et Gestion</p></div>'
-+'<div class="carte"><h3 style="margin-top:0">👑 Admin</h3>'
-+'<label>Ton code PIN admin</label><input id="pinAdmin" class="pin" type="tel" maxlength="6" placeholder="••••">'
-+'<button class="plein" onclick="loginAdmin()">Entrer comme Admin</button></div>'
-+'<div class="carte"><h3 style="margin-top:0">🏪 Patron de boutique</h3>'
-+'<label>Nom de la boutique</label><input id="boutiquePatron" placeholder="Ex : Boutique Amina">'
-+'<label>Ton nom</label><input id="nomPatron" placeholder="Ex : Amina">'
-+'<label>Ton code PIN</label><input id="pinPatron" class="pin" type="tel" maxlength="6" placeholder="••••">'
-+'<button class="plein" onclick="loginPatron()">Entrer comme Patron</button></div>'
-+'<div class="carte"><h3 style="margin-top:0">🧑‍💼 Vendeur</h3>'
-+'<label>Nom de la boutique</label><input id="boutiqueVendeur" placeholder="Ex : Boutique Amina">'
-+'<label>Ton nom</label><input id="nomVendeur" placeholder="Ex : Kossi">'
-+'<label>Ton code PIN</label><input id="pinVendeur" class="pin" type="tel" maxlength="6" placeholder="••••">'
-+'<button class="plein" onclick="loginVendeur()">Entrer comme Vendeur</button></div>';
+zone().innerHTML='<div id="bienvenue"><div style="font-size:56px">🛡️</div>'
++'<h2>Gestion</h2><p>Contrôle et Gestion</p></div>'
++'<div class="carte" style="margin-top:22px">'
++'<label>Ton nom</label><input id="nomLogin" placeholder="Ex : Amina" autocomplete="off">'
++'<label>Ton code PIN</label>'
++'<input id="pinLogin" type="tel" maxlength="6" placeholder="••••" '
++'style="letter-spacing:8px;font-size:22px;text-align:center" '
++'onkeydown="if(event.key==\'Enter\')connexion()">'
++'<button class="plein" onclick="connexion()">Entrer</button>'
++'<p style="text-align:center;margin:6px 0 0"><small>L\'application te reconnaît automatiquement</small></p></div>';
 afficherBarreInstall();}
-async function loginAdmin(){
-var pin=$('pinAdmin').value.trim();
-if(pin.length<4){toast('PIN admin : 4 chiffres minimum');return;}
+async function connexion(){
+var nom=$('nomLogin').value.trim(),pin=$('pinLogin').value.trim();
+if(!nom||pin.length<4){toast('Ton nom et ton PIN de 4 chiffres');return;}
+toast('⏳ Je te reconnais...');
 try{
-var doc=await db.collection('config').doc('admin').get();
-if(!doc.exists){await db.collection('config').doc('admin').set({uid:ADMIN_UID,pin:pin,date:Date.now()});toast('👑 PIN admin créé, retiens-le bien');}
-else if(String(doc.data().pin)!==pin){toast('PIN admin incorrect');return;}
-role='admin';moi={nom:'Admin'};boutique=null;sauverSession();interfaceAdmin();
+/* 1. C'est toi, l'admin ? */
+var docAdmin=await db.collection('config').doc('admin').get();
+if(!docAdmin.exists){
+await db.collection('config').doc('admin').set(
+{nom:nom,nomLower:bas(nom),pin:pin,date:Date.now()});
+role='admin';moi={nom:nom};boutique=null;sauverSession();interface();
+toast('👑 Bienvenue, tu es l\'administrateur');return;}
+var admin=docAdmin.data();
+if(bas(nom)==admin.nomLower&&pin==String(admin.pin)){
+role='admin';moi={nom:admin.nom};boutique=null;sauverSession();interface();return;}
+/* 2. C'est un patron ? */
+var snapP=await db.collection('boutiques')
+.where('patronNomLower','==',bas(nom)).where('patronPin','==',pin).limit(1).get();
+if(!snapP.empty){
+var b=snapP.docs[0].data();b.id=snapP.docs[0].id;
+if(!abonnementValide(b))return;
+boutique=b;moi={nom:b.patronNom};role='patron';sauverSession();interface();return;}
+/* 3. C'est un vendeur ? */
+var snapV=await db.collection('vendeurs')
+.where('nomLower','==',bas(nom)).where('pin','==',pin).limit(1).get();
+if(!snapV.empty){
+var v=snapV.docs[0].data();v.id=snapV.docs[0].id;
+var docB=await db.collection('boutiques').doc(v.boutiqueId).get();
+if(!docB.exists){toast('Ta boutique n\'existe plus, parle à ton patron');return;}
+var bb=docB.data();bb.id=docB.id;
+if(!abonnementValide(bb))return;
+boutique=bb;moi=v;role='vendeur';sauverSession();interface();return;}
+toast('❌ Nom ou PIN incorrect');
 }catch(e){toast('Erreur : '+e.message);}}
-async function trouverBoutique(nom){
-var s=await db.collection('boutiques').where('nomLower','==',bas(nom)).limit(1).get();
-if(s.empty)return null;var b=s.docs[0].data();b.id=s.docs[0].id;return b;}
 function abonnementValide(b){
-if(b.statut=='suspendu'){toast("⛔ Boutique suspendue, contacte l'administrateur");return false;}
-if(b.dateFin&&b.dateFin<Date.now()){toast("⛔ Abonnement expiré, contacte l'administrateur");return false;}
+if(b.statut=='suspendu'){toast('⛔ Boutique suspendue, contacte l\'administrateur');return false;}
+if(b.dateFin&&b.dateFin<Date.now()){toast('⛔ Abonnement expiré, contacte l\'administrateur');return false;}
 return true;}
-async function loginPatron(){
-var nomB=$('boutiquePatron').value.trim(),nomU=$('nomPatron').value.trim(),pin=$('pinPatron').value.trim();
-if(!nomB||!nomU||!pin){toast('Remplis les 3 cases du Patron');return;}
-try{
-var b=await trouverBoutique(nomB);
-if(!b){toast('Boutique introuvable, vérifie le nom');return;}
-if(!abonnementValide(b))return;
-if(bas(nomU)!==bas(b.patronNom)||pin!==String(b.patronPin)){toast('Nom ou PIN patron incorrect');return;}
-boutique=b;moi={nom:b.patronNom};role='patron';sauverSession();interface();
-}catch(e){toast('Erreur : '+e.message);}}
-async function loginVendeur(){
-var nomB=$('boutiqueVendeur').value.trim(),nomU=$('nomVendeur').value.trim(),pin=$('pinVendeur').value.trim();
-if(!nomB||!nomU||!pin){toast('Remplis les 3 cases du Vendeur');return;}
-try{
-var b=await trouverBoutique(nomB);
-if(!b){toast('Boutique introuvable, vérifie le nom');return;}
-if(!abonnementValide(b))return;
-boutique=b;
-var vs=await ref('vendeurs').where('nomLower','==',bas(nomU)).where('pin','==',pin).limit(1).get();
-if(vs.empty){boutique=null;toast('Nom ou PIN vendeur incorrect');return;}
-moi=vs.docs[0].data();moi.id=vs.docs[0].id;role='vendeur';sauverSession();interface();
-}catch(e){toast('Erreur : '+e.message);}}
-function sauverSession(){localStorage.setItem('sessionGestion',JSON.stringify({role:role,nom:moi.nom,boutiqueId:boutique?boutique.id:null,vendeurId:moi.id||null}));}
+function sauverSession(){
+localStorage.setItem('gestionSession',JSON.stringify(
+{role:role,nom:moi?moi.nom:'',boutiqueId:boutique?boutique.id:''}));}
 async function restaurer(){
-try{var s=JSON.parse(localStorage.getItem('sessionGestion')||'null');
-if(!s){pageConnexion();return;}
-role=s.role;moi={nom:s.nom,id:s.vendeurId};
-if(role=='admin'){interfaceAdmin();return;}
-var b=await db.collection('boutiques').doc(s.boutiqueId).get();
-if(!b.exists){pageConnexion();return;}
-boutique=b.data();boutique.id=b.id;
-if(!abonnementValide(boutique)){pageConnexion();return;}
+var s=null;try{s=JSON.parse(localStorage.getItem('gestionSession'));}catch(e){}
+if(!s||!s.role){pageConnexion();return;}
+try{
+if(s.role=='admin'){role='admin';moi={nom:s.nom};boutique=null;interface();return;}
+var doc=await db.collection('boutiques').doc(s.boutiqueId).get();
+if(!doc.exists){pageConnexion();return;}
+boutique=doc.data();boutique.id=doc.id;
+role=s.role;moi={nom:s.nom};
+if(!abonnementValide(boutique)){deconnexion();return;}
 interface();
 }catch(e){pageConnexion();}}
-function deconnexion(){localStorage.removeItem('sessionGestion');boutique=null;moi=null;role=null;panier={};pageConnexion();}
-function dessinerNav(menus){
-$('nav').innerHTML=menus.map(function(m){return '<button id="nav-'+m[0]+'" onclick="aller(\''+m[0]+'\')"><i>'+m[1]+'</i>'+m[2]+'</button>';}).join('');
-$('nav').style.display='flex';}
-function interfaceAdmin(){
-$('sousTitre').textContent='Contrôle et Gestion';
-$('qui').style.display='block';$('qui').textContent='👑 Admin';$('cloche').style.display='flex';
-dessinerNav([['adminAccueil','🏠','Accueil'],['adminBoutiques','🏪','Boutiques'],['adminPaiements','💳','Paiements'],['adminReglages','⚙️','Réglages']]);
-aller('adminAccueil');}
+function deconnexion(){
+localStorage.removeItem('gestionSession');
+role=null;moi=null;boutique=null;panier={};pageConnexion();}
+/* ===== INTERFACES ===== */
 function interface(){
-$('sousTitre').textContent=boutique.nom;
-$('qui').style.display='block';$('qui').textContent=(role=='patron'?'👑 ':'🧑‍💼 ')+moi.nom;$('cloche').style.display='flex';
-dessinerNav([['accueil','🏠','Accueil'],['ventes','🧾','Ventes'],['stock','📦','Stock'],['securite','🛡️','Sécurité']]);
-aller('accueil');majCloche();}
-async function majCloche(){try{var p=await tout('produits');$('pointCloche').style.display=p.some(function(x){return Number(x.quantite)<=8;})?'block':'none';}catch(e){}}
+$('qui').style.display='block';$('cloche').style.display='flex';
+$('nav').style.display='flex';
+$('qui').textContent=(role=='admin'?'👑 ':role=='patron'?'🏪 ':'🧑‍💼 ')+moi.nom;
+$('sousTitre').textContent=role=='admin'?'Administration':boutique.nom;
+var items=role=='admin'
+?[['accueil','🏠','Accueil'],['boutiques','🏪','Boutiques'],['paiements','💰','Paiements'],['securite','🛡️','Sécurité']]
+:[['accueil','🏠','Accueil'],['ventes','🧾','Ventes'],['stock','📦','Stock'],['securite','🛡️','Sécurité']];
+$('nav').innerHTML=items.map(function(i){
+return '<div data-page="'+i[0]+'" onclick="aller(\''+i[0]+'\')"><span>'+i[1]+'</span>'+i[2]+'</div>';}).join('');
+aller('accueil');majCloche();afficherBarreInstall();}
 function aller(page){
-pageActuelle=page;window.scrollTo({top:0,behavior:'smooth'});
-document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('actif',b.id=='nav-'+page);});
-if(page!='ventes')$('panierHaut').style.display='none';
-if(page=='adminAccueil')return adminAccueil();
-if(page=='adminBoutiques')return adminBoutiques();
-if(page=='adminPaiements')return adminPaiements();
-if(page=='adminReglages')return adminReglages();
-if(page=='accueil')return role=='patron'?patronAccueil():vendeurAccueil();
-if(page=='ventes')return pageVentes();
-if(page=='stock')return pageStock();
-if(page=='securite')return pageSecurite();}
-/* ===== ADMIN ===== */
-function statutBoutique(b){
-if(b.statut=='suspendu')return{texte:'Suspendue',classe:'bRouge',cle:'Expirées'};
-if(b.dateFin&&b.dateFin<Date.now())return{texte:'Expirée',classe:'bRouge',cle:'Expirées'};
-if(b.dateFin&&b.dateFin-Date.now()<7*86400000)return{texte:'Expire bientôt',classe:'bOrange',cle:'Expire bientôt'};
-return{texte:'Actif',classe:'bVert',cle:'Actives'};}
-async function chargerBoutiques(){
+pageActuelle=page;recherche='';categorie='Tout';
+document.querySelectorAll('#nav div').forEach(function(d){
+d.classList.toggle('actif',d.getAttribute('data-page')==page);});
+$('panierHaut').style.display='none';
+window.scrollTo(0,0);
+if(role=='admin'){
+if(page=='accueil')adminAccueil();
+else if(page=='boutiques')adminBoutiques();
+else if(page=='paiements')adminPaiements();
+else adminSecurite();
+}else{
+if(page=='accueil'){if(role=='patron')patronAccueil();else vendeurAccueil();}
+else if(page=='ventes')pageVentes();
+else if(page=='stock')pageStock();
+else pageSecurite();}}
+async function majCloche(){
+var n=0;
+try{
+if(role=='admin'){
 var s=await db.collection('boutiques').get();
-boutiquesCache=s.docs.map(function(d){var o=d.data();o.id=d.id;return o;})
-.sort(function(a,b){return (b.dateCreation||0)-(a.dateCreation||0);});
-return boutiquesCache;}
-async function chargerPaiements(){
-var s=await db.collection('paiementsAdmin').get();
-return s.docs.map(function(d){var o=d.data();o.id=d.id;return o;}).sort(function(a,b){return b.date-a.date;});}
+s.forEach(function(d){var b=d.data();
+if(b.statut=='suspendu'||(b.dateFin&&b.dateFin<Date.now()+7*86400000))n++;});
+}else if(boutique){
+var p=await tout('produits');
+n=p.filter(function(x){return Number(x.quantite)<=8;}).length;}
+}catch(e){}
+var el=$('pastille');el.textContent=n;el.style.display=n?'flex':'none';}
+/* ===== ADMIN ===== */
+async function toutesBoutiques(){
+var s=await db.collection('boutiques').get();
+return s.docs.map(function(d){var o=d.data();o.id=d.id;return o;})
+.sort(function(a,b){return (b.dateCreation||0)-(a.dateCreation||0);});}
+function etatBoutique(b){
+if(b.statut=='suspendu')return['⛔ Suspendue','bRouge'];
+if(b.dateFin&&b.dateFin<Date.now())return['🔴 Expirée','bRouge'];
+if(b.dateFin&&b.dateFin<Date.now()+7*86400000)return['🟠 Expire bientôt','bOrange'];
+return['🟢 Active','bVert'];}
 async function adminAccueil(){
 zone().innerHTML='<div class="vide"><div>⏳</div>Chargement...</div>';
-var bs=await chargerBoutiques(),ps=await chargerPaiements();
+var boutiques=await toutesBoutiques();
 var debutMois=new Date();debutMois.setDate(1);debutMois.setHours(0,0,0,0);
-var encaisse=ps.filter(function(p){return p.date>=debutMois.getTime();}).reduce(function(s,p){return s+Number(p.montant||0);},0);
-var actives=bs.filter(function(b){return statutBoutique(b).cle=='Actives';});
-var bientot=bs.filter(function(b){return statutBoutique(b).cle=='Expire bientôt';});
-var expirees=bs.filter(function(b){return statutBoutique(b).cle=='Expirées';});
-var nouvelles=bs.filter(function(b){return (b.dateCreation||0)>=debutMois.getTime();}).length;
-$('pointCloche').style.display=(bientot.length||expirees.length)?'block':'none';
-zone().innerHTML='<h2>'+salutation()+', Admin 👋</h2><p class="sous">Voici ton business aujourd\'hui</p>'
-+'<div class="grande"><small>Encaissé ce mois-ci</small><div class="montant">'+F(encaisse)+'</div>'
-+'<small>'+actives.length+' boutiques actives · +'+nouvelles+' ce mois-ci</small></div>'
+var paiements=await db.collection('paiementsAdmin').get();
+var encaisse=0,dernier=null;
+paiements.forEach(function(d){var p=d.data();
+if(p.date>=debutMois.getTime())encaisse+=Number(p.montant||0);
+if(!dernier||p.date>dernier.date)dernier=p;});
+var actives=boutiques.filter(function(b){return etatBoutique(b)[0]=='🟢 Active';}).length;
+var alertes=boutiques.filter(function(b){return etatBoutique(b)[0]!='🟢 Active';});
+zone().innerHTML='<h2>'+salutation()+', '+esc(moi.nom)+' 👑</h2>'
++'<p class="sous">Ton tableau de bord d\'administrateur</p>'
++'<div class="grande"><small>💰 Encaissé ce mois-ci</small>'
++'<div class="montant">'+F(encaisse)+'</div>'
++'<small>'+(dernier?'Dernier paiement : '+esc(dernier.boutiqueNom)+' · '+F(dernier.montant)+' · '+ilYA(dernier.date):'Aucun paiement ce mois-ci')+'</small></div>'
 +'<div class="stats3">'
-+'<div class="stat" onclick="filtreBoutiques=\'Actives\';aller(\'adminBoutiques\')"><div class="rond" style="background:#dcfce7">🏪</div><div class="libelle">Boutiques</div><div class="chiffre">'+bs.length+'</div><small>'+actives.length+' actives</small></div>'
-+'<div class="stat" onclick="filtreBoutiques=\'Expire bientôt\';aller(\'adminBoutiques\')"><div class="rond" style="background:#fef3c7">⏰</div><div class="libelle">Expire bientôt</div><div class="chiffre">'+bientot.length+'</div><small>Cette semaine</small></div>'
-+'<div class="stat" onclick="filtreBoutiques=\'Expirées\';aller(\'adminBoutiques\')"><div class="rond" style="background:#fee2e2">⛔</div><div class="libelle">En retard</div><div class="chiffre">'+expirees.length+'</div><small>À relancer</small></div></div>'
-+'<button class="plein" onclick="creerBoutiqueForm()">➕ Créer une boutique</button>'
-+'<div class="ligne"><h3 style="margin:14px 0 4px">Alertes</h3><span class="badge bOrange">'+(bientot.length+expirees.length)+'</span></div>'
-+(bientot.concat(expirees).slice(0,6).map(function(b){var st=statutBoutique(b);
-return '<div class="carte"><div class="ligne"><div style="display:flex;gap:11px;align-items:center">'
-+'<div class="initiales">'+(b.photo?'<img src="'+b.photo+'">':esc((b.nom||'?').charAt(0).toUpperCase()))+'</div>'
-+'<div><b>'+esc(b.nom)+'</b><br><small>'+esc(b.patronNom||'')+' · fin le '+dateCourte(b.dateFin)+'</small></div></div>'
-+'<span class="badge '+st.classe+'">'+st.texte+'</span></div>'
-+'<div style="display:flex;gap:9px;margin-top:11px">'
-+(b.telephone?'<button class="petit vert" style="flex:1" onclick="relancerWhatsApp(\''+esc(b.telephone)+'\',\''+esc(b.nom)+'\')">💬 Relancer</button>':'')
-+'<button class="petit blanc" style="flex:1" onclick="ficheBoutique(\''+b.id+'\')">Voir</button></div></div>';}).join('')
-||'<div class="carte">✅ Aucune alerte, tous tes clients sont à jour</div>')
-+'<h3>Derniers paiements</h3>'
-+(ps.slice(0,5).map(lignePaiement).join('')||'<div class="carte">Aucun paiement pour le moment</div>');}
-function relancerWhatsApp(tel,nom){
-var num=String(tel).replace(/[^0-9]/g,'');if(num.length==8)num='228'+num;
-var msg=encodeURIComponent('Bonjour, c\'est Gestion. L\'abonnement de '+nom+' arrive à échéance. Pense à renouveler pour continuer sans interruption. Merci !');
-window.open('https://wa.me/'+num+'?text='+msg,'_blank');}
-function lignePaiement(p){
-return '<div class="carte" style="display:flex;gap:12px;align-items:center;padding:13px 16px">'
-+'<div class="initiales" style="background:#dcfce7">💳</div>'
-+'<div style="flex:1"><b>'+esc(p.boutiqueNom||'')+'</b><br><small>'+dateCourte(p.date)+' · '+p.dureeMois+' mois</small></div>'
-+'<b class="prix">+ '+F(p.montant)+'</b></div>';}
++'<div class="stat"><div class="rond" style="background:#e6f7f5">🏪</div><div class="libelle">Boutiques</div>'
++'<div class="chiffre">'+boutiques.length+'</div><small>Au total</small></div>'
++'<div class="stat"><div class="rond" style="background:#dcfce7">🟢</div><div class="libelle">Actives</div>'
++'<div class="chiffre">'+actives+'</div><small>En règle</small></div>'
++'<div class="stat"><div class="rond" style="background:#fee2e2">⚠️</div><div class="libelle">Alertes</div>'
++'<div class="chiffre">'+alertes.length+'</div><small>À gérer</small></div></div>'
++'<button class="plein" onclick="creerBoutique()">➕ Créer une boutique client</button>'
++(alertes.length?'<h3>⚠️ À surveiller</h3>'+alertes.map(carteBoutique).join(''):'')
++'<h3>🏪 Tes boutiques</h3>'
++(boutiques.length?boutiques.slice(0,6).map(carteBoutique).join('')
+:'<div class="vide"><div>🏪</div>Aucune boutique pour le moment.<br>Crée ta première boutique client !</div>');}
+function carteBoutique(b){
+var e=etatBoutique(b);
+return '<div class="carte" onclick="ficheBoutique(\''+b.id+'\')">'
++'<div class="ligne"><div style="display:flex;gap:11px;align-items:center">'
++'<div class="initiales">'+esc((b.nom||'?').charAt(0).toUpperCase())+'</div>'
++'<div><b>'+esc(b.nom)+'</b><br><small>👑 '+esc(b.patronNom)+' · 📍 '+esc(b.ville||'')+'</small></div></div>'
++'<span class="badge '+e[1]+'">'+e[0]+'</span></div>'
++'<div class="ligne" style="margin-top:9px"><small>Formule '+esc(b.formule||'—')+' · '+F(b.prixMensuel)+'/mois</small>'
++'<small>Jusqu\'au <b>'+dateCourte(b.dateFin)+'</b></small></div></div>';}
 async function adminBoutiques(){
-await chargerBoutiques();
-zone().innerHTML='<div class="ligne"><h2>Mes boutiques</h2>'
-+'<button class="petit" onclick="creerBoutiqueForm()">➕</button></div>'
-+'<p class="sous">'+boutiquesCache.length+' boutique(s) clientes</p>'
-+'<input placeholder="🔎 Rechercher une boutique, un patron..." value="'+esc(rechercheB)+'" oninput="rechercheB=this.value;dessinerBoutiques()">'
-+'<div class="pastilles">'+['Tout','Actives','Expire bientôt','Expirées'].map(function(f){
-return '<div class="pastille '+(filtreBoutiques==f?'actif':'')+'" onclick="filtreBoutiques=\''+f+'\';adminBoutiques()">'+f+'</div>';}).join('')+'</div>'
-+'<div id="listeBoutiques"></div>';
-dessinerBoutiques();}
-function dessinerBoutiques(){
-var liste=boutiquesCache.filter(function(b){
-return (filtreBoutiques=='Tout'||statutBoutique(b).cle==filtreBoutiques)
-&&(b.nom+' '+(b.patronNom||'')+' '+(b.ville||'')).toLowerCase().indexOf(rechercheB.toLowerCase())>=0;});
-$('listeBoutiques').innerHTML=liste.length?liste.map(function(b){var st=statutBoutique(b);
-return '<div class="produit" onclick="ficheBoutique(\''+b.id+'\')">'
-+'<div class="initiales">'+(b.photo?'<img src="'+b.photo+'">':esc((b.nom||'?').charAt(0).toUpperCase()))+'</div>'
-+'<div style="flex:1"><b>'+esc(b.nom)+'</b><br><small>'+esc(b.patronNom||'')+' · '+esc(b.ville||'')+'</small>'
-+'<br><small>Fin : '+dateCourte(b.dateFin)+'</small></div>'
-+'<span class="badge '+st.classe+'">'+st.texte+'</span></div>';}).join('')
-:'<div class="vide"><div>🏪</div>Aucune boutique ici</div>';}
-function creerBoutiqueForm(){
-dureeChoisie=1;photoBoutique='';
-zone().innerHTML='<h2>Créer une boutique 🏪</h2><p class="sous">Le patron vient de payer, tu crées son accès</p>'
-+'<div class="photoZone" onclick="document.getElementById(\'photoBInput\').click()" id="photoBZone">📷 Photo ou logo de la boutique</div>'
-+'<input type="file" id="photoBInput" accept="image/*" style="display:none" onchange="lirePhotoBoutique(this)">'
+var boutiques=await toutesBoutiques();
+zone().innerHTML='<h2>Boutiques 🏪</h2><p class="sous">'+boutiques.length+' boutique(s) cliente(s)</p>'
++'<button class="plein" onclick="creerBoutique()">➕ Créer une boutique client</button>'
++(boutiques.length?boutiques.map(carteBoutique).join('')
+:'<div class="vide"><div>🏪</div>Aucune boutique</div>');}
+function creerBoutique(){
+ouvrirModal('<h3 style="margin-top:0">➕ Nouvelle boutique client</h3>'
++'<p class="sous">Tu crées le patron. Il se connectera avec son nom et son PIN, '
++'et lui créera ses vendeurs.</p>'
 +'<label>Nom de la boutique</label><input id="cbNom" placeholder="Ex : Boutique Amina">'
-+'<label>Ville / Quartier</label><input id="cbVille" placeholder="Ex : Bè, Lomé">'
++'<label>Ville</label><input id="cbVille" placeholder="Ex : Lomé" value="Lomé">'
 +'<label>Nom du patron</label><input id="cbPatron" placeholder="Ex : Amina">'
-+'<label>Téléphone du patron</label><input id="cbTel" type="tel" placeholder="+228 90 00 00 00">'
-+'<label>Montant payé (FCFA)</label><input id="cbMontant" type="number" placeholder="Ex : 12000">'
-+'<label>Durée d\'abonnement</label><div class="durees" id="durees">'
-+[1,3,6,12].map(function(m){return '<div class="duree '+(m==1?'choisi':'')+'" onclick="choisirDuree('+m+')">'+m+' mois</div>';}).join('')+'</div>'
-+'<button class="plein" onclick="validerCreationBoutique()">✅ Créer et activer</button>'
-+'<button class="plein blanc" onclick="aller(\'adminBoutiques\')">← Retour</button>';}
-function choisirDuree(m){dureeChoisie=m;
-document.querySelectorAll('.duree').forEach(function(el,i){el.classList.toggle('choisi',[1,3,6,12][i]==m);});}
-function lirePhotoBoutique(input){
-var f=input.files[0];if(!f)return;
-var img=new Image(),lecteur=new FileReader();
-lecteur.onload=function(){img.onload=function(){
-var c=document.createElement('canvas'),max=420;
-var ratio=Math.min(1,max/Math.max(img.width,img.height));
-c.width=img.width*ratio;c.height=img.height*ratio;
-c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-photoBoutique=c.toDataURL('image/jpeg',.72);
-$('photoBZone').innerHTML='<img src="'+photoBoutique+'" style="width:90px;height:90px;object-fit:cover;border-radius:16px">';
-};img.src=lecteur.result;};
-lecteur.readAsDataURL(f);}
-function ajouterMois(t,mois){var d=new Date(t);d.setMonth(d.getMonth()+mois);return d.getTime();}
-function genererPin(){return String(Math.floor(1000+Math.random()*9000));}
-async function validerCreationBoutique(){
-var nom=$('cbNom').value.trim(),patron=$('cbPatron').value.trim();
-var montant=Number($('cbMontant').value||0);
-if(!nom||!patron){toast('Nom de la boutique et nom du patron obligatoires');return;}
++'<label>PIN du patron (4 chiffres, tu le lui donnes)</label>'
++'<input id="cbPin" type="tel" maxlength="6" placeholder="Ex : 1234">'
++'<label>Formule</label><select id="cbFormule">'
++'<option>Essentiel</option><option>Pro</option><option>Premium</option></select>'
++'<label>Prix par mois (FCFA)</label><input id="cbPrix" type="number" value="5000">'
++'<label>Durée offerte / payée (mois)</label><input id="cbMois" type="number" value="1">'
++'<button class="plein vert" onclick="validerBoutique()">✅ Créer la boutique</button>'
++'<button class="plein blanc" onclick="fermerModal()">Annuler</button>');}
+async function validerBoutique(){
+var nom=$('cbNom').value.trim(),patron=$('cbPatron').value.trim(),pin=$('cbPin').value.trim();
+if(!nom||!patron||pin.length<4){toast('Boutique, nom du patron et PIN de 4 chiffres');return;}
 try{
-if(await trouverBoutique(nom)){toast('Une boutique porte déjà ce nom');return;}
-var pin=genererPin(),maintenant=Date.now();
+var deja=await db.collection('boutiques')
+.where('patronNomLower','==',bas(patron)).where('patronPin','==',pin).limit(1).get();
+if(!deja.empty){toast('Ce nom + PIN existe déjà, change le PIN');return;}
+var mois=Number($('cbMois').value||1);
 var doc=await db.collection('boutiques').add({
-nom:nom,nomLower:bas(nom),ville:$('cbVille').value.trim()||'Lomé',
-patronNom:patron,patronNomLower:bas(patron),patronPin:pin,
-telephone:$('cbTel').value.trim(),photo:photoBoutique,
-statut:'actif',objectif:200000,dateCreation:maintenant,
-dateFin:ajouterMois(maintenant,dureeChoisie)});
-await db.collection('paiementsAdmin').add({boutiqueId:doc.id,boutiqueNom:nom,montant:montant,dureeMois:dureeChoisie,date:maintenant});
-ouvrirModal('<h3 style="margin-top:0">🎉 Boutique créée et activée</h3>'
-+'<p>Donne ces accès au patron, il se connecte dans la carte <b>Patron</b> :</p>'
-+'<div class="carte"><div class="ligne"><span>Boutique</span><b>'+esc(nom)+'</b></div>'
-+'<div class="ligne" style="margin-top:8px"><span>Nom</span><b>'+esc(patron)+'</b></div>'
-+'<div class="ligne" style="margin-top:8px"><span>PIN provisoire</span><b style="font-size:24px" class="prix">'+pin+'</b></div>'
-+'<div class="ligne" style="margin-top:8px"><span>Abonnement jusqu\'au</span><b>'+dateCourte(ajouterMois(maintenant,dureeChoisie))+'</b></div></div>'
-+'<button class="plein" onclick="fermerModal();aller(\'adminBoutiques\')">Terminé</button>');
+nom:nom,ville:$('cbVille').value.trim(),patronNom:patron,patronNomLower:bas(patron),
+patronPin:pin,formule:$('cbFormule').value,prixMensuel:Number($('cbPrix').value||0),
+objectif:200000,statut:'active',dateCreation:Date.now(),
+dateFin:Date.now()+mois*30*86400000});
+fermerModal();
+ouvrirModal('<div style="text-align:center"><div style="font-size:52px">🎉</div>'
++'<h3>Boutique créée !</h3><p>Donne ceci au patron :</p>'
++'<div class="carte" style="background:#e6f7f5"><b>Nom : '+esc(patron)+'</b><br>'
++'<b>PIN : '+esc(pin)+'</b></div>'
++'<p><small>Il ouvre le lien, met son nom et son PIN, '
++'et il arrive directement sur son interface.</small></p>'
++'<button class="plein" onclick="fermerModal();aller(\'boutiques\')">Parfait</button></div>');
+majCloche();
 }catch(e){toast('Erreur : '+e.message);}}
 async function ficheBoutique(id){
 var doc=await db.collection('boutiques').doc(id).get();
 if(!doc.exists){toast('Boutique introuvable');return;}
-var b=doc.data();b.id=id;var st=statutBoutique(b);
-var ps=(await chargerPaiements()).filter(function(p){return p.boutiqueId==id;});
-zone().innerHTML='<div class="ligne"><h2>'+esc(b.nom)+'</h2><span class="badge '+st.classe+'">'+st.texte+'</span></div>'
-+'<p class="sous">'+esc(b.patronNom||'')+' · '+esc(b.ville||'')+'</p>'
+var b=doc.data();b.id=id;var e=etatBoutique(b);
+var nbVendeurs=0;
+try{var vs=await db.collection('vendeurs').where('boutiqueId','==',id).get();
+nbVendeurs=vs.size;}catch(err){}
+zone().innerHTML='<h2>'+esc(b.nom)+' 🏪</h2>'
++'<p class="sous"><span class="badge '+e[1]+'">'+e[0]+'</span></p>'
 +'<div class="carte">'
-+'<div class="ligne"><span>📞 Téléphone</span><b>'+esc(b.telephone||'—')+'</b></div>'
-+'<div class="ligne" style="margin-top:9px"><span>📅 Créée le</span><b>'+dateCourte(b.dateCreation)+'</b></div>'
-+'<div class="ligne" style="margin-top:9px"><span>⏰ Abonnement jusqu\'au</span><b>'+dateCourte(b.dateFin)+'</b></div></div>'
-+'<button class="plein vert" onclick="renouvelerForm(\''+id+'\',\''+esc(b.nom)+'\')">💳 Renouveler l\'abonnement</button>'
-+(b.telephone?'<button class="plein blanc" onclick="relancerWhatsApp(\''+esc(b.telephone)+'\',\''+esc(b.nom)+'\')">💬 Relancer sur WhatsApp</button>':'')
-+'<button class="plein blanc" onclick="reinitialiserPinPatron(\''+id+'\',\''+esc(b.nom)+'\')">🔑 Réinitialiser le PIN du patron</button>'
++'<div class="ligne"><span>👑 Patron</span><b>'+esc(b.patronNom)+'</b></div>'
++'<div class="ligne" style="margin-top:8px"><span>🔑 Son PIN</span><b>'+esc(b.patronPin)+'</b></div>'
++'<div class="ligne" style="margin-top:8px"><span>📍 Ville</span><b>'+esc(b.ville||'—')+'</b></div>'
++'<div class="ligne" style="margin-top:8px"><span>🧑‍💼 Vendeurs</span><b>'+nbVendeurs+'</b></div>'
++'<div class="ligne" style="margin-top:8px"><span>📦 Formule</span><b>'+esc(b.formule||'—')+'</b></div>'
++'<div class="ligne" style="margin-top:8px"><span>💰 Prix</span><b>'+F(b.prixMensuel)+' / mois</b></div>'
++'<div class="ligne" style="margin-top:8px"><span>📅 Créée le</span><b>'+dateCourte(b.dateCreation)+'</b></div>'
++'<div class="ligne" style="margin-top:8px"><span>⏳ Abonnement jusqu\'au</span><b>'+dateCourte(b.dateFin)+'</b></div></div>'
++'<button class="plein vert" onclick="renouveler(\''+id+'\','+Number(b.prixMensuel||0)+',\''+esc(b.nom)+'\')">💰 Enregistrer un paiement / renouveler</button>'
 +(b.statut=='suspendu'
-?'<button class="plein vert" onclick="changerStatut(\''+id+'\',\'actif\')">▶️ Réactiver la boutique</button>'
-:'<button class="plein rouge" onclick="changerStatut(\''+id+'\',\'suspendu\')">⛔ Suspendre la boutique</button>')
-+'<h3>Historique des paiements</h3>'
-+(ps.map(lignePaiement).join('')||'<div class="carte">Aucun paiement</div>')
-+'<button class="plein blanc" onclick="aller(\'adminBoutiques\')">← Retour aux boutiques</button>';}
-function renouvelerForm(id,nom){
-dureeChoisie=1;
-ouvrirModal('<h3 style="margin-top:0">💳 Renouveler '+esc(nom)+'</h3>'
-+'<label>Montant reçu (FCFA)</label><input id="renMontant" type="number" placeholder="Ex : 12000">'
-+'<label>Durée</label><div class="durees">'
-+[1,3,6,12].map(function(m){return '<div class="duree '+(m==1?'choisi':'')+'" onclick="choisirDuree('+m+')">'+m+' mois</div>';}).join('')+'</div>'
-+'<button class="plein vert" onclick="validerRenouvellement(\''+id+'\',\''+esc(nom)+'\')">✅ Valider le renouvellement</button>'
+?'<button class="plein" onclick="changerStatut(\''+id+'\',\'active\')">🟢 Réactiver la boutique</button>'
+:'<button class="plein orange" onclick="changerStatut(\''+id+'\',\'suspendu\')">⛔ Suspendre la boutique</button>')
++'<button class="plein blanc" onclick="aller(\'boutiques\')">← Retour aux boutiques</button>'
++'<button class="plein rouge" onclick="supprimerBoutique(\''+id+'\',\''+esc(b.nom)+'\')">🗑️ Supprimer définitivement</button>';}
+function renouveler(id,prix,nom){
+ouvrirModal('<h3 style="margin-top:0">💰 Paiement de '+esc(nom)+'</h3>'
++'<label>Montant reçu (FCFA)</label><input id="rnMontant" type="number" value="'+prix+'">'
++'<label>Pour combien de mois ?</label><input id="rnMois" type="number" value="1">'
++'<label>Moyen</label><select id="rnMoyen"><option>Espèces</option><option>Flooz</option>'
++'<option>T-Money</option><option>Autre</option></select>'
++'<button class="plein vert" onclick="validerRenouvellement(\''+id+'\',\''+esc(nom)+'\')">✅ Valider le paiement</button>'
 +'<button class="plein blanc" onclick="fermerModal()">Annuler</button>');}
 async function validerRenouvellement(id,nom){
-var montant=Number($('renMontant').value||0);
-var doc=await db.collection('boutiques').doc(id).get();
-var base=Math.max(Date.now(),doc.data().dateFin||0);
-var nouvelleFin=ajouterMois(base,dureeChoisie);
-await db.collection('boutiques').doc(id).update({dateFin:nouvelleFin,statut:'actif'});
-await db.collection('paiementsAdmin').add({boutiqueId:id,boutiqueNom:nom,montant:montant,dureeMois:dureeChoisie,date:Date.now()});
-fermerModal();toast('✅ Renouvelé jusqu\'au '+dateCourte(nouvelleFin));ficheBoutique(id);}
+var montant=Number($('rnMontant').value||0),mois=Number($('rnMois').value||1);
+var doc=await db.collection('boutiques').doc(id).get();var b=doc.data();
+var depart=Math.max(Date.now(),b.dateFin||0);
+await db.collection('boutiques').doc(id).update(
+{dateFin:depart+mois*30*86400000,statut:'active'});
+await db.collection('paiementsAdmin').add(
+{boutiqueId:id,boutiqueNom:nom,montant:montant,mois:mois,moyen:$('rnMoyen').value,date:Date.now()});
+fermerModal();toast('✅ Paiement enregistré, abonnement prolongé');
+ficheBoutique(id);majCloche();}
 async function changerStatut(id,statut){
-if(statut=='suspendu'&&!confirm('Suspendre cette boutique ? Le patron et ses vendeurs ne pourront plus entrer.'))return;
 await db.collection('boutiques').doc(id).update({statut:statut});
-toast(statut=='suspendu'?'⛔ Boutique suspendue':'▶️ Boutique réactivée');ficheBoutique(id);}
-async function reinitialiserPinPatron(id,nom){
-var pin=genererPin();
-await db.collection('boutiques').doc(id).update({patronPin:pin});
-ouvrirModal('<h3 style="margin-top:0">🔑 Nouveau PIN</h3>'
-+'<p>Donne ce nouveau PIN au patron de <b>'+esc(nom)+'</b> :</p>'
-+'<div class="montant prix" style="text-align:center">'+pin+'</div>'
-+'<button class="plein" onclick="fermerModal()">Terminé</button>');}
+toast(statut=='suspendu'?'⛔ Boutique suspendue':'🟢 Boutique réactivée');
+ficheBoutique(id);majCloche();}
+async function supprimerBoutique(id,nom){
+if(!confirm('Supprimer définitivement '+nom+' ? Le patron et ses vendeurs ne pourront plus entrer.'))return;
+await db.collection('boutiques').doc(id).delete();
+toast('Boutique supprimée');aller('boutiques');majCloche();}
 async function adminPaiements(){
-var ps=await chargerPaiements();
-var total=ps.reduce(function(s,p){return s+Number(p.montant||0);},0);
-zone().innerHTML='<h2>Paiements 💳</h2><p class="sous">Total encaissé depuis le début : <b>'+F(total)+'</b></p>'
-+(ps.map(lignePaiement).join('')||'<div class="vide"><div>💳</div>Aucun paiement pour le moment</div>');}
-function adminReglages(){
-zone().innerHTML='<h2>Réglages ⚙️</h2><p class="sous">Ton espace admin</p>'
-+'<div class="carte"><div class="ligne"><span>👑 Admin</span><b>Gestion</b></div>'
-+'<div class="ligne" style="margin-top:9px"><span>🆔 UID</span><small>'+ADMIN_UID+'</small></div></div>'
-+'<label>Changer ton PIN admin</label><input id="nouveauPinAdmin" class="pin" type="tel" maxlength="6" placeholder="••••">'
-+'<button class="plein" onclick="changerPinAdmin()">💾 Changer le PIN</button>'
+var s=await db.collection('paiementsAdmin').get();
+var liste=s.docs.map(function(d){var o=d.data();o.id=d.id;return o;})
+.sort(function(a,b){return b.date-a.date;});
+var total=liste.reduce(function(t,p){return t+Number(p.montant||0);},0);
+zone().innerHTML='<h2>Paiements 💰</h2>'
++'<div class="grande"><small>Total encaissé depuis le début</small>'
++'<div class="montant">'+F(total)+'</div><small>'+liste.length+' paiement(s)</small></div>'
++(liste.length?liste.map(function(p){
+return '<div class="carte" style="display:flex;gap:12px;align-items:center;padding:13px 16px">'
++'<div class="initiales" style="background:#dcfce7">💵</div>'
++'<div style="flex:1"><b>'+esc(p.boutiqueNom)+'</b><br><small>'+dateCourte(p.date)
++' · '+esc(p.moyen||'')+' · '+(p.mois||1)+' mois</small></div>'
++'<b style="color:#16a34a">+ '+F(p.montant)+'</b></div>';}).join('')
+:'<div class="vide"><div>💰</div>Aucun paiement enregistré</div>');}
+async function adminSecurite(){
+var doc=await db.collection('config').doc('admin').get();
+var a=doc.exists?doc.data():{nom:moi.nom};
+zone().innerHTML='<h2>Sécurité 🛡️</h2><p class="sous">Ton compte administrateur</p>'
++'<div class="carte"><div class="ligne"><span>👑 Ton nom</span><b>'+esc(a.nom)+'</b></div>'
++'<div class="ligne" style="margin-top:8px"><span>🔑 Connexion</span><b>Nom + PIN</b></div></div>'
++'<label>Changer ton nom</label><input id="admNom" value="'+esc(a.nom)+'">'
++'<label>Nouveau PIN (laisser vide pour garder)</label>'
++'<input id="admPin" type="tel" maxlength="6" placeholder="Nouveau PIN">'
++'<button class="plein" onclick="enregistrerAdmin()">💾 Enregistrer</button>'
 +'<button class="plein blanc" onclick="installerApp()">📲 Télécharger l\'application</button>'
 +'<button class="plein rouge" onclick="deconnexion()">🚪 Se déconnecter</button>';}
-async function changerPinAdmin(){
-var pin=$('nouveauPinAdmin').value.trim();
-if(pin.length<4){toast('PIN : 4 chiffres minimum');return;}
-await db.collection('config').doc('admin').set({uid:ADMIN_UID,pin:pin},{merge:true});
-toast('✅ PIN admin changé');}
-/* ===== FIN PARTIE 1 : colle la partie 2 juste apres cette ligne ===== */
+async function enregistrerAdmin(){
+var nom=$('admNom').value.trim();if(!nom){toast('Donne un nom');return;}
+var maj={nom:nom,nomLower:bas(nom)};
+if($('admPin').value.trim().length>=4)maj.pin=$('admPin').value.trim();
+await db.collection('config').doc('admin').update(maj);
+moi.nom=nom;$('qui').textContent='👑 '+nom;sauverSession();
+toast('✅ Compte admin mis à jour');}
+/* FIN PARTIE 1 */
  /* ===== PATRON / VENDEUR ===== */
 function ligneActivite(a){
 var fond=a.icone=='📱'?'#dbeafe':(a.icone=='📒'?'#fef3c7':(a.icone=='💵'?'#dcfce7':'#e6f7f5'));
@@ -471,7 +513,7 @@ d.jour.forEach(function(x){var hh=new Date(x.date).getHours()-8;
 if(hh>=0&&hh<13)parHeure[hh]+=Number(x.total||0);});
 var maxH=Math.max.apply(null,parHeure.concat([1]));
 var pts=parHeure.map(function(v,i){return (i*25)+','+(52-(v/maxH*42)).toFixed(1);}).join(' ');
-zone().innerHTML='<h2>'+salutation()+', Patron 👋</h2>'
+zone().innerHTML='<h2>'+salutation()+', '+esc(moi.nom)+' 👋</h2>'
 +'<p class="sous">Voici l\'état de votre boutique aujourd\'hui <span class="badge bTurq">📍 '
 +esc(boutique.ville||'Lomé')+', Togo</span></p>'
 +'<div class="grande"><div class="ligne"><small>Ventes d\'aujourd\'hui</small>'
@@ -776,11 +818,13 @@ ouvrirModal('<h3 style="margin-top:0">📊 Rapport du jour</h3>'
 +'<div class="ligne" style="padding:9px 0"><span>📒 Nouvelles dettes</span><b>'+F(dettesJour)+'</b></div>'
 +'<div class="ligne" style="padding:9px 0"><span>🧾 Nombre de ventes</span><b>'+d.jour.length+'</b></div>'
 +'<button class="plein" onclick="fermerModal()">Fermer</button>');}
-/* ===== VENDEURS / SECURITE / CAISSE ===== */
+/* ===== VENDEURS : LE PATRON LES CREE ICI ===== */
 async function patronVendeurs(){
-var vendeurs=await tout('vendeurs');
+var snap=await db.collection('vendeurs').where('boutiqueId','==',boutique.id).get();
+var vendeurs=snap.docs.map(function(d){var o=d.data();o.id=d.id;return o;});
 zone().innerHTML='<h2>Mes vendeurs 👥</h2>'
-+'<p class="sous">Chaque vendeur se connecte avec : <b>'+esc(boutique.nom)+'</b> + son nom + son PIN.</p>'
++'<p class="sous">Ton vendeur se connecte sur la même page que toi, avec juste son nom et son PIN. '
++'L\'application le reconnaîtra.</p>'
 +'<button class="plein" onclick="ajouterVendeur()">➕ Ajouter un vendeur</button>'
 +(vendeurs.length?vendeurs.map(function(v){
 return '<div class="carte"><div class="ligne"><div style="display:flex;gap:11px;align-items:center">'
@@ -798,12 +842,14 @@ ouvrirModal('<h3 style="margin-top:0">➕ Nouveau vendeur</h3>'
 async function validerVendeur(){
 var nom=$('vNom').value.trim(),pin=$('vPin').value.trim();
 if(!nom||pin.length<4){toast('Nom et PIN de 4 chiffres minimum');return;}
-await ref('vendeurs').add({nom:nom,nomLower:bas(nom),pin:pin,date:Date.now()});
+await db.collection('vendeurs').add({nom:nom,nomLower:bas(nom),pin:pin,
+boutiqueId:boutique.id,boutiqueNom:boutique.nom,date:Date.now()});
 await activite('Nouveau vendeur : '+nom,'👥',0);
-fermerModal();toast('✅ Vendeur créé');patronVendeurs();}
+fermerModal();toast('✅ Vendeur créé : '+nom+' / '+pin);patronVendeurs();}
 async function supprimerVendeur(id){
 if(!confirm('Retirer ce vendeur ?'))return;
-await ref('vendeurs').doc(id).delete();patronVendeurs();}
+await db.collection('vendeurs').doc(id).delete();patronVendeurs();}
+/* ===== SECURITE / CAISSE / REGLAGES ===== */
 async function pageSecurite(){
 var actes=(await tout('activites')).sort(function(a,b){return b.date-a.date;}).slice(0,15);
 zone().innerHTML='<h2>Sécurité 🛡️</h2><p class="sous">Qui fait quoi dans ta boutique</p>'
@@ -872,7 +918,7 @@ patronNomLower:bas($('rPatron').value),objectif:Number($('rObjectif').value||200
 if($('rPin').value.trim().length>=4)maj.patronPin=$('rPin').value.trim();
 await db.collection('boutiques').doc(boutique.id).update(maj);
 boutique.ville=maj.ville;boutique.objectif=maj.objectif;moi.nom=maj.patronNom;
-$('qui').textContent='👑 '+moi.nom;sauverSession();
+$('qui').textContent='🏪 '+moi.nom;sauverSession();
 toast('✅ Réglages enregistrés');aller('accueil');}
 /* ===== DEMARRAGE ===== */
 if('serviceWorker' in navigator){
@@ -881,4 +927,7 @@ afficherBarreInstall();
 restaurer();
 </script>
 </body>
-</html> 
+</html>
+</script>
+</body>
+</html>
