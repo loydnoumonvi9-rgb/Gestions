@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f9d58" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>Gestion — Contrôle et Gestion</title>
+  <style>
+    :root {
+      --bg: #f3f8f5;
+      --surface: #ffffff;
+      --surface-soft: #eaf5ef;
+      --border: #d7e6de;
+      --text: #10231c;
+      --muted: #5a6d65;
+      --green: #0f9d58;
+      --green-dark: #0a7a43;
+      --blue: #1a73e8;
+      --amber: #f59e0b;
+      --danger: #dc2626;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(180deg, #e7f5ee 0%, var(--bg) 35%, #f8fbf9 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+    .container { max-width: 520px; margin: 0 auto; padding: 14px 14px 92px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(16, 35, 28, 0.04);
+    }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+
+    /* Header & Logo G */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-g {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--green), #057a55);
+      color: #fff; font-weight: 900; font-size: 22px;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .title { font-weight: 800; font-size: 16px; line-height: 1.1; }
+    .subtitle { font-size: 12px; color: var(--muted); }
+
+    /* Boutons & badges */
+    button {
+      border: 0; border-radius: 12px; padding: 11px 14px;
+      font-weight: 700; font-size: 14px; cursor: pointer;
+      background: var(--green); color: #fff;
+    }
+    button:hover { background: var(--green-dark); }
+    button.secondary { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    button.grad { background: linear-gradient(90deg, var(--green), var(--blue)); color: #fff; }
+    button.sm { padding: 7px 10px; font-size: 12px; border-radius: 10px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: var(--surface-soft); color: var(--green-dark);
+    }
+    .pill.warn { background: #fef3c7; color: #92400e; }
+    .pill.err { background: #fee2e2; color: #991b1b; }
+
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    input, select {
+      width: 100%; padding: 11px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: #fff; color: var(--text); font-size: 14px;
+    }
+
+    /* Onboarding */
+    .progress-track { height: 6px; background: #dcebe3; border-radius: 999px; overflow: hidden; margin: 10px 0 14px; }
+    .progress-fill { height: 100%; width: 33%; background: linear-gradient(90deg, var(--green), var(--blue)); }
+    .choice-card {
+      border: 2px solid var(--border); border-radius: 16px; padding: 14px;
+      background: #fff; margin-bottom: 10px; cursor: pointer;
+    }
+    .choice-card.active { border-color: var(--green); background: #f2fbf6; }
+
+    /* Stepper Ajout Produit */
+    .steps { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 12px; font-weight: 700; }
+    .step-dot {
+      width: 26px; height: 26px; border-radius: 999px; display: inline-grid; place-items: center;
+      background: #e5ece8; color: var(--muted); margin-right: 6px;
+    }
+    .step-dot.active { background: var(--green); color: #fff; }
+    .drop-photo {
+      border: 2px dashed #86efac; background: #f3fdf7; border-radius: 14px;
+      padding: 16px; text-align: center; margin-bottom: 12px;
+    }
+    .qty-box { display: flex; align-items: center; gap: 10px; }
+    .qty-btn { width: 42px; height: 42px; border-radius: 12px; font-size: 20px; padding: 0; }
+
+    /* Caisse Vendeur */
+    .hero-green {
+      background: linear-gradient(135deg, #0f9d58, #0b7a46);
+      color: #fff; border-radius: 18px; padding: 14px; margin-bottom: 12px;
+    }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+    .chip {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; color: var(--text); font-size: 12px; font-weight: 700; white-space: nowrap;
+    }
+    .chip.active { background: var(--green); color: #fff; border-color: var(--green); }
+    .prod-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 10px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    }
+    .prod-thumb {
+      width: 100%; height: 78px; object-fit: cover; border-radius: 10px; background: #f1f5f3;
+    }
+    .pay-btn {
+      border: 1.5px solid var(--border); background: #fff; color: var(--text);
+      border-radius: 12px; padding: 10px 6px; font-size: 12px; font-weight: 800; text-align: center;
+    }
+    .pay-btn.active { border-color: var(--green); background: #eefaf3; color: var(--green-dark); }
+
+    /* Styles Partie 2 (Patron, Entrée Stock, Dettes, Clôture) */
+    .hero-dark {
+      background: linear-gradient(135deg, #0b5d3b, #0f9d58);
+      color: #fff; border-radius: 18px; padding: 14px; margin-bottom: 12px;
+    }
+    .alert-red {
+      background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
+      border-radius: 14px; padding: 12px; margin-bottom: 12px;
+    }
+    .kpi-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .kpi-box { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 10px; }
+    .bars { display: flex; align-items: flex-end; gap: 6px; height: 90px; padding-top: 10px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .bar { width: 100%; border-radius: 8px 8px 0 0; background: #0f9d58; min-height: 6px; }
+    .bar.blue { background: #2563eb; }
+    .debt-card { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: #fff; margin-bottom: 8px; }
+    .debt-card.late { border-color: #fca5a5; background: #fff8f8; }
+    .confirm-badge {
+      width: 64px; height: 64px; border-radius: 999px; margin: 0 auto 10px;
+      background: #dcfce7; color: #0f9d58; display: grid; place-items: center; font-size: 32px; font-weight: 900;
+    }
+    .wa-box { background: #e7f8ee; border: 1px solid #86efac; border-radius: 12px; padding: 10px; font-size: 13px; margin: 10px 0; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: #fff; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; padding: 8px 6px;
+    }
+    .nav-btn { background: transparent; color: var(--muted); font-size: 12px; padding: 6px 10px; }
+    .nav-btn.active { color: var(--green); background: #eefaf3; }
+    .toast {
+      position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
+      background: #10231c; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; z-index: 60;
+    }
+    @media print {
+      .topbar, .bottom-nav, #toast, .no-print { display: none !important; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR COMMUNE + BOUTON INSTALLATION AUTO-MASQUÉ -->
+  <header class="topbar">
+    <div class="container between" style="padding-top:10px; padding-bottom:10px;">
+      <div class="brand">
+        <div class="logo-g">G</div>
+        <div>
+          <div class="title">Gestion</div>
+          <div class="subtitle">Contrôle et Gestion</div>
+        </div>
+      </div>
+      <div class="row">
+        <button id="installAppBtn" type="button" class="sm grad hidden">Installer</button>
+        <button id="logoutBtn" type="button" class="sm secondary hidden">Quitter</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. CONNEXION UNIQUE -->
+    <section id="authSection" class="card" style="margin-top:18px;">
+      <h2 style="margin:0 0 4px;">Connexion</h2>
+      <div class="subtitle" style="margin-bottom:14px;">Accès unique Super Admin, Patron et Vendeur</div>
+      <form id="loginForm">
+        <div style="margin-bottom:10px;">
+          <label>E-mail</label>
+          <input id="loginEmail" type="email" required placeholder="patron@boutique.tg" />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label>Mot de passe</label>
+          <input id="loginPassword" type="password" required placeholder="••••••••" />
+        </div>
+        <button type="submit" style="width:100%;">Se connecter</button>
+      </form>
+      <div id="authError" class="pill err hidden" style="margin-top:10px;"></div>
+    </section>
+
+    <!-- 2. ONBOARDING STOCK DE DÉPART -->
+    <section id="onboardingSection" class="card hidden">
+      <div class="between">
+        <span class="subtitle">Étape 1 sur 3</span>
+        <span class="subtitle">Première utilisation</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <h2 style="margin:0 0 6px;">Comment enregistrer ton stock de départ ?</h2>
+      <div class="subtitle" style="margin-bottom:12px;">Choisis la méthode la plus simple pour toi.</div>
+
+      <div id="modeSalesCard" class="choice-card active" data-mode="on_sale">
+        <div class="between">
+          <strong>Au fil des ventes</strong>
+          <span class="pill">RECOMMANDÉ</span>
+        </div>
+        <div class="subtitle" style="margin-top:4px;">Vends tout de suite, chaque produit s'enregistre à sa première vente.</div>
+      </div>
+
+      <div id="modeInventoryCard" class="choice-card" data-mode="inventory">
+        <div class="between">
+          <strong>Inventaire un à un</strong>
+          <span class="pill warn">Précis</span>
+        </div>
+        <div class="subtitle" style="margin-top:4px;">Compte ta boutique produit par produit avec photo.</div>
+      </div>
+
+      <div class="subtitle" style="text-align:center;margin:10px 0;">Tes données sont sauvegardées en sécurité.</div>
+      <button id="onboardingContinueBtn" class="grad" style="width:100%;">Continuer →</button>
+      <button id="onboardingSkipBtn" class="secondary" style="width:100%;margin-top:8px;">Je ferai ça plus tard</button>
+    </section>
+
+    <!-- 3. AJOUT PRODUIT EN 3 ÉTAPES -->
+    <section id="addProductSection" class="card hidden">
+      <div class="between" style="margin-bottom:8px;">
+        <div>
+          <h3 style="margin:0;">Nouveau produit</h3>
+          <div class="subtitle">Enregistrement un à un</div>
+        </div>
+        <span id="productProgressPill" class="pill">0 / 30</span>
+      </div>
+
+      <div class="steps">
+        <span><span class="step-dot active" id="dot1">1</span>Produit</span>
+        <span><span class="step-dot" id="dot2">2</span>Stock & Prix</span>
+        <span><span class="step-dot" id="dot3">3</span>Validation</span>
+      </div>
+
+      <div id="step1">
+        <label>Nom du produit</label>
+        <input id="pName" placeholder="Ex : Ciment 50kg" style="margin-bottom:10px;" />
+        <label>Catégorie</label>
+        <select id="pCat" style="margin-bottom:10px;">
+          <option value="Alimentation">Alimentation</option>
+          <option value="Bâtiment">Bâtiment</option>
+          <option value="Quincaillerie">Quincaillerie</option>
+          <option value="Boissons">Boissons</option>
+        </select>
+        <div class="drop-photo">
+          <div style="font-weight:800;margin-bottom:4px;">Photo du produit <span class="pill err">Obligatoire</span></div>
+          <div class="subtitle" style="margin-bottom:10px;">Compressée automatiquement (sans Storage payant)</div>
+          <div class="row" style="justify-content:center;">
+            <label class="secondary sm" style="margin:0;cursor:pointer;">
+              Prendre une photo
+              <input id="pPhotoCam" type="file" accept="image/*" capture="environment" class="hidden" />
+            </label>
+            <label class="secondary sm" style="margin:0;cursor:pointer;">
+              Galerie
+              <input id="pPhotoGal" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+          <img id="pPhotoPreview" class="prod-thumb hidden" style="height:120px;margin-top:10px;" />
+        </div>
+        <button id="toStep2Btn" style="width:100%;">Suivant →</button>
+      </div>
+
+      <div id="step2" class="hidden">
+        <label>Combien tu en as en boutique ?</label>
+        <div class="qty-box" style="margin-bottom:12px;">
+          <button type="button" class="qty-btn secondary" id="pQtyMinus">−</button>
+          <input id="pStock" type="number" value="1" min="0" style="text-align:center;font-weight:800;" />
+          <button type="button" class="qty-btn" id="pQtyPlus">+</button>
+        </div>
+        <label>Prix de vente (FCFA)</label>
+        <input id="pSell" type="number" placeholder="4500" style="margin-bottom:10px;" />
+        <label>Prix d'achat (Optionnel — pour la marge)</label>
+        <input id="pBuy" type="number" placeholder="3800" style="margin-bottom:12px;" />
+        <div class="row">
+          <button type="button" class="secondary" id="backStep1Btn" style="flex:1;">← Retour</button>
+          <button type="button" id="toStep3Btn" style="flex:2;">Suivant →</button>
+        </div>
+      </div>
+
+      <div id="step3" class="hidden">
+        <div class="card" style="background:var(--surface-soft);margin-bottom:12px;">
+          <div id="recapText" style="font-weight:700;"></div>
+        </div>
+        <div class="row">
+          <button type="button" class="secondary" id="backStep2Btn" style="flex:1;">← Retour</button>
+          <button type="button" id="saveProductBtn" style="flex:2;">Valider & Enregistrer ✓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CAISSE VENDEUR ANTI-STOCK NÉGATIF -->
+    <section id="posSection" class="hidden">
+      <div class="hero-green between">
+        <div>
+          <div style="font-size:12px;opacity:.9;">Bonjour 👋</div>
+          <div id="posUserName" style="font-size:18px;font-weight:800;">Vendeur</div>
+          <div id="posShopName" style="font-size:12px;opacity:.9;">Boutique</div>
+        </div>
+        <span class="pill" style="background:rgba(255,255,255,.18);color:#fff;">Anti-stock négatif</span>
+      </div>
+
+      <input id="posSearch" placeholder="Rechercher un produit..." style="margin-bottom:10px;" />
+      <div id="posChips" class="chips">
+        <button class="chip active" data-cat="all">Tout</button>
+        <button class="chip" data-cat="Alimentation">Alimentation</button>
+        <button class="chip" data-cat="Bâtiment">Bâtiment</button>
+        <button class="chip" data-cat="Quincaillerie">Quincaillerie</button>
+        <button class="chip" data-cat="Boissons">Boissons</button>
+      </div>
+
+      <div id="posGrid" class="grid-2" style="margin-bottom:12px;"></div>
+
+      <div class="card">
+        <div class="between" style="margin-bottom:8px;">
+          <strong>Panier</strong>
+          <span id="cartCountPill" class="pill">0 article</span>
+        </div>
+        <div id="cartList" class="subtitle" style="margin-bottom:10px;">Aucun article sélectionné.</div>
+        <div class="between" style="margin-bottom:10px;">
+          <strong>Total</strong>
+          <strong id="cartTotal" style="font-size:19px;color:var(--green-dark);">0 FCFA</strong>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:10px;">
+          <button type="button" class="pay-btn active" data-pay="cash">Espèces</button>
+          <button type="button" class="pay-btn" data-pay="flooz">Flooz</button>
+          <button type="button" class="pay-btn" data-pay="tmoney">T-Money</button>
+          <button type="button" class="pay-btn" data-pay="credit">Crédit</button>
+        </div>
+
+        <div id="creditBox" class="grid-2 hidden" style="margin-bottom:10px;">
+          <input id="creditClientName" placeholder="Nom client *" />
+          <input id="creditClientPhone" placeholder="Téléphone *" />
+        </div>
+
+        <button id="validateSaleBtn" style="width:100%;">Valider la vente ✓</button>
+      </div>
+    </section>
+
+    <!-- 5. ESPACE PARTIE 2 (PATRON, ENTRÉE STOCK, DETTES, CLÔTURE) -->
+    <section id="part2Mount" class="hidden">
+      <div class="chips no-print">
+        <button class="chip active" data-p2="p2Dash">Patron</button>
+        <button class="chip" data-p2="p2StockIn">Entrée Stock</button>
+        <button class="chip" data-p2="p2Debts">Dettes</button>
+        <button class="chip" data-p2="p2Close">Clôture & Soir</button>
+      </div>
+
+      <!-- DASHBOARD PATRON -->
+      <div id="p2Dash">
+        <div class="hero-dark">
+          <div class="between"><span style="font-size:12px;opacity:.9;">Ventes d'aujourd'hui</span><span class="pill" style="background:rgba(255,255,255,.2);color:#fff;">EN DIRECT</span></div>
+          <div id="p2TodaySales" style="font-size:26px;font-weight:900;margin:4px 0;">0 FCFA</div>
+          <div id="p2MetaLine" style="font-size:12px;opacity:.9;">0 ventes • Panier moyen 0 F</div>
+        </div>
+
+        <div id="p2GapAlert" class="alert-red hidden">
+          <div class="between">
+            <div><strong id="p2GapTitle">Alerte écart de caisse</strong><div id="p2GapSub" style="font-size:12px;"></div></div>
+            <button class="sm" style="background:#dc2626;" id="p2VerifyGapBtn">Vérifier →</button>
+          </div>
+        </div>
+
+        <div class="kpi-3">
+          <div class="kpi-box"><div class="subtitle">Espèces</div><strong id="p2CashExp">0 F</strong></div>
+          <div class="kpi-box"><div class="subtitle">MoMo</div><strong id="p2MomoExp">0 F</strong></div>
+          <div class="kpi-box"><div class="subtitle">Dettes</div><strong id="p2DebtTotal">0 F</strong></div>
+        </div>
+
+        <div class="card">
+          <div class="between" style="margin-bottom:8px;"><strong>Activité en direct</strong><span class="pill">Temps réel</span></div>
+          <div id="p2ActivityList"></div>
+        </div>
+
+        <div class="card">
+          <div class="between"><strong>Ventes par heure</strong><span class="subtitle">Aujourd'hui</span></div>
+          <div id="p2HourBars" class="bars"></div>
+        </div>
+      </div>
+
+      <!-- ENTRÉE DE STOCK + CONFIRMATION X -> Y -->
+      <div id="p2StockIn" class="hidden">
+        <form id="stockInFormP2" class="card">
+          <h3 style="margin:0 0 10px;">Entrée de stock (Bon de livraison)</h3>
+          <label>Fournisseur</label>
+          <input id="supName" required placeholder="Société Faso Ciment SARL" style="margin-bottom:8px;" />
+          <label>Contact fournisseur</label>
+          <input id="supPhone" placeholder="+228 90 00 00 00" style="margin-bottom:8px;" />
+          <label>Produit</label>
+          <select id="supProdSelect" style="margin-bottom:8px;"></select>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div><label>Qté bon livraison</label><input id="supQtyDoc" type="number" min="1" required /></div>
+            <div><label>Qté comptée</label><input id="supQtyCount" type="number" min="1" required /></div>
+          </div>
+          <label>Prix d'achat unitaire (FCFA)</label>
+          <input id="supBuyPrice" type="number" min="0" required style="margin-bottom:8px;" />
+          <div class="drop-photo">
+            <div style="font-weight:800;">Photo du bon de livraison <span class="pill err">Obligatoire</span></div>
+            <input id="supPhoto" type="file" accept="image/*" capture="environment" required style="margin-top:8px;" />
+          </div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <select id="supPayMode">
+              <option value="cash">Payé comptant</option>
+              <option value="credit">À crédit fournisseur</option>
+            </select>
+            <input id="supDueDate" type="date" />
+          </div>
+          <button type="submit" style="width:100%;">Valider l'entrée ✓</button>
+        </form>
+
+        <div id="stockConfirmCard" class="card hidden" style="text-align:center;">
+          <div class="confirm-badge">✓</div>
+          <h3 style="margin:0;">Stock mis à jour</h3>
+          <div id="stockConfirmBody" class="subtitle" style="margin:10px 0;text-align:left;"></div>
+          <div class="row">
+            <button type="button" class="secondary" id="stockAddMoreBtn" style="flex:1;">+ Ajouter un autre produit</button>
+            <button type="button" id="stockDoneBtn" style="flex:1;">Terminer →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DETTES CLIENTS & RECOUVREMENT -->
+      <div id="p2Debts" class="hidden">
+        <div class="hero-dark">
+          <div style="font-size:12px;opacity:.9;">TOTAL DES DETTES</div>
+          <div id="debtHeroTotal" style="font-size:25px;font-weight:900;">0 FCFA</div>
+          <div id="debtHeroMeta" style="font-size:12px;opacity:.9;">0 clients concernés</div>
+        </div>
+
+        <div class="chips" id="debtFilters">
+          <button class="chip active" data-f="all">Toutes</button>
+          <button class="chip" data-f="late">En retard</button>
+        </div>
+        <div id="debtsList"></div>
+
+        <div id="debtDetailCard" class="card hidden">
+          <div class="between"><strong id="ddName">Client</strong><button class="sm secondary" id="ddClose">Fermer</button></div>
+          <div id="ddMeta" class="subtitle" style="margin:4px 0 8px;"></div>
+          <div id="ddHistory" style="margin-bottom:10px;"></div>
+          <label>Recevoir un paiement (FCFA)</label>
+          <input id="ddAmount" type="number" min="1" placeholder="10000" style="margin-bottom:8px;" />
+          <div class="grid-3" style="margin-bottom:8px;">
+            <button type="button" class="pay-btn active" data-dpay="cash">Espèces</button>
+            <button type="button" class="pay-btn" data-dpay="flooz">Flooz</button>
+            <button type="button" class="pay-btn" data-dpay="tmoney">T-Money</button>
+          </div>
+          <button type="button" id="ddPayBtn" style="width:100%;">Recevoir un paiement ✓</button>
+          <div id="ddReceiptBox" class="wa-box hidden"></div>
+        </div>
+      </div>
+
+      <!-- CLÔTURE & RÉSUMÉ DU SOIR -->
+      <div id="p2Close" class="hidden">
+        <form id="closeDayForm" class="card no-print">
+          <h3 style="margin:0 0 8px;">Clôture de la journée</h3>
+          <div class="between subtitle" style="margin-bottom:8px;">
+            <span id="closeExpectedCash">Espèces attendues : 0 F</span>
+            <span id="closeExpectedMomo">MoMo : 0 F</span>
+          </div>
+          <label>Espèces comptées (FCFA)</label>
+          <input id="closeCountedCash" type="number" required style="margin-bottom:8px;" />
+          <div id="closeGapBanner" class="alert-red hidden"></div>
+          <button type="submit" style="width:100%;">🔒 Fermer la journée →</button>
+        </form>
+
+        <div class="card">
+          <div class="between" style="margin-bottom:8px;"><strong>Résumé du soir — Détail par employé</strong><span class="pill">Aujourd'hui</span></div>
+          <div id="staffSummaryList"></div>
+          <div class="kpi-3" style="margin-top:10px;">
+            <div class="kpi-box"><div class="subtitle">Espèces</div><strong id="evCash">0 F</strong></div>
+            <div class="kpi-box"><div class="subtitle">MoMo</div><strong id="evMomo">0 F</strong></div>
+            <div class="kpi-box"><div class="subtitle">Crédits</div><strong id="evCredit">0 F</strong></div>
+          </div>
+          <div class="subtitle" style="margin-bottom:6px;"><strong>Produits presque finis</strong></div>
+          <div id="lowStockList"></div>
+          <div class="subtitle" style="margin:10px 0 4px;"><strong>Ventes de la semaine</strong></div>
+          <div id="weekBars" class="bars"></div>
+          <div class="row no-print" style="margin-top:12px;">
+            <button type="button" id="exportPdfBtn" style="flex:1;">Exporter le rapport PDF</button>
+            <button type="button" class="secondary" id="shareWaBtn" style="flex:1;">Partager WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="bottomNav" class="bottom-nav hidden">
+    <button class="nav-btn active" data-view="posSection">Caisse</button>
+    <button class="nav-btn" data-view="addProductSection">+ Produit</button>
+    <button class="nav-btn" data-view="part2Mount">Patron / Dettes</button>
+  </nav>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // Installation PWA au 1er clic + masquage définitif chez l'utilisateur
+    let deferredInstallPrompt = null;
+    const installBtn = document.getElementById("installAppBtn");
+    const INSTALLED_KEY = "gestion_pwa_installed_v1";
+
+    function isStandalone() {
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+    function hideInstall() {
+      localStorage.setItem(INSTALLED_KEY, "1");
+      installBtn.classList.add("hidden");
+    }
+    if (isStandalone() || localStorage.getItem(INSTALLED_KEY) === "1") hideInstall();
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      if (isStandalone() || localStorage.getItem(INSTALLED_KEY) === "1") return;
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      installBtn.classList.remove("hidden");
+    });
+    installBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if (outcome === "accepted") hideInstall();
+    });
+    window.addEventListener("appinstalled", hideInstall);
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+
+  <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, updateDoc, addDoc, collection,
+      onSnapshot, query, orderBy, serverTimestamp, increment, runTransaction
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD8tlfUccKrsu0O5a502_ZmEJMlRPcXxI0",
+      authDomain: "gestion-aa07d.firebaseapp.com",
+      projectId: "gestion-aa07d",
+      storageBucket: "gestion-aa07d.firebasestorage.app",
+      messagingSenderId: "977602852892",
+      appId: "1:977602852892:web:1d9a0a2b20912b896a07d9"
+    };
+
+    const app = getApps()[0] || initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let profile = null;
+    let shopId = null;
+    let products = [];
+    let sales = [];
+    let movements = [];
+    let closures = [];
+    let cart = [];
+    let selectedCat = "all";
+    let selectedPay = "cash";
+    let selectedMode = "on_sale";
+    let productPhotoBase64 = null;
+    let debtFilter = "all";
+    let activeDebtSale = null;
+    let debtPayMethod = "cash";
+    let unsubs = [];
+
+    const fmt = n => `${Number(n || 0).toLocaleString("fr-FR")} FCFA`;
+    const todayKey = () => new Date().toISOString().slice(0, 10);
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function compressPhoto(file, maxW = 600, quality = 0.5) {
+      return new Promise((resolve) => {
+        if (!file) return resolve(null);
+        const r = new FileReader();
+        r.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const s = Math.min(1, maxW / img.width);
+            const c = document.createElement("canvas");
+            c.width = Math.round(img.width * s);
+            c.height = Math.round(img.height * s);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL("image/jpeg", quality));
+          };
+          img.src = r.result;
+        };
+        r.readAsDataURL(file);
+      });
+    }
+
+    function showSection(id) {
+      ["authSection", "onboardingSection", "addProductSection", "posSection", "part2Mount"].forEach(s => {
+        document.getElementById(s).classList.toggle("hidden", s !== id);
+      });
+      document.querySelectorAll("#bottomNav .nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === id));
+    }
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authError.classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(auth, loginEmail.value.trim(), loginPassword.value);
+      } catch {
+        authError.textContent = "Identifiants invalides.";
+        authError.classList.remove("hidden");
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, async (user) => {
+      unsubs.forEach(u => u()); unsubs = [];
+      if (!user) {
+        profile = null; shopId = null;
+        logoutBtn.classList.add("hidden");
+        bottomNav.classList.add("hidden");
+        showSection("authSection");
+        return;
+      }
+      const snap = await getDoc(doc(db, "users", user.uid));
+      if (!snap.exists() || snap.data().status === "blocked") {
+        toast("Compte inactif.");
+        await signOut(auth);
+        return;
+      }
+      profile = { uid: user.uid, ...snap.data() };
+      shopId = profile.shopId;
+      logoutBtn.classList.remove("hidden");
+      posUserName.textContent = profile.name || profile.email;
+
+      const shopSnap = await getDoc(doc(db, "shops", shopId));
+      const shop = shopSnap.exists() ? shopSnap.data() : { name: "Boutique", onboardingDone: false };
+      profile.shopName = shop.name;
+      posShopName.textContent = shop.name;
+
+      unsubs.push(onSnapshot(collection(db, `shops/${shopId}/products`), (qs) => {
+        products = qs.docs.map(d => ({ id: d.id, ...d.data() }));
+        productProgressPill.textContent = `${products.length} / 30`;
+        supProdSelect.innerHTML = products.map(p => `<option value="${p.id}">${p.name} (Stock: ${p.stock})</option>`).join("");
+        renderPosGrid();
+        renderPart2();
+      }));
+
+      unsubs.push(onSnapshot(query(collection(db, `shops/${shopId}/sales`), orderBy("createdAt", "desc")), (qs) => {
+        sales = qs.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderPart2();
+      }));
+
+      unsubs.push(onSnapshot(query(collection(db, `shops/${shopId}/stock_movements`), orderBy("createdAt", "desc")), (qs) => {
+        movements = qs.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderPart2();
+      }));
+
+      unsubs.push(onSnapshot(query(collection(db, `shops/${shopId}/daily_closures`), orderBy("createdAt", "desc")), (qs) => {
+        closures = qs.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderPart2();
+      }));
+
+      bottomNav.classList.remove("hidden");
+      if (profile.role === "owner" && !shop.onboardingDone) {
+        showSection("onboardingSection");
+      } else {
+        showSection("posSection");
+      }
+    });
+
+    // Onboarding
+    document.querySelectorAll(".choice-card").forEach(card => {
+      card.onclick = () => {
+        document.querySelectorAll(".choice-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        selectedMode = card.dataset.mode;
+      };
+    });
+    async function finishOnboarding() {
+      await updateDoc(doc(db, "shops", shopId), { onboardingMode: selectedMode, onboardingDone: true });
+      showSection(selectedMode === "inventory" ? "addProductSection" : "posSection");
+    }
+    onboardingContinueBtn.onclick = finishOnboarding;
+    onboardingSkipBtn.onclick = finishOnboarding;
+
+    // Ajout produit en 3 étapes
+    async function handlePhotoInput(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      productPhotoBase64 = await compressPhoto(file);
+      pPhotoPreview.src = productPhotoBase64;
+      pPhotoPreview.classList.remove("hidden");
+    }
+    pPhotoCam.onchange = handlePhotoInput;
+    pPhotoGal.onchange = handlePhotoInput;
+
+    function setStep(n) {
+      step1.classList.toggle("hidden", n !== 1);
+      step2.classList.toggle("hidden", n !== 2);
+      step3.classList.toggle("hidden", n !== 3);
+      [dot1, dot2, dot3].forEach((d, i) => d.classList.toggle("active", i + 1 <= n));
+    }
+    toStep2Btn.onclick = () => {
+      if (!pName.value.trim()) return toast("Nom du produit requis.");
+      if (!productPhotoBase64) return toast("Photo du produit obligatoire.");
+      setStep(2);
+    };
+    backStep1Btn.onclick = () => setStep(1);
+    pQtyMinus.onclick = () => { pStock.value = Math.max(0, Number(pStock.value || 0) - 1); };
+    pQtyPlus.onclick = () => { pStock.value = Number(pStock.value || 0) + 1; };
+    toStep3Btn.onclick = () => {
+      if (!Number(pSell.value)) return toast("Prix de vente requis.");
+      recapText.textContent = `${pName.value.trim()} (${pCat.value}) • Stock: ${pStock.value} • Vente: ${fmt(pSell.value)}`;
+      setStep(3);
+    };
+    backStep2Btn.onclick = () => setStep(2);
+
+    saveProductBtn.onclick = async () => {
+      await addDoc(collection(db, `shops/${shopId}/products`), {
+        name: pName.value.trim(),
+        category: pCat.value,
+        photoBase64: productPhotoBase64,
+        stock: Number(pStock.value || 0),
+        sellPrice: Number(pSell.value),
+        buyPrice: Number(pBuy.value || 0),
+        createdAt: serverTimestamp()
+      });
+      pName.value = ""; pSell.value = ""; pBuy.value = ""; pStock.value = "1";
+      productPhotoBase64 = null; pPhotoPreview.classList.add("hidden");
+      setStep(1);
+      toast("Produit enregistré !");
+    };
+
+    // Caisse Vendeur
+    document.querySelectorAll("#posChips .chip").forEach(ch => {
+      ch.onclick = () => {
+        document.querySelectorAll("#posChips .chip").forEach(x => x.classList.remove("active"));
+        ch.classList.add("active");
+        selectedCat = ch.dataset.cat;
+        renderPosGrid();
+      };
+    });
+    posSearch.oninput = renderPosGrid;
+
+    function renderPosGrid() {
+      const q = (posSearch.value || "").toLowerCase();
+      const list = products.filter(p =>
+        (selectedCat === "all" || p.category === selectedCat) &&
+        p.name.toLowerCase().includes(q)
+      );
+      posGrid.innerHTML = list.map(p => `
+        <div class="prod-card">
+          ${p.photoBase64 ? `<img class="prod-thumb" src="${p.photoBase64}" />` : `<div class="prod-thumb"></div>`}
+          <strong>${p.name}</strong>
+          <div class="between">
+            <span class="subtitle">${fmt(p.sellPrice)}</span>
+            <span class="pill ${p.stock <= 0 ? "err" : ""}">Stock: ${p.stock}</span>
+          </div>
+          <button type="button" class="sm" data-add="${p.id}" ${p.stock <= 0 ? "disabled" : ""}>+ Ajouter</button>
+        </div>
+      `).join("") || `<div class="subtitle">Aucun produit.</div>`;
+
+      posGrid.querySelectorAll("[data-add]").forEach(btn => {
+        btn.onclick = () => {
+          const p = products.find(x => x.id === btn.dataset.add);
+          const item = cart.find(c => c.productId === p.id);
+          if (item) {
+            if (item.qty >= p.stock) return toast("Stock insuffisant (anti-stock négatif).");
+            item.qty += 1;
+          } else {
+            cart.push({ productId: p.id, name: p.name, qty: 1, sellPrice: p.sellPrice, buyPrice: p.buyPrice || 0 });
+          }
+          renderCart();
+        };
+      });
+    }
+
+    function renderCart() {
+      const count = cart.reduce((a, c) => a + c.qty, 0);
+      cartCountPill.textContent = `${count} article${count > 1 ? "s" : ""}`;
+      cartList.innerHTML = cart.map((c, i) => `
+        <div class="between" style="padding:6px 0;border-bottom:1px solid var(--border);">
+          <span>${c.name}</span>
+          <div class="row">
+            <button type="button" class="sm secondary" data-m="${i}">−</button>
+            <strong>${c.qty}</strong>
+            <button type="button" class="sm" data-p="${i}">+</button>
+            <strong style="min-width:74px;text-align:right;">${fmt(c.qty * c.sellPrice)}</strong>
+          </div>
+        </div>
+      `).join("") || "Aucun article sélectionné.";
+
+      cartList.querySelectorAll("[data-m]").forEach(b => b.onclick = () => {
+        const i = Number(b.dataset.m);
+        if (cart[i].qty > 1) cart[i].qty -= 1; else cart.splice(i, 1);
+        renderCart();
+      });
+      cartList.querySelectorAll("[data-p]").forEach(b => b.onclick = () => {
+        const i = Number(b.dataset.p);
+        const p = products.find(x => x.id === cart[i].productId);
+        if (p && cart[i].qty >= p.stock) return toast("Stock max atteint.");
+        cart[i].qty += 1;
+        renderCart();
+      });
+      cartTotal.textContent = fmt(cart.reduce((a, c) => a + c.qty * c.sellPrice, 0));
+    }
+
+    document.querySelectorAll(".pay-btn[data-pay]").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".pay-btn[data-pay]").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        selectedPay = btn.dataset.pay;
+        creditBox.classList.toggle("hidden", selectedPay !== "credit");
+      };
+    });
+
+    validateSaleBtn.onclick = async () => {
+      if (!cart.length) return toast("Panier vide.");
+      if (selectedPay === "credit" && (!creditClientName.value.trim() || !creditClientPhone.value.trim())) {
+        return toast("Nom et téléphone client obligatoires.");
+      }
+      const total = cart.reduce((a, c) => a + c.qty * c.sellPrice, 0);
+      const margin = cart.reduce((a, c) => a + c.qty * (c.sellPrice - c.buyPrice), 0);
+
+      try {
+        await runTransaction(db, async (tx) => {
+          for (const item of cart) {
+            const pRef = doc(db, `shops/${shopId}/products`, item.productId);
+            const snap = await tx.get(pRef);
+            if (!snap.exists() || snap.data().stock < item.qty) {
+              throw new Error(`Stock insuffisant : ${item.name}`);
+            }
+            tx.update(pRef, { stock: increment(-item.qty) });
+          }
+          tx.set(doc(collection(db, `shops/${shopId}/sales`)), {
+            items: cart, total, margin, payMethod: selectedPay,
+            creditCustomer: selectedPay === "credit"
+              ? { name: creditClientName.value.trim(), phone: creditClientPhone.value.trim(), remaining: total }
+              : null,
+            status: "completed",
+            dateKey: todayKey(),
+            sellerUid: profile.uid,
+            sellerName: profile.name || profile.email,
+            createdAt: serverTimestamp()
+          });
+        });
+        cart = [];
+        creditClientName.value = ""; creditClientPhone.value = "";
+        renderCart();
+        toast("Vente validée !");
+      } catch (err) {
+        toast(err.message);
+      }
+    };
+
+    // Onglets Partie 2
+    document.querySelectorAll("[data-p2]").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("[data-p2]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        ["p2Dash", "p2StockIn", "p2Debts", "p2Close"].forEach(id => {
+          document.getElementById(id).classList.toggle("hidden", id !== btn.dataset.p2);
+        });
+      };
+    });
+    p2VerifyGapBtn.onclick = () => document.querySelector('[data-p2="p2Close"]').click();
+
+    function renderPart2() {
+      const todaySales = sales.filter(s => s.dateKey === todayKey() && s.status !== "cancelled");
+      const totalToday = todaySales.reduce((a, s) => a + Number(s.total || 0), 0);
+      const cashExp = todaySales.filter(s => s.payMethod === "cash").reduce((a, s) => a + Number(s.total || 0), 0);
+      const momoExp = todaySales.filter(s => s.payMethod === "flooz" || s.payMethod === "tmoney").reduce((a, s) => a + Number(s.total || 0), 0);
+
+      const creditSales = sales.filter(s => s.payMethod === "credit" && Number(s.creditCustomer?.remaining || 0) > 0);
+      const debtTotal = creditSales.reduce((a, s) => a + Number(s.creditCustomer.remaining || 0), 0);
+
+      p2TodaySales.textContent = fmt(totalToday);
+      p2MetaLine.textContent = `${todaySales.length} ventes • Panier moyen ${fmt(todaySales.length ? Math.round(totalToday / todaySales.length) : 0)}`;
+      p2CashExp.textContent = fmt(cashExp);
+      p2MomoExp.textContent = fmt(momoExp);
+      p2DebtTotal.textContent = fmt(debtTotal);
+      closeExpectedCash.textContent = `Espèces attendues : ${fmt(cashExp)}`;
+      closeExpectedMomo.textContent = `MoMo : ${fmt(momoExp)}`;
+
+      const lastClose = closures[0];
+      if (lastClose && Number(lastClose.gap) !== 0) {
+        p2GapAlert.classList.remove("hidden");
+        p2GapTitle.textContent = `Alerte écart de caisse (${lastClose.closedBy || "Vendeur"})`;
+        p2GapSub.textContent = `Écart détecté : ${fmt(lastClose.gap)} le ${lastClose.dateKey}`;
+      } else {
+        p2GapAlert.classList.add("hidden");
+      }
+
+      const feed = [
+        ...todaySales.slice(0, 5).map(s => `Vente ${fmt(s.total)} par ${s.sellerName || "Vendeur"} (${s.payMethod})`),
+        ...movements.slice(0, 4).map(m => `Entrée stock +${m.qty} ${m.productName || ""} (${m.supplierName || "Fournisseur"})`)
+      ];
+      p2ActivityList.innerHTML = feed.map(t => `<div class="debt-card">${t}</div>`).join("") || `<div class="subtitle">Aucune activité.</div>`;
+
+      const hours = [8, 10, 12, 14, 16, 18];
+      const hourVals = hours.map(h => todaySales.filter(s => {
+        const hr = s.createdAt?.toDate ? s.createdAt.toDate().getHours() : 12;
+        return hr >= h - 1 && hr <= h + 1;
+      }).reduce((a, s) => a + Number(s.total || 0), 0));
+      const maxH = Math.max(1, ...hourVals);
+      p2HourBars.innerHTML = hours.map((h, i) => `
+        <div class="bar-col">
+          <div class="bar" style="height:${Math.round((hourVals[i] / maxH) * 65)}px;"></div>
+          <span class="subtitle">${h}h</span>
+        </div>
+      `).join("");
+
+      const uniqueClients = new Set(creditSales.map(s => s.creditCustomer.phone));
+      debtHeroTotal.textContent = fmt(debtTotal);
+      debtHeroMeta.textContent = `${uniqueClients.size} clients concernés`;
+      const filteredDebts = creditSales.filter(s => {
+        if (debtFilter !== "late") return true;
+        const ageDays = s.createdAt?.toDate ? (Date.now() - s.createdAt.toDate().getTime()) / 86400000 : 0;
+        return ageDays >= 7;
+      });
+      debtsList.innerHTML = filteredDebts.map(s => {
+        const c = s.creditCustomer;
+        const msg = encodeURIComponent(`Bonjour ${c.name}, rappel de votre dette de ${fmt(c.remaining)} à ${profile?.shopName || "la boutique"}.`);
+        return `
+          <div class="debt-card ${debtFilter === "late" ? "late" : ""}">
+            <div class="between">
+              <div><strong>${c.name}</strong><div class="subtitle">${c.phone}</div></div>
+              <strong style="color:#dc2626;">${fmt(c.remaining)}</strong>
+            </div>
+            <div class="row" style="margin-top:8px;">
+              <a class="pill" style="text-decoration:none;" target="_blank" href="https://wa.me/${c.phone.replace(/\D/g,"")}?text=${msg}">Relancer WhatsApp →</a>
+              <button type="button" class="sm secondary" data-open-debt="${s.id}">Détail / Encaisser</button>
+            </div>
+          </div>
+        `;
+      }).join("") || `<div class="subtitle">Aucune dette en cours.</div>`;
+
+      debtsList.querySelectorAll("[data-open-debt]").forEach(b => {
+        b.onclick = () => {
+          activeDebtSale = sales.find(x => x.id === b.dataset.openDebt);
+          if (!activeDebtSale) return;
+          debtDetailCard.classList.remove("hidden");
+          ddName.textContent = activeDebtSale.creditCustomer.name;
+          ddMeta.textContent = `${activeDebtSale.creditCustomer.phone} • Reste dû : ${fmt(activeDebtSale.creditCustomer.remaining)}`;
+          ddHistory.innerHTML = (activeDebtSale.payments || []).map(p => `<div class="subtitle">• Payé ${fmt(p.amount)} (${p.method})</div>`).join("") || `<div class="subtitle">Aucun acompte encore.</div>`;
+        };
+      });
+
+      const byStaff = {};
+      todaySales.forEach(s => {
+        const k = s.sellerName || "Vendeur";
+        byStaff[k] = (byStaff[k] || 0) + Number(s.total || 0);
+      });
+      staffSummaryList.innerHTML = Object.entries(byStaff).map(([name, sum]) => {
+        const cl = closures.find(c => c.dateKey === todayKey() && c.closedBy === name);
+        const gap = cl ? Number(cl.gap || 0) : 0;
+        return `<div class="debt-card between"><div><strong>${name}</strong><div class="subtitle">${fmt(sum)}</div></div><span class="pill ${gap < 0 ? "err" : ""}">Écart ${fmt(gap)}</span></div>`;
+      }).join("") || `<div class="subtitle">Aucune vente aujourd'hui.</div>`;
+
+      evCash.textContent = fmt(cashExp);
+      evMomo.textContent = fmt(momoExp);
+      evCredit.textContent = fmt(todaySales.filter(s => s.payMethod === "credit").reduce((a, s) => a + Number(s.total || 0), 0));
+
+      const low = products.filter(p => Number(p.stock) <= 8);
+      lowStockList.innerHTML = low.map(p => `<div class="debt-card between"><strong>${p.name}</strong><span class="pill err">Reste ${p.stock}</span></div>`).join("") || `<div class="subtitle">Stocks OK.</div>`;
+
+      const days = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
+      const dTotals = days.map((_, i) => sales.filter(s => {
+        const d = s.createdAt?.toDate ? s.createdAt.toDate() : new Date();
+        return ((d.getDay() + 6) % 7) === i && s.status !== "cancelled";
+      }).reduce((a, s) => a + Number(s.total || 0), 0));
+      const maxW = Math.max(1, ...dTotals);
+      weekBars.innerHTML = days.map((d, i) => `
+        <div class="bar-col">
+          <div class="bar blue" style="height:${Math.round((dTotals[i] / maxW) * 65)}px;"></div>
+          <span class="subtitle">${d}</span>
+        </div>
+      `).join("");
+    }
+
+    // Entrée de stock + Confirmation X -> Y
+    stockInFormP2.onsubmit = async (e) => {
+      e.preventDefault();
+      const prodId = supProdSelect.value;
+      const qtyCount = Number(supQtyCount.value);
+      const qtyDoc = Number(supQtyDoc.value);
+      const buyPrice = Number(supBuyPrice.value);
+      const photoBase64 = await compressPhoto(supPhoto.files[0]);
+      if (!photoBase64) return toast("Photo du bon obligatoire.");
+
+      let beforeStock = 0, afterStock = 0, prodName = "";
+      await runTransaction(db, async (tx) => {
+        const pRef = doc(db, `shops/${shopId}/products`, prodId);
+        const pSnap = await tx.get(pRef);
+        beforeStock = Number(pSnap.data().stock || 0);
+        afterStock = beforeStock + qtyCount;
+        prodName = pSnap.data().name;
+        tx.update(pRef, { stock: afterStock, buyPrice });
+      });
+
+      const refCode = `ENT-${Date.now().toString().slice(-6)}`;
+      await addDoc(collection(db, `shops/${shopId}/stock_movements`), {
+        refCode, type: "in", productId: prodId, productName: prodName,
+        supplierName: supName.value.trim(), supplierPhone: supPhone.value.trim(),
+        qtyDoc, qty: qtyCount, beforeStock, afterStock, buyPrice,
+        totalCost: qtyCount * buyPrice, payMode: supPayMode.value, dueDate: supDueDate.value || null,
+        photoBase64, createdAt: serverTimestamp()
+      });
+
+      stockInFormP2.classList.add("hidden");
+      stockConfirmCard.classList.remove("hidden");
+      stockConfirmBody.innerHTML = `
+        <div><strong>${prodName}</strong> : ${beforeStock} → <strong>${afterStock}</strong> (+${qtyCount})</div>
+        <div>Fournisseur : ${supName.value.trim()}</div>
+        <div>Montant : ${fmt(qtyCount * buyPrice)}</div>
+        <div>Réf : ${refCode} • Notification envoyée au patron</div>
+      `;
+    };
+    stockAddMoreBtn.onclick = () => { stockInFormP2.reset(); stockConfirmCard.classList.add("hidden"); stockInFormP2.classList.remove("hidden"); };
+    stockDoneBtn.onclick = () => { stockInFormP2.reset(); stockConfirmCard.classList.add("hidden"); stockInFormP2.classList.remove("hidden"); document.querySelector('[data-p2="p2Dash"]').click(); };
+
+    // Filtres & encaissement dette
+    debtFilters.querySelectorAll(".chip").forEach(c => c.onclick = () => {
+      debtFilters.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
+      c.classList.add("active"); debtFilter = c.dataset.f; renderPart2();
+    });
+    ddClose.onclick = () => debtDetailCard.classList.add("hidden");
+    document.querySelectorAll("[data-dpay]").forEach(b => b.onclick = () => {
+      document.querySelectorAll("[data-dpay]").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); debtPayMethod = b.dataset.dpay;
+    });
+    ddPayBtn.onclick = async () => {
+      if (!activeDebtSale) return;
+      const amt = Number(ddAmount.value || 0);
+      const rem = Number(activeDebtSale.creditCustomer.remaining || 0);
+      if (amt <= 0 || amt > rem) return toast("Montant invalide.");
+      const newRem = rem - amt;
+      const payments = [...(activeDebtSale.payments || []), { amount: amt, method: debtPayMethod, at: new Date().toISOString() }];
+      await updateDoc(doc(db, `shops/${shopId}/sales`, activeDebtSale.id), { "creditCustomer.remaining": newRem, payments });
+      await addDoc(collection(db, `shops/${shopId}/sales`), {
+        items: [], total: amt, margin: 0, payMethod: debtPayMethod, type: "debt_payment",
+        status: "completed", dateKey: todayKey(), sellerUid: profile.uid, sellerName: profile.name || profile.email,
+        createdAt: serverTimestamp()
+      });
+      ddAmount.value = "";
+      ddReceiptBox.classList.remove("hidden");
+      ddReceiptBox.textContent = `Reçu WhatsApp : ${activeDebtSale.creditCustomer.name}, paiement de ${fmt(amt)} reçu. Reste : ${fmt(newRem)}. Ajouté à la caisse du soir.`;
+    };
+
+    // Clôture + Export PDF + Partage WhatsApp
+    closeDayForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const todaySales = sales.filter(s => s.dateKey === todayKey() && s.status !== "cancelled");
+      const expectedCash = todaySales.filter(s => s.payMethod === "cash").reduce((a, s) => a + Number(s.total || 0), 0);
+      const countedCash = Number(closeCountedCash.value);
+      const gap = countedCash - expectedCash;
+
+      await addDoc(collection(db, `shops/${shopId}/daily_closures`), {
+        dateKey: todayKey(), expectedCash, countedCash, gap,
+        closedBy: profile.name || profile.email, createdAt: serverTimestamp()
+      });
+      closeGapBanner.classList.remove("hidden");
+      closeGapBanner.textContent = `Journée verrouillée • Écart : ${fmt(gap)} (Patron alerté)`;
+    };
+
+    exportPdfBtn.onclick = () => window.print();
+    shareWaBtn.onclick = () => {
+      const txt = encodeURIComponent(`Résumé du soir (${todayKey()}) : ${p2TodaySales.textContent} — Dettes : ${p2DebtTotal.textContent}`);
+      window.open(`https://wa.me/?text=${txt}`, "_blank");
+    };
+
+    document.querySelectorAll("#bottomNav .nav-btn").forEach(btn => {
+      btn.onclick = () => showSection(btn.dataset.view);
+    });
+  </script>
+</body>
+</html>
